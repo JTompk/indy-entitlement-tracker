@@ -11454,5 +11454,37 @@
   "meeting_date": "2026-12-01",
   "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-4993c6f98889452da521ab48a36263d9.pdf",
   "ingested": "2026-11-25"
+ },
+ {
+  "case": "2026-DV1-051",
+  "year": 2026,
+  "prefix": "DV1",
+  "type": "Variance / Special Exception",
+  "address": null,
+  "township": null,
+  "council_district": null,
+  "zoning_from": null,
+  "zoning_to": null,
+  "summary": "2026-DV1-051 (amended) |",
+  "board": "BZA II",
+  "meeting_date": "2026-12-08",
+  "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c5914bb17f544c70845813c92c6b7307.pdf",
+  "ingested": "2026-12-04"
+ },
+ {
+  "case": "2007-DV3-053",
+  "year": 2007,
+  "prefix": "DV3",
+  "type": "Variance / Special Exception",
+  "address": null,
+  "township": null,
+  "council_district": null,
+  "zoning_from": null,
+  "zoning_to": null,
+  "summary": "2007-DV3-053, to terminate the condition that a variance must be subject to a site plan. Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of the proposals are available for examination prior to the hearing by emailing planneroncall@indy.gov. Written objections to a proposal are encouraged to be filed via email at planneroncall@indy.gov, before the hearing and such objections will be considered. At the hearing, all interested persons will be given an opportunity to be heard in reference to the matter",
+  "board": "BZA II",
+  "meeting_date": "2026-12-08",
+  "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c5914bb17f544c70845813c92c6b7307.pdf",
+  "ingested": "2026-12-04"
  }
 ]
