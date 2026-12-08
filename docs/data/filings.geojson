@@ -68762,7 +68762,423 @@
     "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c5914bb17f544c70845813c92c6b7307.pdf",
     "ingested": "2026-12-04"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.140859,
+     39.765169
+    ]
+   },
+   "properties": {
+    "case": "2026-VAR-012",
+    "year": 2026,
+    "prefix": "VAR",
+    "type": "Variance / Special Exception",
+    "address": "50 FEET OF SHELBY STREET",
+    "township": "Perry",
+    "council_district": 23,
+    "zoning_from": "C-3",
+    "zoning_to": "C-4",
+    "summary": "2026-VAR-012 | 7940 US 31 Perry Township, Council District #23 7940 Retail LLC, by Joe Calderon Rezoning of 1.4 acres from the C-3 district to the C-4 district for a gasoline station and convenience store. Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for new development with a deficient building transparency within 50 feet of Shelby Street (minimum of 40% transparency required), a lack of sidewalks along the US 31 frontage (required), reduced landscape depth along the Shelby Street frontage (depth of 10 feet required), a service area within ",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.171348,
+     39.722244
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-111",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "735 WEST TROY AVENUE",
+    "township": "Perry",
+    "council_district": 18,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-111 (Amended) | 735 West Troy Avenue Perry Township, Council District #18 735 W Troy & Associates, LLC, by Samuel Swafford Rezoning of 2.0 +/-acres from the D-A (FF) district to the I-3 (FF) district to provide for a fleet terminal, warehousing and distribution. **Staff request for continuance for cause to January 14, 2027, with Notice 3.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.140289,
+     39.704646
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-113",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "1030 EAST MILLS AVENUE",
+    "township": "Perry",
+    "council_district": 23,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-113 | 1030 East Mills Avenue Perry Township, Council District #23 Glen Shake of Newones LLC, by Mark and Kim Crouch Rezoning of 0.32-acres from D-3 (TOD) to D-8 (TOD). **Petitioner request for continuance for cause to January 14, 2027, with Notice 4.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.049762,
+     39.771817
+    ]
+   },
+   "properties": {
+    "case": "2026-CVR-838",
+    "year": 2026,
+    "prefix": "CVR",
+    "type": "Commitment / Covenant",
+    "address": "6915 EAST WASHINGTON STREET",
+    "township": "Warren",
+    "council_district": 20,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-CVR-838 | 6915 East Washington Street Warren Township, Council District #20 D-2 (TOD), C-4 (TOD), and MU-1 (TOD) New Creations Restoration Church, Inc., by Justin Kingen Rezoning of 12.35 acres from the D-2 (TOD), C-4 (TOD), and MU-1 (TOD) districts to the C-S (TOD) district to legally establish religious uses, four buildings with a total of 14 dwelling units, landscaping contractor and a commercial building contractor, and to provide for a food pantry and child- care services. Variance of Development Standard of the Consolidated Zoning and Subdivision Ordinance to legally establish an ex",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.149309,
+     39.739229
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-098",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "2105 S EAST STREET",
+    "township": "Center",
+    "council_district": 19,
+    "zoning_from": "C-1",
+    "zoning_to": "D-5",
+    "summary": "2026-ZON-098 | 2105 S East Street Center Township, Council District #19 Truepillar LLC, by Joe Calderon Rezoning of 0.12 acre from the C-1 district to the D-5 district for residential development. 6.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.177396,
+     39.807309
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-101",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "971 UDELL STREET",
+    "township": "Center",
+    "council_district": 12,
+    "zoning_from": "D-5",
+    "zoning_to": "MU-2",
+    "summary": "2026-ZON-101 | 971 Udell Street Center Township, Council District #12 Jeffery Tompkins Rezoning of 0.2-acre from the D-5 to the MU-2 district to provide for mixed-use development. 7.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.09205,
+     39.752364
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-104",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "1123 TEMPERANCE AVENUE",
+    "township": "Center",
+    "council_district": 19,
+    "zoning_from": "I-2",
+    "zoning_to": "D-4",
+    "summary": "2026-ZON-104 | 1123 Temperance Avenue Center Township, Council District #19 LaShona Carroll Rezoning of 0.265-acres from the I-2 district to D-4 district to legally establish a single-family dwelling and accessory structure. 8.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.126787,
+     39.868604
+    ]
+   },
+   "properties": {
+    "case": "2026-VAR-010",
+    "year": 2026,
+    "prefix": "VAR",
+    "type": "Variance / Special Exception",
+    "address": "2015 BROAD RIPPLE AVENUE",
+    "township": "Washington",
+    "council_district": 7,
+    "zoning_from": "D-5",
+    "zoning_to": "MU-2",
+    "summary": "2026-VAR-010 (Amended) | 2015 Broad Ripple Avenue Washington Township, Council District #7 Keely and Gregory Phelps, by Michael Robinowitch of Dinsmore & Shohl LLP Rezoning of 0.134-acres from the D-5 district to the MU-2 district. Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to permit reduced front, side and rear transitional yard setbacks (minimum front transitional yard setback and side transitional yard setback of 10 feet required and minimum rear transitional yard setback of eight feet required when abutting an alley). 9.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.117478,
+     39.768231
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-109",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "2705 E WASHINGTON STREET",
+    "township": "Center",
+    "council_district": 18,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-109 | 2705 E Washington Street Center Township, Council District #18 Goodnews Ministries, by Tim Dunlop Rezoning of 0.59 acre from I-3 (TOD) to SU-7 (TOD) to allow for the operation of a charitable not-for-profit thrift store use. 10.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.042201,
+     39.724739
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-112",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "7211 E TROY AVENUE",
+    "township": "Franklin",
+    "council_district": 20,
+    "zoning_from": "C-3",
+    "zoning_to": "D-5",
+    "summary": "2026-ZON-112 | 7211 E Troy Avenue Franklin Township, Council District #20 Filogonio Soriano Ocampo, by Josh Smith Rezoning of 0.22 acre from C-3 to D-5 to allow for single-family residential uses. PETITIONS FOR PUBLIC HEARING (Continued Petitions): 11.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.251618,
+     39.750553
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-061",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "5330 WEST MORRIS STREET",
+    "township": "Center",
+    "council_district": 17,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-061 | 5330 West Morris Street Center Township, Council District #17 Jorge Gonzales Rezoning of 0.33-acre from the C-3 (TOD) district to the C-5 (TOD) district to provide for automotive uses, including repair. 12.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158553,
+     39.668697
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-070",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6650 SOUTH MERIDIAN STREET",
+    "township": "Perry",
+    "council_district": 22,
+    "zoning_from": "D-A",
+    "zoning_to": "SU-1",
+    "summary": "2026-ZON-070 | 6650 South Meridian Street Perry Township, Council District #22 Faith Assembly of God Indianapolis, Inc., by Joseph D. Calderon Rezoning of 5.0 acres from the D-A district to the SU-1 district to provide for religious uses. 13.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.082609,
+     39.683159
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-075",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "5820 SOUTH EMERSON AVENUE",
+    "township": "Perry",
+    "council_district": 24,
+    "zoning_from": "C-3",
+    "zoning_to": "C-4",
+    "summary": "2026-ZON-075 | 5820 South Emerson Avenue Perry Township, Council District #24 RCP Development LLC, by Joseph D. Calderon Rezoning of 2.15 acres from the C-3 district to the C-4 district to provide for commercial uses. 14.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158553,
+     39.668697
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-079",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6650 SOUTH MERIDIAN STREET",
+    "township": "Perry",
+    "council_district": 22,
+    "zoning_from": "D-A",
+    "zoning_to": "SU-1",
+    "summary": "2026-ZON-079 | 6650 South Meridian Street Perry Township, Council District #22 Immanuel Mizo Methodist Church, by Andi Metzel Rezoning of 8.68 acres from the D-A district to the SU-1 district to provide for religious uses. 15.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.122529,
+     39.717727
+    ]
+   },
+   "properties": {
+    "case": "2026-CVR-855",
+    "year": 2026,
+    "prefix": "CVR",
+    "type": "Commitment / Covenant",
+    "address": "2206 AND 2242 EAST WERGES AVENUE",
+    "township": "Perry",
+    "council_district": 19,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-CVR-855 | 2206 and 2242 East Werges Avenue Perry Township, Council District #19 International Union of Elevator Constructors, Local Union #34, by Farrah Goodall Rezoning of 1.66 acres from the D-5 and SU-7 districts to the SU-7 district to provide for continued not-for-profit uses. Variance of development standards of the Consolidated Zoning and Subdivision Ordinance to provide for an existing 6-foot-tall chain link fence within the front yards along St. Paul Street and Harlan Street (maximum 3.5- foot-tall fence permitted in front yards and chain link permitted in front yards only with d",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.13005,
+     39.715234
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-114",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "3505 AND 3605 SOUTH STATE AVENUE",
+    "township": "Perry",
+    "council_district": 19,
+    "zoning_from": "D-4",
+    "zoning_to": "D-8",
+    "summary": "2026-ZON-114 | 3505 and 3605 South State Avenue Perry Township, Council District #19 Shelby Holdings, LLC, by Kim and Mark Crouch Rezoning of 1.02 acres from the D-4 district to the D-8 district to provide for residential development. Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of the proposals are available for examination prior to the hearing by emailing planneroncall@indy.gov. Written objections to a proposal are encouraged to be filed via email at planneroncall@indy.gov before the hearing a",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-10",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
+    "ingested": "2026-12-08"
+   }
   }
  ],
- "updated": "2026-12-04T19:36:17+00:00"
+ "updated": "2026-12-08T00:19:44+00:00"
 }
