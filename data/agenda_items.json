@@ -466,5 +466,41 @@
   "meeting_date": "2026-12-02",
   "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-39b16cc6e0664764ac65d4814e6c0e00.pdf",
   "ingested": "2026-11-25"
+ },
+ {
+  "kind": "resolution",
+  "case": "2026-A-016",
+  "title": "2026-A-016 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council Distric",
+  "summary": "2026-A-016 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council District #8, Center Township. (IEDI recommends approval of ten (10) years real property tax abatement.) 2.",
+  "address": "2505 North Sherman Drive",
+  "dollars": null,
+  "board": "Metropolitan Development Commission",
+  "meeting_date": "2026-12-16",
+  "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+  "ingested": "2026-12-12"
+ },
+ {
+  "kind": "resolution",
+  "case": "2026-A-017",
+  "title": "2026-A-017 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council Distric",
+  "summary": "2026-A-017 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council District #8, Center Township. (IEDI recommends approval of fifteen (15) years enhanced personal property tax abatement.) 3.",
+  "address": "2505 North Sherman Drive",
+  "dollars": null,
+  "board": "Metropolitan Development Commission",
+  "meeting_date": "2026-12-16",
+  "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+  "ingested": "2026-12-12"
+ },
+ {
+  "kind": "resolution",
+  "case": "2026-A-057",
+  "title": "2026-A-057 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Novartis Manufacturing, LLC, located at 8520 Challenger Drive, Counci",
+  "summary": "2026-A-057 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Novartis Manufacturing, LLC, located at 8520 Challenger Drive, Council District #21, Decatur Township. (Recommend approval of six (6) years personal property tax abatement.) 4. 2026-E-005 Authorizes funding of $1,445,000 pursuant to I.C. 36-7-32 for capital expenditure investments in the HqO incubator space which serves as a public facility for high technology use in the 16 Tech Certified Technology Park of Indianapolis, located at 1200 Indiana Avenue in Center Township. BOND BANK: 5.",
+  "address": "8520 Challenger Drive",
+  "dollars": 1445000,
+  "board": "Metropolitan Development Commission",
+  "meeting_date": "2026-12-16",
+  "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+  "ingested": "2026-12-12"
  }
 ]

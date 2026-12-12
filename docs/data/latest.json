@@ -1,82 +1,82 @@
 [
  {
-  "case": "2026-VAR-012",
-  "type": "Variance / Special Exception",
-  "address": "50 FEET OF SHELBY STREET",
-  "meeting_date": "2026-12-10",
-  "board": "Hearing Examiner",
-  "summary": "A property owner wants to rezone the 1.4-acre site at 50 Feet Of Shelby Street from general commercial (C-3) to community commercial (C-4) zoning."
- },
- {
-  "case": "2026-ZON-111",
+  "case": "2026-ZON-103",
   "type": "Rezoning",
-  "address": "735 WEST TROY AVENUE",
-  "meeting_date": "2026-12-10",
+  "address": "7615 AND 7630 SPRING LANE",
+  "meeting_date": "2026-12-17",
   "board": "Hearing Examiner",
-  "summary": "A filing at 735 West Troy Avenue proposes fleet terminal."
+  "summary": "A filing at 7615 and 7630 Spring Lane proposes multi-family development consisting of three."
  },
  {
-  "case": "2026-ZON-113",
+  "case": "2026-APP-020",
+  "type": "Approval / Appeal",
+  "address": "1802 RUCKLE STREET",
+  "meeting_date": "2026-12-17",
+  "board": "Hearing Examiner",
+  "summary": "A filing at 1802 Ruckle Street proposes five single-family attached homes."
+ },
+ {
+  "case": "2026-ZON-067",
   "type": "Rezoning",
-  "address": "1030 EAST MILLS AVENUE",
-  "meeting_date": "2026-12-10",
+  "address": "1231 WEST TROY AVENUE",
+  "meeting_date": "2026-12-17",
   "board": "Hearing Examiner",
-  "summary": "2026-ZON-113 | 1030 East Mills Avenue Perry Township, Council District #23 Glen Shake of Newones LLC, by Mark and Kim Crouch Rezoning of 0.3"
+  "summary": "A filing at 1231 West Troy Avenue proposes light industrial uses."
  },
  {
-  "case": "2026-CVR-838",
+  "case": "2026-ZON-095",
+  "type": "Rezoning",
+  "address": "5670 AND 5680 EDEN VILLAGE DRIVE",
+  "meeting_date": "2026-12-17",
+  "board": "Hearing Examiner",
+  "summary": "A filing at 5670 and 5680 Eden Village Drive proposes residential development."
+ },
+ {
+  "case": "2026-ZON-110",
+  "type": "Rezoning",
+  "address": "2605 E RAYMOND STREET",
+  "meeting_date": "2026-12-17",
+  "board": "Hearing Examiner",
+  "summary": "A property owner wants to rezone the 0.82-acre site at 2605 E Raymond Street from general commercial (C-3) to community commercial (C-4) zoning."
+ },
+ {
+  "case": "2026-ZON-115",
+  "type": "Rezoning",
+  "address": "6340 AND 6380 ROCKVILLE ROAD",
+  "meeting_date": "2026-12-17",
+  "board": "Hearing Examiner",
+  "summary": "A filing at 6340 and 6380 Rockville Road proposes neighborhood commercial retail uses."
+ },
+ {
+  "case": "2026-CVR-836",
   "type": "Commitment / Covenant",
-  "address": "6915 EAST WASHINGTON STREET",
-  "meeting_date": "2026-12-10",
+  "address": "2326 EAST 44TH STREET",
+  "meeting_date": "2026-12-17",
   "board": "Hearing Examiner",
-  "summary": "A filing at 6915 East Washington Street proposes food pantry and child- care services."
+  "summary": "The owner of 2326 East 44th Street is asking permission for a use the current zoning doesn't allow: commercial uses including automotive service and repair."
  },
  {
-  "case": "2026-ZON-098",
+  "case": "2026-CVR-848",
+  "type": "Commitment / Covenant",
+  "address": "7705 MICHIGAN ROAD",
+  "meeting_date": "2026-12-17",
+  "board": "Hearing Examiner",
+  "summary": "The owner of 7705 Michigan Road is asking to bend the site rules (things like setbacks, height, or parking) for a project there."
+ },
+ {
+  "case": "2026-ZON-117",
   "type": "Rezoning",
-  "address": "2105 S EAST STREET",
-  "meeting_date": "2026-12-10",
+  "address": "1626 AND 1630 CORNELL AVENUE",
+  "meeting_date": "2026-12-17",
   "board": "Hearing Examiner",
-  "summary": "A property owner wants to rezone the 0.12-acre site at 2105 S East Street from office (C-1) to compact single-family/two-family (D-5) zoning."
+  "summary": "A property owner wants to rezone the 0.347-acre site at 1626 and 1630 Cornell Avenue from industrial (I-3) to low-rise apartment (D-8) zoning to build residential development on the near east side."
  },
  {
-  "case": "2026-ZON-101",
-  "type": "Rezoning",
-  "address": "971 UDELL STREET",
-  "meeting_date": "2026-12-10",
+  "case": "2026-CPL-860",
+  "type": "Other",
+  "address": "2835 NORTH ILLINOIS STREET",
+  "meeting_date": "2026-12-17",
   "board": "Hearing Examiner",
-  "summary": "A property owner wants to rezone the 0.2-acre site at 971 Udell Street from compact single-family/two-family (D-5) to mixed-use (MU-2) zoning to build mixed-use development."
- },
- {
-  "case": "2026-ZON-104",
-  "type": "Rezoning",
-  "address": "1123 TEMPERANCE AVENUE",
-  "meeting_date": "2026-12-10",
-  "board": "Hearing Examiner",
-  "summary": "A property owner wants to rezone the 0.265-acre site at 1123 Temperance Avenue from industrial (I-2) to single-family (D-4) zoning."
- },
- {
-  "case": "2026-VAR-010",
-  "type": "Variance / Special Exception",
-  "address": "2015 BROAD RIPPLE AVENUE",
-  "meeting_date": "2026-12-10",
-  "board": "Hearing Examiner",
-  "summary": "A property owner wants to rezone the 0.134-acre site at 2015 Broad Ripple Avenue from compact single-family/two-family (D-5) to mixed-use (MU-2) zoning to build reduced front."
- },
- {
-  "case": "2026-ZON-109",
-  "type": "Rezoning",
-  "address": "2705 E WASHINGTON STREET",
-  "meeting_date": "2026-12-10",
-  "board": "Hearing Examiner",
-  "summary": "A filing at 2705 E Washington Street proposes for the operation of a charitable not-for-profit thrift store use."
- },
- {
-  "case": "2026-ZON-112",
-  "type": "Rezoning",
-  "address": "7211 E TROY AVENUE",
-  "meeting_date": "2026-12-10",
-  "board": "Hearing Examiner",
-  "summary": "A property owner wants to rezone the 0.22-acre site at 7211 E Troy Avenue from general commercial (C-3) to compact single-family/two-family (D-5) zoning to build for single-family residential uses."
+  "summary": "The owner of 2835 North Illinois Street is asking to bend the site rules (things like setbacks, height, or parking) for a project there."
  }
 ]

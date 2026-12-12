@@ -69178,7 +69178,963 @@
     "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-1eeeb0189d0048afab40ecb5e82888b7.pdf",
     "ingested": "2026-12-08"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.21337,
+     39.889309
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-103",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "7615 AND 7630 SPRING LANE",
+    "township": "Pike",
+    "council_district": 1,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-103 | 7615 and 7630 Spring Lane Pike Township, Council District #1 Blue Print Enterprises, LLC, by Antonio Lisenbee Rezoning of 0.321-acre from the D-5 and MU-2 districts to the MU-2 district to provide for multi-family development consisting of three, four-unit structures. **Petitioner request for refund of filing fees, after Petitioner's withdrawal of Petition PETITIONS REQUESTING TO BE CONTINUED: 1.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148366,
+     39.791212
+    ]
+   },
+   "properties": {
+    "case": "2026-APP-020",
+    "year": 2026,
+    "prefix": "APP",
+    "type": "Approval / Appeal",
+    "address": "1802 RUCKLE STREET",
+    "township": "Center",
+    "council_district": 13,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-APP-020 | 1802 Ruckle Street Center Township, Council District #13 PK-2 Jonathan Brown of Holly Mate Holdings LLC, by Matthew Peyton of Pad Architecture LLC Park District Two Approval to provide for five single-family attached homes. **Staff and Petitioner request for continuance for cause to January 14, 2027 2.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.183732,
+     39.721985
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-067",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "1231 WEST TROY AVENUE",
+    "township": "Perry",
+    "council_district": 22,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-067 | 1231 West Troy Avenue Perry Township, Council District #22 Jaak Properties, LLC, by David Gilman Rezoning of 1.125 acres from the D-4 (FF) and C-5 (FF) districts to the I-2 (FF) district to provide for light industrial uses, including an automobile and vehicle storage and auction business. **Staff request for continuance for cause to January 28, 2027, with Notice 3.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.244273,
+     39.855384
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-095",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "5670 AND 5680 EDEN VILLAGE DRIVE",
+    "township": "Pike",
+    "council_district": 6,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-095 | 5670 and 5680 Eden Village Drive Pike Township, Council District #6 S & C Financial Group, LLC and Great Deal Properties, LLC by Kim Crouch Rezoning of 2.37 acres from the D-6 and C-S districts to the D-7 district to provide for residential development. **Staff request for continuance for cause to January 28, 2027 4.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.116315,
+     39.737693
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-110",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "2605 E RAYMOND STREET",
+    "township": "Center",
+    "council_district": 19,
+    "zoning_from": "C-3",
+    "zoning_to": "C-4",
+    "summary": "2026-ZON-110 | 2605 E Raymond Street Center Township, Council District #19 Raymond Petroleum Inc., by Joe Calderon Rezoning of 0.82 acre from C-3 to C-4 to legalize an existing, automobile fueling station use and allow for future expansion. **Staff request for continuance for cause to January 14, 2027 5.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.271877,
+     39.764735
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-115",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6340 AND 6380 ROCKVILLE ROAD",
+    "township": "Wayne",
+    "council_district": 16,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-115 | 6340 and 6380 Rockville Road Wayne Township, Council District #16 Adeleye Victor Adesanmi, by David Gilman Rezoning of 2.01 acres from C-4 and C-S Districts to the C-3 District to provide for neighborhood commercial retail uses, including a grocery store. **Automatic Continuance request to January 18, 2027, filed by a Registered Neighborhood Organization 6.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.122901,
+     39.836609
+    ]
+   },
+   "properties": {
+    "case": "2026-CVR-836",
+    "year": 2026,
+    "prefix": "CVR",
+    "type": "Commitment / Covenant",
+    "address": "2326 EAST 44TH STREET",
+    "township": "Washington",
+    "council_district": 8,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-CVR-836 | 2326 East 44th Street Washington Township, Council District #8 Celtic Realty, LLC, by Justin Kingen Rezoning of 0.38-acre from the I-2 (W-1) district to the C-4 (W-1) district to provide for commercial uses including automotive service and repair. Variance of Use and Development Standards to provide for automotive service and repair, with outdoor storage of vehicles awaiting repair (not permitted), reduced parking (minimum 31 spaces required), and to legally establish a roof sign (not permitted). **Staff request for continuance for cause to January 28, 2027 7.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.212643,
+     39.890859
+    ]
+   },
+   "properties": {
+    "case": "2026-CVR-848",
+    "year": 2026,
+    "prefix": "CVR",
+    "type": "Commitment / Covenant",
+    "address": "7705 MICHIGAN ROAD",
+    "township": "Pike",
+    "council_district": 1,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-CVR-848 | 7705 Michigan Road Pike Township, Council District #1 C-S Step Will, LLP, by Jack Whitsitt Modification of Commitments related to 98-Z-175 to modify commitment #1, to provide for development subject to the site plan with this petition for a proposed addition to an existing building (commitment #1 required that development be in accordance with the site plan, file-dated July 7, 1998). Variance of development standards of the Consolidated Zoning and Subdivision Ordinance to provide for a building addition with a zero-foot north side transitional yard setback (minimum 10-foot side ",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.140825,
+     39.789088
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-117",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "1626 AND 1630 CORNELL AVENUE",
+    "township": "Center",
+    "council_district": 13,
+    "zoning_from": "I-3",
+    "zoning_to": "D-8",
+    "summary": "2026-ZON-117 | 1626 and 1630 Cornell Avenue Center Township, Council District #13 Jared & Caitlin Byczko, by Adam Murphy \u2013 Compendium Group LLC Rezoning of 0.347-acre from the I-3 district to the D-8 district to provide for residential development on the near east side. 9.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158965,
+     39.807571
+    ]
+   },
+   "properties": {
+    "case": "2026-CPL-860",
+    "year": 2026,
+    "prefix": "CPL",
+    "type": "Other",
+    "address": "2835 NORTH ILLINOIS STREET",
+    "township": "Center",
+    "council_district": 12,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-CPL-860 | 2835 North Illinois Street Center Township, Council District #12 Fathers and Families Resource/Research Center, by Pat Rooney Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for zero feet of street frontage for proposed Lot 2 (minimum 50 feet of street frontage required for each lot). Approval of a Subdivision Plat, to be known as North Park Place Subdivision, dividing 0.65-acre into two lots. PETITIONS FOR PUBLIC HEARING (Continued Petitions): 10.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.251618,
+     39.750553
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-061",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "5330 WEST MORRIS STREET",
+    "township": "Center",
+    "council_district": 17,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-061 | 5330 West Morris Street Center Township, Council District #17 Jorge Gonzales Rezoning of 0.33-acre from the C-3 (TOD) district to the C-5 (TOD) district to provide for automotive uses, including repair. 11.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.143294,
+     39.876012
+    ]
+   },
+   "properties": {
+    "case": "2025-CVR-854",
+    "year": 2025,
+    "prefix": "CVR",
+    "type": "Commitment / Covenant",
+    "address": "918 EAST 66TH STREET",
+    "township": "Washington",
+    "council_district": 7,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-CVR-854 (Amended) | 918 East 66th Street Washington Township, Council District #7 Monon Investments, by Misha Rabinowitch Rezoning of 0.58-acre from the D-4 (FF) (TOD) district to the MU-2 (FF) (TOD) district to legally establish the existing office use and surface parking lot. Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for a five-foot west side transitional yard setback (minimum of 15-foot side transitional yard setback required), a 10- foot front yard setback (minimum 15-foot front yard setback required), and a 0.5-foot rear transit",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.122529,
+     39.717727
+    ]
+   },
+   "properties": {
+    "case": "2026-CVR-855",
+    "year": 2026,
+    "prefix": "CVR",
+    "type": "Commitment / Covenant",
+    "address": "2206 AND 2242 EAST WERGES AVENUE",
+    "township": "Perry",
+    "council_district": 19,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-CVR-855 | 2206 and 2242 East Werges Avenue Perry Township, Council District #19 International Union of Elevator Constructors, Local Union #34, by Farrah Goodall Rezoning of 1.66 acres from the D-5 and SU-7 districts to the SU-7 district to provide for continued not-for-profit uses. Variance of development standards of the Consolidated Zoning and Subdivision Ordinance to provide for an existing 6-foot-tall chain link fence within the front yards along East Werges Avenue, Saint Paul Street and Harlan Street (maximum 3.5-foot-tall fence permitted in front yards and chain link permitted in re",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.06933,
+     39.803346
+    ]
+   },
+   "properties": {
+    "case": "2026-CVR-858",
+    "year": 2026,
+    "prefix": "CVR",
+    "type": "Commitment / Covenant",
+    "address": "2490 NORTH GRAHAM AVENUE",
+    "township": "Warren",
+    "council_district": 9,
+    "zoning_from": "I-2",
+    "zoning_to": "I-3",
+    "summary": "2026-CVR-858 | 2490 North Graham Avenue Warren Township, Council District # 9 Destiny Group, LLC, by Russell Brown Rezoning of 3.25 acres from the I-2 district to the I-3 district to provide for industrial uses. Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for use of gravel for an outdoor storage and maneuvering area (hard-surfaced area that provides a durable and dust- free surface required). Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of th",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-7505073842764cfe8e28da2ab4351852.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.154846,
+     39.755577
+    ]
+   },
+   "properties": {
+    "case": "2026-REG-067",
+    "year": 2026,
+    "prefix": "REG",
+    "type": "Other",
+    "address": "639 SOUTH DELAWARE STREET",
+    "township": "Center",
+    "council_district": 18,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-REG-067 | 639 South Delaware Street Center Township, Council District #18, zoned I-3 (RC) Eli Lilly & Co, by Calvin Straub Regional Center Approval to provide for the demolition of a four-story building and the installation of a new elevated steel pipe arbor. 2.",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-02bacdedf2164dd695bf65ab923fb298.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.154298,
+     39.769515
+    ]
+   },
+   "properties": {
+    "case": "2026-REG-068",
+    "year": 2026,
+    "prefix": "REG",
+    "type": "Other",
+    "address": "155 SOUTH DELAWARE STREET",
+    "township": "Center",
+    "council_district": 18,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-REG-068 | 155 South Delaware Street Center Township, Council District #18, zoned CBD-2 (RC) (TOD) Capital Improvement Board of Managers of Marion County Indiana Regional Center Approval to provide for a four-story addition consisting of 30,000 square feet of office, conference, and locker rooms and renovated surface parking lot. Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of the proposals are available for examination prior to the hearing by emailing planneroncall@indy.gov. Written objecti",
+    "board": "Hearing Examiner",
+    "meeting_date": "2026-12-17",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-02bacdedf2164dd695bf65ab923fb298.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.1024,
+     39.803534
+    ]
+   },
+   "properties": {
+    "kind": "resolution",
+    "case": "2026-A-016",
+    "title": "2026-A-016 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council Distric",
+    "summary": "2026-A-016 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council District #8, Center Township. (IEDI recommends approval of ten (10) years real property tax abatement.) 2.",
+    "address": "2505 North Sherman Drive",
+    "dollars": null,
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "type": "Tax incentive",
+    "year": 2026,
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.1024,
+     39.803534
+    ]
+   },
+   "properties": {
+    "kind": "resolution",
+    "case": "2026-A-017",
+    "title": "2026-A-017 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council Distric",
+    "summary": "2026-A-017 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Metrobloks, LLC, located at 2505 North Sherman Drive, Council District #8, Center Township. (IEDI recommends approval of fifteen (15) years enhanced personal property tax abatement.) 3.",
+    "address": "2505 North Sherman Drive",
+    "dollars": null,
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "type": "Tax incentive",
+    "year": 2026,
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.31074,
+     39.690497
+    ]
+   },
+   "properties": {
+    "kind": "resolution",
+    "case": "2026-A-057",
+    "title": "2026-A-057 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Novartis Manufacturing, LLC, located at 8520 Challenger Drive, Counci",
+    "summary": "2026-A-057 (For Public Hearing) Approves Final Economic Revitalization Area Resolution for Novartis Manufacturing, LLC, located at 8520 Challenger Drive, Council District #21, Decatur Township. (Recommend approval of six (6) years personal property tax abatement.) 4. 2026-E-005 Authorizes funding of $1,445,000 pursuant to I.C. 36-7-32 for capital expenditure investments in the HqO incubator space which serves as a public facility for high technology use in the 16 Tech Certified Technology Park of Indianapolis, located at 1200 Indiana Avenue in Center Township. BOND BANK: 5.",
+    "address": "8520 Challenger Drive",
+    "dollars": 1445000,
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "type": "Tax incentive",
+    "year": 2026,
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -85.949925,
+     39.916973
+    ]
+   },
+   "properties": {
+    "case": "2026-MOD-006",
+    "year": 2026,
+    "prefix": "MOD",
+    "type": "Modification",
+    "address": "12148 BAY RIDGE COURT",
+    "township": "Lawrence",
+    "council_district": 4,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-MOD-006 | 12148 Bay Ridge Court Lawrence Township, Council District #4 DP Nicole and Zachary Tomlinson Modification of the Development Statement related to 85-Z-3 to allow a 6-foot side yard setback (8-foot minimum required) for a 15-foot aggregate side yard setback (22-foot aggregate minimum required) for the construction of a proposed accessory structure. The development statement requires residential setbacks to be set by the Plat Restrictions as noted on the recorded plat, recorded as Instrument No. 87-0019406. 10.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.087834,
+     39.853987
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-018",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "5510 MILLERSVILLE ROAD",
+    "township": "Washington",
+    "council_district": 3,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-018 | 5510 Millersville Road Washington Township, Council District #3 R. Michael Thomas, by Ted Nolting Rezoning of 2.75-acres from the D-3 and C-4 districts to the C-3 district to provide for a veterinary hospital. 11.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.198938,
+     39.862101
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-084",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6014 MICHIGAN ROAD",
+    "township": "Washington",
+    "council_district": 2,
+    "zoning_from": "C-3",
+    "zoning_to": "I-1",
+    "summary": "2026-ZON-084 | 6014 Michigan Road Washington Township, Council District #2 AREC, by Sahithya Cheruku Rezoning of 5.62 acres from the I-2 district, D-2 district and C-3 district to the I-1 district to provide for a mini- warehouse / self-storage facility. 12.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.136714,
+     39.794681
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-096",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "2031 COLUMBIA AVENUE",
+    "township": "Center",
+    "council_district": 13,
+    "zoning_from": "I-3",
+    "zoning_to": "D-8",
+    "summary": "2026-ZON-096 | 2029 & 2031 Columbia Avenue Center Township, Council District #13 Keyon Johnson, by Kierra Duncan Rezoning of two lots, 0.175-acres, from the I-3 district to the D-8 district to provide for residential uses in TOD. 13.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.02588,
+     39.721076
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-100",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "3101 WILDWOOD FARMS BOULEVARD",
+    "township": "Franklin",
+    "council_district": 20,
+    "zoning_from": "D-P",
+    "zoning_to": "PK-1",
+    "summary": "2026-ZON-100 | 3101 Wildwood Farms Boulevard Franklin Township, Council District #20 Indianapolis Parks Foundation, by Daniel Krzywicki Rezoning of 28.27-acres from D-P to PK-1 to provide for park improvement 14.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.135837,
+     39.868962
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-069",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "1305 BROAD RIPPLE AVENUE",
+    "township": "Washington",
+    "council_district": 7,
+    "zoning_from": "D-5",
+    "zoning_to": "D-P",
+    "summary": "2026-PLT-069 (Amended) | 1305 Broad Ripple Avenue Washington Township, Council District #7 Zinkan Enterprises, by Misha Rabinowitch Rezoning of 1.54 acres from the D-5 district to the D-P district to provide for a mixed-use development consisting of 94 multi-family dwellings and approximately 9,000 square feet of neighborhood and service commercial uses. Approval of a Subdivision Plat to replat Lot 1 of Hoffman\u2019s Addition, resulting in the creation of Lot 1A of Broad Ripple Mixed-Use Development, and to vacate platted building line setbacks. 16. COMPANION PETITIONS SCHEDULED FOR INTIAL HEARING",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.200595,
+     39.853642
+    ]
+   },
+   "properties": {
+    "case": "2026-CPL-833",
+    "year": 2026,
+    "prefix": "CPL",
+    "type": "Other",
+    "address": "2155 KESSLER BOULEVARD",
+    "township": "Washington",
+    "council_district": 2,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-CPL-833 | 2155 Kessler Boulevard, West Drive Washington Township, Council District #2 Broadmoor Investments, LLC, by Joseph D. Calderon Rezoning of 16.881 acres from the SU-34 (FF) district to the D-P (FF) district to provide for a single-family detached development. Approval of a Subdivision Plat to be known as Ross Village at Broadmoor, dividing 16.881 acres into 21 single- family detached lots, with a waiver of the required basic and additional open space components and minimum standards for residential subdivisions (subdivisions with more than 20 dwelling units shall provide a multipu",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2026-12-16",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158472,
+     39.692893
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-044",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "4914 SOUTH MERIDIAN STREET",
+    "township": "Perry",
+    "council_district": 22,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-044 | 4914 South Meridian Street Perry Township, Council District #22, zoned D-A Matthew Bowen Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for a six- foot tall perimeter black chain link fence (maximum 3.5-foot-tall fence permitted in front yards). **Staff to request continuance to the January 19, 2026 hearing. 2.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.145147,
+     39.717197
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-053",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "744 EAST WERGES AVENUE",
+    "township": "Perry",
+    "council_district": 23,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-053 | 728, 732, 736, 740, & 744 East Werges Avenue Perry Township, Council District #23, zoned D-5 Shane Burns Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for the construction of four-unit multi-unit houses with three shared driveways encroaching into required side yard setbacks (2-foot setback required). **This petition will either be continued to the January 19, 2027 hearing or withdrawn. 3.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.038538,
+     39.811008
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-054",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "7355 EAST 30TH STREET",
+    "township": "Warren",
+    "council_district": 9,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-054 | 7355 East 30th Street Warren Township, Council District #9, zoned I-2 (FW) (FF) Snook Properties 2, LLC, by Joe Calderon Variance of use and development standards of the Consolidated Zoning and Subdivision Ordinance to allow for a heavy equipment rental use within the floodway (not permitted) and within the required stream protection corridor of the Pleasant Run North Branch (60-foot separation from bank of stream required), and for accessory outdoor storage and operations within 500 feet of a protected district (not permitted), 295.2% the size of the gross floor area of enclose",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.052167,
+     39.728541
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-056",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "6613 SOUTHEASTERN AVENUE",
+    "township": "Warren",
+    "council_district": 20,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-056 | 6613 Southeastern Avenue Warren Township, Council District #20, zoned D-2 Peggy Blackburn, by April D. Fisher Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to permit an 104 square-foot accessory structure (gazebo) located in the front yard. **This petition has been automatically continued to the January 19, 2027 hearing. Petitions for Public Hearing PETITIONS TO BE EXPEDITED: 5.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.153259,
+     39.746236
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-047",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "1501 KENNINGTON STREET",
+    "township": "Center",
+    "council_district": 18,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-047 | 1501 Kennington Street Center Township, Council District #18, zoned D-5 DMD, by Richard Acevedo Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to allow a minimum lot width of 38 feet (60 feet required), a minimum lot size area of 3,250 SF (7,200 SF required), a zero-corner side yard setback (8 feet required) with a front yard setback of 35 feet (10-19.9 feet required) for the construction of a residential duplex. 6.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.003095,
+     39.769678
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-052",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "9400 BURK ROAD",
+    "township": "Warren",
+    "council_district": 20,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-052 | 9400 Burk Road Warren Township, Council District #20, zoned I-2 DHB Properties, by Joseph Csikos Variance of Use and Development Standards of the Consolidated Zoning and Subdivision Ordinance to allow encroachment into the minimum required 30-foot side yard setback on both the eastern side and western side setbacks, a transitional side yard of 7-foot (50 feet required), with a gravel surface area for an outdoor storage (not permitted) for the construction of a light industrial facility. 7.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.172591,
+     39.78086
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-055",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "805 W 10TH STREET",
+    "township": "Center",
+    "council_district": 12,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-055 | 805 W 10th Street Center Township, Council District 12, zoned C-S (RC) Indy Avenue LLC, by Joe Calderon Variance of development standards of the Consolidated Zoning and Subdivision Ordinance to allow for a trash dumpster/enclosure to be located in a front transitional yard (not permitted). 8.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.116513,
+     39.792766
+    ]
+   },
+   "properties": {
+    "case": "2026-UV3-024",
+    "year": 2026,
+    "prefix": "UV3",
+    "type": "Variance / Special Exception",
+    "address": "1901 NORTH RURAL STREET",
+    "township": "Center",
+    "council_district": 13,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV3-024 | 1901 North Rural Street Center Township, Council District #13, zoned MU-1 (TOD) Stacey Munns Variance of use and development standards of the Consolidated Zoning and Subdivision Ordinance to provide for the operation of outdoor storage of tires and outdoor services of existing tire shop (not permitted). PETITIONS FOR PUBLIC HEARING (Transferred Petitions): PETITIONS FOR PUBLIC HEARING (Continued Petitions): 9.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.0827,
+     39.78148
+    ]
+   },
+   "properties": {
+    "case": "2026-UV3-018",
+    "year": 2026,
+    "prefix": "UV3",
+    "type": "Variance / Special Exception",
+    "address": "5135 EAST 10TH STREET",
+    "township": "Warren",
+    "council_district": 14,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV3-018 | 5135 East 10th Street Warren Township, Council District #14, zoned C-4 Bhatti Brothers, Inc, by Joseph Csikos Variance of Use and Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for a 160-square foot accessory storage container (not permitted), with a one-foot south side transitional yard setback (10-foot transitional yard setback required). PETITIONS FOR PUBLIC HEARING (New Petitions): 10.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.063939,
+     39.764538
+    ]
+   },
+   "properties": {
+    "case": "2026-DV3-051",
+    "year": 2026,
+    "prefix": "DV3",
+    "type": "Variance / Special Exception",
+    "address": "345 SOUTH ARLINGTON AVENUE",
+    "township": "Warren",
+    "council_district": 14,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV3-051 | 345 South Arlington Avenue Warren Township, Council District #14, zoned D-5 Natalie Backus (Shoaf) Variance of Use and Development Standards of the Consolidated Zoning and Subdivision Ordinance to allow for the establishment of a 6-foot-tall fence (2.5-foot height maximum) within the required clear-sight triangular area from the intersection of Ivanhoe St and the rear alleyway (not permitted). 11.",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.064048,
+     39.771488
+    ]
+   },
+   "properties": {
+    "case": "2026-UV3-025",
+    "year": 2026,
+    "prefix": "UV3",
+    "type": "Variance / Special Exception",
+    "address": "11 NORTH ARLINGTON AVENUE",
+    "township": "Warren",
+    "council_district": 14,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV3-025 | 11 North Arlington Avenue Warren Township, Council District #14, zoned C-4 (TOD) / D-5 (TOD) Gary L. Hibbard Variance of use and development standards of the Consolidated Zoning and Subdivision Ordinance to provide for the placement of two accessory storage containers (not permitted) and a 5-foot eastern rear yard setback (20 feet required). Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of the proposals are available for examination prior to the hearing by emailing planneroncall@in",
+    "board": "BZA III",
+    "meeting_date": "2026-12-15",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
+    "ingested": "2026-12-12"
+   }
   }
  ],
- "updated": "2026-12-10T01:16:55+00:00"
+ "updated": "2026-12-12T03:57:20+00:00"
 }
