@@ -592,13 +592,31 @@ function showVerdict(district,label){
 }
 function setLead(h,p){document.getElementById('leadHead').textContent=h;document.getElementById('leadBody').textContent=p}
 
-/* ---------- address search: Census geocoder, Nominatim fallback ---------- */
+/* ---------- address search: City address points, then Census, then Nominatim ---------- */
+/* The City's own address points come first. The Census geocoder only estimates a
+   spot along the block, which can land on a neighbour's lot and report its zoning. */
+async function cityGeocode(q){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),6000);
+  try{
+    const r=await fetch('https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer/findAddressCandidates'
+      +'?outSR=4326&maxLocations=6&outFields=Loc_name,Addr_type,StAddr,City,Postal&f=json&SingleLine='+encodeURIComponent(q),{signal:ctl.signal});
+    const j=await r.json();
+    const ok=(j.candidates||[]).filter(c=>c.score>=90&&c.attributes&&/^(PointAddress|Parcel)$/.test(c.attributes.Addr_type));
+    if(!ok.length) return null;
+    ok.sort((a,b)=>b.score-a.score||(a.attributes.Addr_type==='PointAddress'?-1:1));
+    const best=ok[0], st=best.attributes.StAddr||String(best.address||'').split(',')[0];
+    const par=ok.find(c=>c.attributes.Addr_type==='Parcel'&&c.attributes.StAddr===st);     // the parcel record names the city more reliably
+    const city=(par||best).attributes.City||'INDIANAPOLIS', zip=best.attributes.Postal||'';
+    return {lat:+best.location.y,lng:+best.location.x,label:st+', '+city+', IN'+(zip?', '+zip:''),exact:true};
+  }catch(e){ return null; }
+  finally{ clearTimeout(t); }
+}
 document.getElementById('addr').addEventListener('keydown',async e=>{
   if(e.key!=='Enter') return;
   const q=e.target.value.trim(); if(!q||!currentUse) {if(!currentUse) alert('Pick a use first.'); return;}
   const full=/indian|,\s*in/i.test(q)?q:(q+', Indianapolis, IN');
-  let hit=null;
-  try{
+  let hit=await cityGeocode(q);
+  if(!hit) try{
     const u='https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address='+encodeURIComponent(full);
     const j=await (await fetch(u)).json();
     const m=j.result&&j.result.addressMatches&&j.result.addressMatches[0];

@@ -433,6 +433,26 @@ function measure(lat,lng){
           edge:landM2<circleM2*.995, circleAcres:circleM2/4046.8564224};
 }
 function roundStalls(n){return n>=1000?Math.round(n/100)*100:Math.round(n/10)*10;}
+async function cityGeocode(q){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),6000);
+  try{
+    const r=await fetch('https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer/findAddressCandidates'
+      +'?outSR=4326&maxLocations=6&outFields=Loc_name,Addr_type,StAddr,City,Postal&f=json&SingleLine='+encodeURIComponent(q),{signal:ctl.signal});
+    const j=await r.json();
+    const ok=(j.candidates||[]).filter(c=>c.score>=90&&c.attributes&&/^(PointAddress|Parcel)$/.test(c.attributes.Addr_type));
+    if(!ok.length) return null;
+    ok.sort((a,b)=>b.score-a.score||(a.attributes.Addr_type==='PointAddress'?-1:1));
+    const best=ok[0], st=best.attributes.StAddr||String(best.address||'').split(',')[0];
+    const par=ok.find(c=>c.attributes.Addr_type==='Parcel'&&c.attributes.StAddr===st);     // the parcel record names the city more reliably
+    const city=(par||best).attributes.City||'INDIANAPOLIS', zip=best.attributes.Postal||'';
+    return {lat:+best.location.y,lng:+best.location.x,label:st+', '+city+', IN'+(zip?', '+zip:''),exact:true};
+  }catch(e){ return null; }
+  finally{ clearTimeout(t); }
+}
+async function findAddress(q){
+  const full=/indian|,\s*in\b/i.test(q)?q:(q+', Indianapolis, IN');
+  return (await cityGeocode(q))||(await censusGeocode(full))||(await nominatim(full));
+}
 function censusGeocode(full){
   return new Promise(resolve=>{
     const cb='__geo'+Date.now()+Math.floor(Math.random()*1e4), s=document.createElement('script');
@@ -648,9 +668,8 @@ $('copyBtn').addEventListener('click',()=>{
 });
 $('askForm').addEventListener('submit',async e=>{
   e.preventDefault(); const q=$('askAddr').value.trim(); if(!q) return;
-  const full=/indian|,\s*in\b/i.test(q)?q:(q+', Indianapolis, IN');
   $('askHint').textContent='Finding that address\u2026';
-  const hit=(await censusGeocode(full))||(await nominatim(full));
+  const hit=await findAddress(q);
   if(!hit){ $('askHint').textContent='Couldn\u2019t find that address. Try adding the street type (St, Ave, Dr).'; return; }
   location.href='/report?at='+hit.lat.toFixed(5)+','+hit.lng.toFixed(5)+'&label='+encodeURIComponent(hit.label);
 });

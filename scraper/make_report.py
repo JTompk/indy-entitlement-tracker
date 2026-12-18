@@ -27,7 +27,7 @@ HEADER_CSS = between(p, '  /* ---------- site header: identical', '</style>')
 NAV = between(p, '<header class="topbar" id="topbar">', '</header>', True)
 last = p.rindex('<script>'); MENU_JS = p[last:p.index('</script>', last) + len('</script>')]
 GEOM = '\n'.join(fn(n) for n in ('decodeRing', 'lotLatLngs', 'grid', 'toXY', 'ringArea', 'circlePoly',
-                                  'clipRing', 'pointInRing', 'measure', 'roundStalls', 'censusGeocode', 'nominatim'))
+                                  'clipRing', 'pointInRing', 'measure', 'roundStalls', 'cityGeocode', 'findAddress', 'censusGeocode', 'nominatim'))
 
 T = r'''<!DOCTYPE html>
 <html lang="en">
@@ -497,9 +497,8 @@ $('copyBtn').addEventListener('click',()=>{
 });
 $('askForm').addEventListener('submit',async e=>{
   e.preventDefault(); const q=$('askAddr').value.trim(); if(!q) return;
-  const full=/indian|,\s*in\b/i.test(q)?q:(q+', Indianapolis, IN');
   $('askHint').textContent='Finding that address\u2026';
-  const hit=(await censusGeocode(full))||(await nominatim(full));
+  const hit=await findAddress(q);
   if(!hit){ $('askHint').textContent='Couldn\u2019t find that address. Try adding the street type (St, Ave, Dr).'; return; }
   location.href='/report?at='+hit.lat.toFixed(5)+','+hit.lng.toFixed(5)+'&label='+encodeURIComponent(hit.label);
 });
