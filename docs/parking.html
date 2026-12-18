@@ -606,7 +606,7 @@ $('copyLink').addEventListener('click',()=>{
    system share sheet; computers get save / copy plus post links.         */
 let shareBlob=null, shareObjUrl=null, shareFile=null, shareText='', shareNativeOk=false, shareCopyOk=false;
 const NOTE={
-  native:'Tap an icon and pick the app. The image and caption go with it.',
+  native:'Tap an icon, then pick the app from the row that slides up (look under More if it is missing). The caption is copied for you to paste.',
   copy:'Each icon copies the image and opens a post with the caption filled in. Paste to attach the image.',
   copied:'Image copied. Paste it into the post that just opened.',
   none:'Save the image, then attach it to your post.',
@@ -764,7 +764,13 @@ function closeShare(){ $('share').hidden=true; try{$('shareBtn').focus()}catch(e
    sheet exists (phones), every icon hands it the image and caption, and the
    visitor picks the app. Elsewhere an icon copies the image and opens the post
    so it can be pasted straight in. */
-function nativeShare(){ navigator.share({files:[shareFile],text:shareText}).catch(()=>{}); }
+function nativeShare(){
+  /* Image only: on iPhones a picture sent together with text hides apps that
+     would otherwise take the picture, X among them. The caption goes to the
+     clipboard instead, ready to paste into the post. */
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(shareText).catch(()=>{}); }catch(e){}
+  navigator.share({files:[shareFile]}).catch(()=>{});
+}
 $('shareNative').addEventListener('click',nativeShare);
 document.querySelectorAll('.share-nets a').forEach(a=>a.addEventListener('click',e=>{
   if(shareNativeOk){ e.preventDefault(); nativeShare(); return; }
