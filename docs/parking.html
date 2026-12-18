@@ -293,7 +293,8 @@
       <button class="sharebtn" id="shareBtn" type="button">Share this map</button>
       <button class="linkbtn" id="copyLink" type="button">Copy a link</button>
     </div>
-    <a class="r-next" id="rNext" target="_top">See what&rsquo;s proposed in this mile &rarr;</a>
+    <a class="r-next" id="rNext" target="_top">See what&rsquo;s proposed in this mile &rarr;</a><br>
+    <a class="r-next" id="rReport" target="_top" style="margin-top:6px">Get the full report for this address &rarr;</a>
   </div>
 
   <div class="report">
@@ -602,7 +603,9 @@ function showAt(lat,lng,label){
     ?'Part of this circle falls outside Marion County, where the layer stops. These figures cover the '+fmt(m.landAcres)+' acres on the Marion County side.'
     :'';
   $('copyLink').textContent='Copy a link';
-  $('rNext').href='https://map.indyimby.com/?at='+lat.toFixed(5)+','+lng.toFixed(5)+(/^(Dropped|Shared) pin/.test(label)?'':'&label='+encodeURIComponent(label));
+  const nextQ='at='+lat.toFixed(5)+','+lng.toFixed(5)+(/^(Dropped|Shared) pin/.test(label)?'':'&label='+encodeURIComponent(label));
+  $('rNext').href='https://map.indyimby.com/?'+nextQ;
+  $('rReport').href='https://map.indyimby.com/report?'+nextQ;
   $('result').classList.add('show');
   if(EMBED){                        // the result takes its place beside or below the map; reframe to the new size
     document.body.classList.add('has-result');

@@ -277,7 +277,8 @@ const weekParam = urlq.get('week');
   const pin = L.circleMarker(here, {radius:7, weight:2, color:'#232320', fillColor:'#FAD980', fillOpacity:1}).addTo(map);
   pin.bindPopup('<b>' + esc(label || 'Your spot') + '</b><br>The ring is one mile out. Tap a dot to read the proposal.'
     + '<br><a href="/build?' + q + '" target="_top">What can I build here?</a>'
-    + '<br><a href="/parking?' + q + '" target="_top">How much of this mile is parking?</a>');
+    + '<br><a href="/parking?' + q + '" target="_top">How much of this mile is parking?</a>'
+    + '<br><a href="/report?' + q + '" target="_top"><b>Full report for this address</b></a>');
   map.setView(here, 14);
   if(window.self === window.top) setTimeout(()=>pin.openPopup(), 600);
 })();
