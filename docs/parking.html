@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://map.indyimby.com/parking">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +23,7 @@
     --ink-soft:#6E6E68; --hairline:#E3E2DB;
   }
   *{box-sizing:border-box;margin:0}
+  [hidden]{display:none!important}
   html,body{height:100%}
   body{font-family:'Fraunces',Georgia,serif;color:var(--ink);background:var(--paper);display:flex;-webkit-font-smoothing:antialiased}
 
@@ -73,6 +75,29 @@
   .r-note{font-family:'Jost',sans-serif;font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:10px}
   .linkbtn{font-family:'Jost',sans-serif;margin-top:14px;padding:9px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0}
   .linkbtn:hover{background:var(--accent)}
+  .r-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .r-actions .linkbtn{margin-top:0}
+  .sharebtn{font-family:'Jost',sans-serif;padding:10px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0;text-decoration:none;display:inline-block}
+  .sharebtn:hover{background:var(--accent);color:var(--ink)}
+  .sharebtn[disabled]{opacity:.6;cursor:progress}
+
+  /* ---------- share sheet ---------- */
+  .share{position:fixed;inset:0;z-index:2000;background:rgba(35,35,32,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+  .share-box{position:relative;background:var(--paper);border:1px solid var(--ink);width:100%;max-width:400px;max-height:100%;overflow-y:auto;padding:14px 16px 14px}
+  .share-box .eyebrow{line-height:28px;margin-bottom:8px}
+  .share-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:none;background:none;font-family:'Jost',sans-serif;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+  .share-x:hover{background:var(--accent)}
+  #shareImg{display:block;width:100%;max-height:52vh;object-fit:contain;background:#EFEEE8;border:1px solid var(--hairline)}
+  .share-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .share-row .sharebtn,.share-row .linkbtn{margin-top:0;padding:8px 12px;font-size:10px;text-decoration:none;display:inline-block}
+  .share-nets{display:flex;gap:6px;margin-left:auto}
+  .share-nets a{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:14px}
+  .share-nets a:hover{background:var(--accent)}
+  .fa-brands{font:var(--fa-font-brands);-webkit-font-smoothing:antialiased;display:inline-block}
+  .fa-brands::before{content:var(--fa)}
+  .share-cap{font-family:'Jost',sans-serif;font-size:12.5px;line-height:1.5;margin-top:10px;color:var(--ink);overflow-wrap:anywhere}
+  .share-cap button{font:inherit;font-weight:500;background:none;border:none;padding:0;margin-left:4px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
+  .share-note{font-family:'Jost',sans-serif;font-size:11px;line-height:1.5;color:var(--ink-soft);margin-top:8px}
 
   /* ---------- the report ---------- */
   .report{margin-top:14px;background:var(--accent);padding:18px}
@@ -211,7 +236,10 @@
     </div>
     <div class="r-line" id="rRatio"></div>
     <div class="r-note" id="rEdge"></div>
-    <button class="linkbtn" id="copyLink" type="button">Copy a link to this map</button>
+    <div class="r-actions">
+      <button class="sharebtn" id="shareBtn" type="button">Share this map</button>
+      <button class="linkbtn" id="copyLink" type="button">Copy a link</button>
+    </div>
   </div>
 
   <div class="report">
@@ -240,9 +268,31 @@
   figure. Residents are 2020 Census blocks whose center falls inside the
   circle. This measures supply, not use: nothing here counts parked cars.
   Circles that cross the county line count the Marion County side only.
-  Part of <a href="https://indyimby.com" target="_top">IndyIMBY</a> ·
+  Part of <a href="https://indyimby.com" target="_top">IndyIMBY</a> //
   <a href="index.html" target="_top">back to the tracker</a></p>
 </aside>
+
+<div class="share" id="share" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="share-box">
+    <button class="share-x" id="shareClose" type="button" aria-label="Close">&times;</button>
+    <div class="eyebrow" id="shareTitle">Share your mile</div>
+    <img id="shareImg" alt="">
+    <div class="share-row">
+      <button class="sharebtn" id="shareNative" type="button" hidden>Share</button>
+      <a class="sharebtn" id="shareSave" download="my-mile-of-parking.png">Save</a>
+      <button class="linkbtn" id="shareCopyImg" type="button" hidden>Copy</button>
+      <div class="share-nets">
+        <a id="shX" target="_blank" rel="noopener" title="Post on X" aria-label="Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+        <a id="shBsky" target="_blank" rel="noopener" title="Post on Bluesky" aria-label="Post on Bluesky"><i class="fa-brands fa-bluesky" aria-hidden="true"></i></a>
+        <a id="shThreads" target="_blank" rel="noopener" title="Post on Threads" aria-label="Post on Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+        <a id="shFb" target="_blank" rel="noopener" title="Share on Facebook" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a id="shLi" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="share-cap"><span id="shareCap"></span> <button id="shareCopyCap" type="button">Copy caption</button></div>
+    <p class="share-note">The icons open a post with the caption filled in; attach the saved image. Your address is not on the image, but the circle is centered on the spot you mapped.</p>
+  </div>
+</div>
 
 <div id="map">
   <div id="loading">Loading every surface lot in the county…</div>
@@ -259,6 +309,11 @@ const CFG = {
   contextUrl: 'data/parking_context.json',
   reportUrl: 'https://docs.proformus.com/parking-study/',
   nseg: 180,                    // sides of the polygon standing in for the circle
+  shareUrl: 'https://indyimby.com/parking/',   // the link every shared post carries
+  basemap: {
+    url: 'https://map.indyimby.com/data/indy.pmtiles',
+    flavor: 'light', lang: 'en', maxDataZoom: 15, maxZoom: 19,
+  },
 };
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -267,12 +322,8 @@ const fmt=n=>Math.round(n).toLocaleString('en-US');
 /* ---------- map ---------- */
 const map=L.map('map',{zoomSnap:.5}).setView([39.7838,-86.1520],11);
 protomapsL.leafletLayer({
-  url: 'https://map.indyimby.com/data/indy.pmtiles',
-  flavor: 'light',
-  lang: 'en',
-  maxDataZoom: 15,
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://protomaps.com">Protomaps</a> &middot; lots: IndyGIS'
+  ...CFG.basemap,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> // <a href="https://protomaps.com">Protomaps</a> // lots: IndyGIS'
 }).addTo(map);
 
 /* draw order: county lots < veil outside the mile < lots inside the mile < ring + pin */
@@ -463,7 +514,7 @@ function showAt(lat,lng,label){
   $('rAddr').textContent=label;
   $('rShare').textContent=m.share.toFixed(1)+'%';
   const ac=m.acres<10?m.acres.toFixed(1):fmt(m.acres);
-  $('rAcres').textContent=ac+' acres of lot in '+fmt(m.landAcres)+' acres · '+fmt(m.nLots)+' lots';
+  $('rAcres').textContent=ac+' acres of lot in '+fmt(m.landAcres)+' acres // '+fmt(m.nLots)+' lots';
   const scale=Math.max(20,Math.ceil(Math.max(m.share,c.parking_share_pct)/10)*10);
   $('rBar').style.width=Math.min(100,100*m.share/scale)+'%';
   $('rTick').style.left='calc('+(100*c.parking_share_pct/scale)+'% - 1px)';
@@ -476,7 +527,7 @@ function showAt(lat,lng,label){
   else rank='Less of this mile is parking lot than the mile around <mark><b>'+(100-m.rank)+'%</b></mark> of Marion County residents.';
   $('rRank').innerHTML=rank;
 
-  const stalls=m.stalls>=1000?Math.round(m.stalls/100)*100:Math.round(m.stalls/10)*10;
+  const stalls=roundStalls(m.stalls);
   $('rPeople').textContent=fmt(m.people);
   $('rStalls').textContent=(stalls?'about ':'')+fmt(stalls);
   const top=Math.max(m.people,stalls,1);
@@ -492,11 +543,12 @@ function showAt(lat,lng,label){
   $('rEdge').textContent=m.edge
     ?'Part of this circle falls outside Marion County, where the layer stops. These figures cover the '+fmt(m.landAcres)+' acres on the Marion County side.'
     :'';
-  $('copyLink').textContent='Copy a link to this map';
+  $('copyLink').textContent='Copy a link';
   $('result').classList.add('show');
   if(window.__reveal) window.__reveal();
 }
 
+function roundStalls(n){return n>=1000?Math.round(n/100)*100:Math.round(n/10)*10;}
 function say(text){const m=$('msg');m.textContent=text;m.classList.add('show');}
 function hideMsg(){$('msg').classList.remove('show');}
 
@@ -545,6 +597,152 @@ $('copyLink').addEventListener('click',()=>{
   const ok=()=>{$('copyLink').textContent='Link copied'};
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok,()=>prompt('Copy this link:',u));
   else prompt('Copy this link:',u);
+});
+
+/* ================= SHARE =================
+   Builds a 1080 x 1080 picture of the mile in the browser: basemap, lots,
+   circle, and the headline numbers. Nothing is uploaded. Phones get the
+   system share sheet; computers get save / copy plus post links.         */
+let shareBlob=null, shareObjUrl=null;
+
+function shareCaption(m){
+  const stalls=roundStalls(m.stalls);
+  let s=m.share.toFixed(1)+'% of the land within a mile of me is surface parking lot';
+  if(m.people>0&&stalls>0) s+=': about '+fmt(stalls)+' stalls for '+fmt(m.people)+' residents';
+  return s+'. Map your own mile:';
+}
+
+async function buildShareImage(m,withTiles){
+  const W=1080,H=1080,MH=700,c0=CTX.county;
+  try{await Promise.all(['500 150px Jost','600 30px Jost','500 40px Fraunces','400 21px "IBM Plex Mono"'].map(f=>document.fonts.load(f)));}catch(e){}
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const c=cv.getContext('2d');
+  c.fillStyle='#FBFBF8'; c.fillRect(0,0,W,H);
+  c.fillStyle='#EFEEE8'; c.fillRect(0,0,W,MH);
+
+  /* an off-screen map, framed on the circle, so the picture never depends on
+     how the visitor happens to have the real map zoomed */
+  const host=document.createElement('div');
+  host.style.cssText='position:fixed;left:-20000px;top:0;width:'+W+'px;height:'+MH+'px;pointer-events:none';
+  document.body.appendChild(host);
+  const om=L.map(host,{zoomSnap:0,zoomControl:false,attributionControl:false,fadeAnimation:false,zoomAnimation:false});
+  try{
+    om.fitBounds(m.bounds,{padding:[44,44],animate:false});
+    if(withTiles){
+      const layer=protomapsL.leafletLayer(CFG.basemap);
+      await new Promise(res=>{const t=setTimeout(res,8000); layer.on('load',()=>{clearTimeout(t);res();}); layer.addTo(om);});
+      await new Promise(res=>setTimeout(res,400));          // let labels settle
+      const hr=host.getBoundingClientRect();
+      c.save(); c.beginPath(); c.rect(0,0,W,MH); c.clip();
+      host.querySelectorAll('canvas.leaflet-tile').forEach(t=>{
+        const r=t.getBoundingClientRect();
+        if(r.width&&t.width) c.drawImage(t,Math.floor(r.left-hr.left),Math.floor(r.top-hr.top),Math.ceil(r.width)+1,Math.ceil(r.height)+1);
+      });
+      c.restore();
+    }
+    const P=ll=>om.latLngToContainerPoint(ll);
+    const trace=ring=>{for(let i=0;i<ring.length;i++){const p=P(ring[i]); if(i) c.lineTo(p.x,p.y); else c.moveTo(p.x,p.y);} c.closePath();};
+    c.save(); c.beginPath(); c.rect(0,0,W,MH); c.clip();
+    /* every lot in frame, then the veil outside the mile, then the lots inside it */
+    const b=om.getBounds(),Wd=b.getWest(),Ed=b.getEast(),Sd=b.getSouth(),Nd=b.getNorth();
+    c.beginPath();
+    for(const lot of LOTS){ if(lot.e<Wd||lot.w>Ed||lot.n<Sd||lot.s>Nd) continue; lotLatLngs(lot).forEach(trace); }
+    c.fillStyle='rgba(233,105,95,.8)'; c.fill('evenodd');
+    const circ=[]; for(let i=0;i<CFG.nseg;i++) circ.push([m.lat+m.C.cy[i]/m.g.ky,m.lng+m.C.cx[i]/m.g.kx]);
+    c.beginPath(); c.rect(0,0,W,MH); trace(circ);
+    c.fillStyle='rgba(251,251,248,.62)'; c.fill('evenodd');
+    c.fillStyle='#D9483B';
+    for(const shape of m.shapes){ c.beginPath(); shape.forEach(trace); c.fill('evenodd'); }
+    c.beginPath(); trace(circ); c.lineWidth=3; c.strokeStyle='#232320'; c.stroke();
+    c.restore();
+  }finally{ try{om.remove()}catch(e){} host.remove(); }
+
+  /* ---- the words ---- */
+  const sp=(v)=>{try{c.letterSpacing=v}catch(e){}};
+  const text=(t,x,y,font,color,align)=>{c.font=font;c.fillStyle=color;c.textAlign=align||'left';c.fillText(t,x,y);};
+  // tag on the map
+  sp('4px'); c.font='600 19px Jost'; const tag='ONE MILE // INDIANAPOLIS', tw=c.measureText(tag).width;
+  c.fillStyle='#FBFBF8'; c.fillRect(40,40,tw+32,44); c.strokeStyle='#232320'; c.lineWidth=1.5; c.strokeRect(40,40,tw+32,44);
+  text(tag,56,69,'600 19px Jost','#232320'); sp('0px');
+  /* the basemap's licence asks for this credit wherever the map is shown */
+  c.font='400 15px Jost'; const cr='\u00A9 OpenStreetMap // lots: IndyGIS', cw=c.measureText(cr).width;
+  c.fillStyle='rgba(251,251,248,.85)'; c.fillRect(W-cw-22,MH-30,cw+22,29);
+  text(cr,W-11,MH-10,'400 15px Jost','#6E6E68','right');
+  c.fillStyle='#232320'; c.fillRect(0,MH-1,W,3);
+
+  const num=m.share.toFixed(1)+'%';
+  c.font='500 150px Jost'; const nw=c.measureText(num).width;
+  text(num,50,MH+158,'500 150px Jost','#C4483D');
+  text('of my mile is',50+nw+30,MH+92,'500 44px Fraunces','#232320');
+  text('surface parking lot.',50+nw+30,MH+146,'500 44px Fraunces','#232320');
+
+  const stalls=roundStalls(m.stalls); let x=54; const y=MH+222;
+  const chip=(color,label)=>{c.fillStyle=color;c.fillRect(x,y-22,22,22);x+=34;text(label,x,y,'500 31px Jost','#232320');x+=c.measureText(label).width+38;};
+  if(m.people>0) chip('#2378C3',fmt(m.people)+' residents'); else chip('#2378C3','No residents counted');
+  chip('#E9695F',(stalls?'about ':'')+fmt(stalls)+' parking stalls');
+  const bits=[];
+  if(m.people>0&&stalls>0){const per=stalls/m.people; bits.push((per<.095?per.toFixed(2):per.toFixed(1))+' stalls per resident');}
+  bits.push((m.acres<10?m.acres.toFixed(1):fmt(m.acres))+' acres of lot');
+  bits.push('county overall '+c0.parking_share_pct.toFixed(1)+'%');
+  text(bits.join('  //  '),54,MH+268,'400 21px "IBM Plex Mono"','#6E6E68');
+
+  c.fillStyle='#E3E2DB'; c.fillRect(54,MH+298,W-108,2);
+  sp('3.5px'); c.font='600 30px Jost';
+  const a='INDY', b2='IMBY', aw=c.measureText(a).width, bw=c.measureText(b2).width, by=MH+350;
+  text(a,54,by,'600 30px Jost','#232320');
+  c.fillStyle='#FAD980'; c.fillRect(54+aw+4,by-30,bw+12,40);
+  text(b2,54+aw+10,by,'600 30px Jost','#232320');
+  sp('2.5px'); text('MAP YOUR MILE  //  INDYIMBY.COM/PARKING',W-54,by-2,'600 21px Jost','#232320','right'); sp('0px');
+
+  return await new Promise((res,rej)=>{try{cv.toBlob(bl=>bl?res(bl):rej(new Error('no image')),'image/png');}catch(e){rej(e);}});
+}
+
+async function openShare(){
+  if(!current) return;
+  const btn=$('shareBtn'); btn.disabled=true; btn.textContent='Making your image\u2026';
+  try{
+    try{shareBlob=await buildShareImage(current,true);}
+    catch(e){shareBlob=await buildShareImage(current,false);}      // basemap unavailable: lots and circle only
+  }catch(e){
+    say('Couldn\u2019t make the image on this device. \u201CCopy a link\u201D still works.');
+    btn.disabled=false; btn.textContent='Share this map'; return;
+  }
+  btn.disabled=false; btn.textContent='Share this map';
+  if(shareObjUrl) URL.revokeObjectURL(shareObjUrl);
+  shareObjUrl=URL.createObjectURL(shareBlob);
+  const cap=shareCaption(current), url=CFG.shareUrl, full=cap+' '+url, E=encodeURIComponent;
+  $('shareImg').src=shareObjUrl;
+  $('shareImg').alt='Map of one mile in Indianapolis with surface parking lots in red: '+current.share.toFixed(1)+'% of the land.';
+  $('shareSave').href=shareObjUrl;
+  $('shareCap').textContent=full;
+  $('shX').href='https://twitter.com/intent/tweet?text='+E(cap)+'&url='+E(url);
+  $('shBsky').href='https://bsky.app/intent/compose?text='+E(full);
+  $('shThreads').href='https://www.threads.net/intent/post?text='+E(full);
+  $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+E(url);
+  $('shLi').href='https://www.linkedin.com/sharing/share-offsite/?url='+E(url);
+  let file=null; try{file=new File([shareBlob],'my-mile-of-parking.png',{type:'image/png'});}catch(e){}
+  const canNative=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  $('shareNative').hidden=!canNative;
+  $('shareNative').onclick=()=>{navigator.share({files:[file],text:full}).catch(()=>{});};
+  /* where the system sheet exists it is the main button; otherwise saving is */
+  $('shareSave').className=canNative?'linkbtn':'sharebtn';
+  const canCopy=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
+  $('shareCopyImg').hidden=!canCopy; $('shareCopyImg').textContent='Copy'; $('shareCopyCap').textContent='Copy caption';
+  $('share').hidden=false; $('shareClose').focus();
+}
+function closeShare(){ $('share').hidden=true; try{$('shareBtn').focus()}catch(e){} }
+$('shareBtn').addEventListener('click',openShare);
+$('shareClose').addEventListener('click',closeShare);
+$('share').addEventListener('click',e=>{ if(e.target===$('share')) closeShare(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('share').hidden) closeShare(); });
+$('shareCopyImg').addEventListener('click',()=>{
+  navigator.clipboard.write([new ClipboardItem({'image/png':shareBlob})])
+    .then(()=>{$('shareCopyImg').textContent='Copied'},()=>{$('shareCopyImg').textContent='Use Save'});
+});
+$('shareCopyCap').addEventListener('click',()=>{
+  const t=$('shareCap').textContent, ok=()=>{$('shareCopyCap').textContent='Caption copied'};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,()=>prompt('Copy this caption:',t));
+  else prompt('Copy this caption:',t);
 });
 
 /* deep links: /parking?at=39.7684,-86.1581  or  /parking?q=1505+N+Delaware+St */
