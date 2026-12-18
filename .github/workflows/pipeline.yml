@@ -13,6 +13,10 @@ on:
         description: "Deep sweep: read 6 listing pages instead of 2"
         type: boolean
         default: false
+      alerts_test:
+        description: "Mile alerts test: draft alerts for the past 45 days, marked Test"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,6 +48,24 @@ jobs:
             python scraper/scrape.py
           fi
           python scraper/arcgis_pull.py
+
+      # ------------------------------------------ every run: mile alerts --
+      # People who signed up on map.indyimby.com/report get an email when a
+      # new case lands near them. Creates one Buttondown DRAFT per map square
+      # with news, addressed to that square's tag only (review + send by
+      # hand). To send automatically, set MILE_ALERTS_STATUS to about_to_send.
+      # A failure here never stops the rest of the pipeline.
+      - name: Mile alerts
+        continue-on-error: true
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          MILE_ALERTS_STATUS: draft
+        run: |
+          if [ "${{ inputs.alerts_test }}" = "true" ]; then
+            python scraper/mile_alerts.py --days 45 --replay
+          else
+            python scraper/mile_alerts.py
+          fi
 
       # ------------------------------------- Mondays only: build digest --
       - name: Decide whether to publish a digest

@@ -80,6 +80,13 @@
   .p-meta a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
   .p-when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap;text-align:right}
   .more{font-family:'Jost',sans-serif;font-size:13.5px;margin-top:12px}
+  .alert{margin-top:26px;padding:20px 22px 18px;background:var(--accent);border:1px solid var(--ink)}
+  .alert h3{font-family:'Fraunces',serif;font-size:21px;font-weight:500;line-height:1.25;margin:0;padding:0;border:0;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .alert p{font-family:'Jost',sans-serif;font-size:14px;line-height:1.55;margin:6px 0 0;max-width:60ch}
+  .alertrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .alertrow input[type=email]{flex:1 1 240px;min-width:0;font:400 16px 'Jost',sans-serif;padding:10px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0}
+  .alertrow input[type=email]:focus{outline:2px solid var(--ink);outline-offset:1px}
+  .alert .alertnote{font-size:12px;color:var(--ink);opacity:.8;margin-top:10px}
   .more a{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
   .empty{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--ink-soft);padding:14px 0;border-bottom:1px solid var(--hairline)}
 
@@ -231,6 +238,17 @@
       <h3 id="pRecentH">Heard in the past 12 months</h3>
       <ul class="plist" id="pRecent"></ul>
       <p class="more" id="pMore"></p>
+      <form class="alert no-print" id="alertForm" method="post" target="_blank"
+            action="https://buttondown.com/api/emails/embed-subscribe/jefferytompkins">
+        <h3>Get an email when something new is filed in this mile</h3>
+        <p>An alert goes out when a new proposal near here is put on a city hearing agenda. It comes with the Monday digest.</p>
+        <div class="alertrow">
+          <input type="email" name="email" id="alertEmail" placeholder="you@example.com" aria-label="Your email address" autocomplete="email" required>
+          <input type="hidden" name="metadata__cell" id="alertCell" value="">
+          <button type="submit" class="btn solid">Send me alerts</button>
+        </div>
+        <p class="alertnote">We keep your email and a map square about half a mile across, never the address you looked up, so an alert can reach a little past a mile. Unsubscribe from any email.</p>
+      </form>
     </section>
 
     <section id="secLot">
@@ -258,7 +276,7 @@
       <ol class="todo">
         <li>Read the proposals above. Each one links to the city agenda it appears on.</li>
         <li>If one matters to you, <a href="https://indyimby.com/how-to-testify/">show up and say so</a>. Two minutes at the microphone counts.</li>
-        <li>Get <a href="https://indyimby.com/#subscribe">the Monday digest</a> so new filings reach you.</li>
+        <li><a href="#alertForm">Sign up for alerts</a> so new filings in this mile reach you.</li>
         <li>Send this report to a neighbor with the link button at the top.</li>
       </ol>
     </section>
@@ -474,6 +492,7 @@ async function build(lat,lng,label){
   });
 
   /* ---------- head ---------- */
+  $('alertCell').value=Math.floor(lat*100)+'_'+Math.floor(lng*100);
   $('rLabel').textContent=label?prettyAddr(label):('The mile around '+lat.toFixed(4)+', '+lng.toFixed(4));
   $('rSub').textContent='Everything IndyIMBY tracks within one mile of this spot. Prepared '+today.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
     +(filings.updated?', from city records through '+longDate(String(filings.updated).slice(0,10))+'.':'.');
