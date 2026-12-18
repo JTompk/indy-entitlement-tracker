@@ -150,23 +150,31 @@
   html.embedded #panel{display:contents}
   html.embedded #grab,html.embedded .titleblock,html.embedded .report,html.embedded .credit,
   html.embedded #lookup h2,html.embedded #legendWrap h2{display:none}
-  html.embedded #lookup{grid-row:1;max-width:620px;padding:0 0 14px}
-  html.embedded #map{grid-row:2;height:480px;min-height:0;border:1px solid var(--ink);transition:none}
-  html.embedded #result{grid-row:3;margin-top:14px;background:var(--paper)}
-  html.embedded #legendWrap{grid-row:4;padding-top:10px}
+  /* The frame runs edge to edge and the page tells us how tall its window is
+     (--vph), so the map can fill the screen without the frame scrolling. */
+  html.embedded #lookup{grid-row:1;width:100%;max-width:700px;margin:0 auto;padding:0 24px 16px}   /* lines up with the page's text column */
+  html.embedded #map{grid-row:2;height:clamp(420px,calc(var(--vph,780px) - 170px),900px);min-height:0;
+    border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);transition:none}
+  html.embedded #result{grid-row:3;margin:16px 24px 0;background:var(--paper)}
+  html.embedded #legendWrap{grid-row:4;padding:10px 24px 0}
   html.embedded .legend{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:0}
   html.embedded .share{position:absolute;align-items:flex-start}
   html.embedded .share-box{max-height:none}
   html.embedded #shareImg{max-height:none}
   @media (min-width:860px){
-    html.embedded #map{height:540px}
-    html.embedded body.has-result{grid-template-columns:minmax(0,1fr) 360px;column-gap:16px}
+    html.embedded #legendWrap{padding:10px 32px 0}
+    html.embedded body.has-result{grid-template-columns:minmax(0,1fr) 420px}
     html.embedded body.has-result #lookup{grid-column:1/-1}
-    html.embedded body.has-result #map{grid-column:1;align-self:stretch;height:auto;min-height:540px}
-    html.embedded body.has-result #result{grid-column:2;grid-row:2;margin-top:0}
+    html.embedded body.has-result #map{grid-column:1;align-self:stretch;height:auto;min-height:clamp(420px,calc(var(--vph,780px) - 170px),900px);border-right:1px solid var(--ink)}
+    html.embedded body.has-result #result{grid-column:2;grid-row:2;margin:20px 32px 20px 24px}
     html.embedded body.has-result #legendWrap{grid-column:1/-1;grid-row:3}
   }
-  @media (max-width:560px){ html.embedded #map{height:360px} }
+  @media (max-width:560px){ html.embedded #map{height:clamp(340px,calc(var(--vph,700px)*.6),560px)} }
+  @media (max-width:760px){
+    html.embedded #lookup{padding:0 20px 16px}
+    html.embedded #result{margin:16px 20px 0}
+    html.embedded #legendWrap{padding:10px 20px 0}
+  }
 
   /* ---------- site topbar ---------- */
   .topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:1100;
@@ -916,6 +924,14 @@ $('shareCopyCap').addEventListener('click',()=>{
     var post=function(){try{parent.postMessage({type:'indyimby-parking-height',h:Math.ceil(document.documentElement.getBoundingClientRect().height)},'*')}catch(e){}};
     if(window.ResizeObserver) new ResizeObserver(post).observe(document.body);
     window.addEventListener('load',post); post();
+    /* ...and it tells us how tall its window is, so the map can fill the screen */
+    window.addEventListener('message',function(e){
+      var d=e.data; if(!d||d.type!=='indyimby-parking-viewport') return;
+      var h=Math.max(360,Math.min(2400,+d.h||0)); if(!h) return;
+      document.documentElement.style.setProperty('--vph',h+'px');
+      try{map.invalidateSize(); if(current&&current.bounds) map.fitBounds(current.bounds,{padding:[18,18],animate:false});}catch(err){}
+    });
+    try{parent.postMessage({type:'indyimby-parking-ready'},'*')}catch(e){}
     return;
   }
   var tb=document.getElementById('topbar'),btn=document.getElementById('tbBtn');
