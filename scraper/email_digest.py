@@ -302,7 +302,7 @@ def section_h2(label, count, anchor):
 
 def build_email(lookahead, lookback, hero_url=None, hero_kind="live"):
     now, today, horizon, upcoming, fresh, cats = select(lookahead, lookback)
-    subject = f"This week in Indy entitlement — {dg.nice_date(now)}"
+    subject = f"This week at the City-County Building — {dg.nice_date(now)}"
     post_url = f"{SITE_URL}/digest/{today}-this-week/"
     n_up, n_new = len(upcoming), len(fresh)
 
@@ -323,7 +323,7 @@ def build_email(lookahead, lookback, hero_url=None, hero_kind="live"):
              f'color:{SOFT};text-transform:uppercase">Monday digest &middot; '
              f'{esc(dg.nice_date(now))}</td></tr></table></td></tr>')
     L.append(f'<tr><td style="padding:22px 24px 0;font-family:{SERIF};font-size:30px;'
-             f'line-height:1.15;color:{INK};letter-spacing:-.01em">This week in Indy entitlement</td></tr>')
+             f'line-height:1.15;color:{INK};letter-spacing:-.01em">This week at the City-County Building</td></tr>')
 
     if not upcoming:
         L.append(f'<tr><td style="padding:14px 24px 0;font-family:{SERIF};font-size:17px;'

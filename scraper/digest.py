@@ -697,7 +697,7 @@ def build(lookahead, lookback):
 
     front = "\n".join([
         "---",
-        f"title: This week in Indy entitlement — {nice_date(now)}",
+        f"title: This week at the City-County Building — {nice_date(now)}",
         f"date: {today}",
         f"summary: {summary}",
         "---",
