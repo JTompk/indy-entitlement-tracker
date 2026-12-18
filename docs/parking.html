@@ -606,7 +606,7 @@ $('copyLink').addEventListener('click',()=>{
    system share sheet; computers get save / copy plus post links.         */
 let shareBlob=null, shareObjUrl=null, shareFile=null, shareText='', shareNativeOk=false, shareCopyOk=false;
 const NOTE={
-  native:'Tap an icon, then pick the app from the row that slides up (look under More if it is missing). The caption is copied for you to paste.',
+  native:'The icons open a post with the caption filled in. Use Share to send the image.',
   copy:'Each icon copies the image and opens a post with the caption filled in. Paste to attach the image.',
   copied:'Image copied. Paste it into the post that just opened.',
   none:'Save the image, then attach it to your post.',
@@ -755,15 +755,15 @@ async function openShare(){
   /* where the system sheet exists it is the main button; otherwise saving is */
   $('shareSave').className=canNative?'linkbtn':'sharebtn';
   const canCopy=shareCopyOk=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
-  $('shareNote').textContent=canNative?NOTE.native:(canCopy?NOTE.copy:NOTE.none);
+  $('shareNote').textContent=canCopy?NOTE.copy:(canNative?NOTE.native:NOTE.none);
   $('shareCopyImg').hidden=!canCopy; $('shareCopyImg').textContent='Copy'; $('shareCopyCap').textContent='Copy caption';
   $('share').hidden=false; $('shareClose').focus();
 }
 function closeShare(){ $('share').hidden=true; try{$('shareBtn').focus()}catch(e){} }
-/* A web link cannot carry a picture into a post. So: where the system share
-   sheet exists (phones), every icon hands it the image and caption, and the
-   visitor picks the app. Elsewhere an icon copies the image and opens the post
-   so it can be pasted straight in. */
+/* A web link cannot carry a picture into a post. So every icon opens the post
+   with the caption filled in and, where the browser allows, copies the image
+   first so it can be pasted straight in. The Share button is the other route:
+   it hands the image to the phone's own share sheet. */
 function nativeShare(){
   /* Image only: on iPhones a picture sent together with text hides apps that
      would otherwise take the picture, X among them. The caption goes to the
@@ -773,7 +773,6 @@ function nativeShare(){
 }
 $('shareNative').addEventListener('click',nativeShare);
 document.querySelectorAll('.share-nets a').forEach(a=>a.addEventListener('click',e=>{
-  if(shareNativeOk){ e.preventDefault(); nativeShare(); return; }
   if(shareCopyOk&&!a.dataset.linkonly){
     try{ navigator.clipboard.write([new ClipboardItem({'image/png':shareBlob})]).then(()=>{$('shareNote').textContent=NOTE.copied},()=>{}); }catch(err){}
   }
