@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#232320">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>What can you build here? — Indy Entitlement Tracker</title>
 <meta name="description" content="Pick a use — a daycare, a fourplex, a corner store — and see where Indianapolis zoning already says yes. And where it doesn't.">
 <meta property="og:site_name" content="IndyIMBY">
@@ -111,18 +116,18 @@
   /* ---------- site topbar ---------- */
   .topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:1100;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:0 18px;background:var(--paper);border-bottom:1px solid var(--hairline)}
+    padding:0 18px;background:var(--ink);border-bottom:1px solid var(--ink)}
   .tb-wordmark{font-family:'Jost',sans-serif;font-weight:600;font-size:15px;
-    letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
-  .tb-wordmark span{background:var(--accent);padding:1px 4px;margin-left:2px}
+    letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);white-space:nowrap}
+  .tb-wordmark span{background:var(--accent);color:var(--ink);padding:1px 4px;margin-left:2px}
   .topbar nav{display:flex;gap:2px;flex-wrap:nowrap;overflow:hidden}
   .topbar nav a{font-family:'Jost',sans-serif;font-size:11.5px;font-weight:500;
-    letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink);
+    letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--paper);
     padding:5px 8px;white-space:nowrap}
-  .topbar nav a:hover{background:var(--accent)}
+  .topbar nav a:hover{background:var(--accent);color:var(--ink)}
   .tb-menu{display:none;flex-direction:column;justify-content:center;gap:6px;
     width:44px;height:44px;padding:10px;background:none;border:none;cursor:pointer}
-  .tb-menu span{display:block;height:1.5px;background:var(--ink);transition:transform .18s ease,opacity .18s ease}
+  .tb-menu span{display:block;height:1.5px;background:var(--paper);transition:transform .18s ease,opacity .18s ease}
   .topbar.open .tb-menu span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
   .topbar.open .tb-menu span:nth-child(2){opacity:0}
   .topbar.open .tb-menu span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
@@ -133,12 +138,12 @@
     .tb-menu{display:flex}
     .topbar nav{display:none}
     .topbar.open nav{display:flex;position:fixed;top:52px;left:0;right:0;bottom:0;
-      z-index:1099;flex-direction:column;gap:0;background:var(--paper);
+      z-index:1099;flex-direction:column;gap:0;background:var(--ink);
       padding:16px 24px 40px;overflow-y:auto}
     .topbar.open nav a{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:500;
       letter-spacing:-.01em;text-transform:none;padding:14px 2px;
-      border-bottom:1px solid var(--hairline);white-space:normal}
-    .topbar.open nav a:hover{background:none;box-shadow:inset 0 -0.45em 0 var(--accent)}
+      border-bottom:1px solid #4A4A45;white-space:normal}
+    .topbar.open nav a:hover{background:none;color:var(--accent);box-shadow:none}
   }
 </style>
 </head>
