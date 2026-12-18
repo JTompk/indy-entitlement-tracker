@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://indyimby.com/static/og-card.png">
 <meta property="og:url" content="https://map.indyimby.com/parking">
 <meta name="twitter:card" content="summary_large_image">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded')</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,6 +141,33 @@
   }
   @media (prefers-reduced-motion: reduce){#map,#panel{transition:none!important}}
 
+  /* ---------- embedded (inside indyimby.com/parking/) ----------
+     The page around the frame carries the title, the study and the method, so
+     here the tool is just its working parts, stacked in the open: address box,
+     map, result. The frame grows to fit, so nothing scrolls inside it.      */
+  html.embedded,html.embedded body{height:auto}
+  html.embedded body{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;position:relative;padding:0;background:transparent}
+  html.embedded #panel{display:contents}
+  html.embedded #grab,html.embedded .titleblock,html.embedded .report,html.embedded .credit,
+  html.embedded #lookup h2,html.embedded #legendWrap h2{display:none}
+  html.embedded #lookup{grid-row:1;max-width:620px;padding:0 0 14px}
+  html.embedded #map{grid-row:2;height:480px;min-height:0;border:1px solid var(--ink);transition:none}
+  html.embedded #result{grid-row:3;margin-top:14px;background:var(--paper)}
+  html.embedded #legendWrap{grid-row:4;padding-top:10px}
+  html.embedded .legend{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:0}
+  html.embedded .share{position:absolute;align-items:flex-start}
+  html.embedded .share-box{max-height:none}
+  html.embedded #shareImg{max-height:none}
+  @media (min-width:860px){
+    html.embedded #map{height:540px}
+    html.embedded body.has-result{grid-template-columns:minmax(0,1fr) 360px;column-gap:16px}
+    html.embedded body.has-result #lookup{grid-column:1/-1}
+    html.embedded body.has-result #map{grid-column:1;align-self:stretch;height:auto;min-height:540px}
+    html.embedded body.has-result #result{grid-column:2;grid-row:2;margin-top:0}
+    html.embedded body.has-result #legendWrap{grid-column:1/-1;grid-row:3}
+  }
+  @media (max-width:560px){ html.embedded #map{height:360px} }
+
   /* ---------- site topbar ---------- */
   .topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:1100;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -202,6 +230,7 @@
     stalls.</div>
   </div>
 
+  <div id="lookup">
   <h2>Start with an address</h2>
   <form class="addrrow" id="addrForm" autocomplete="off">
     <input type="search" id="addr" placeholder="e.g. 1505 N Delaware St" aria-label="Street address in Marion County">
@@ -209,6 +238,7 @@
   </form>
   <div class="hint">…or click anywhere on the map. Nothing you type is stored.</div>
   <div class="msg" id="msg" role="status"></div>
+  </div>
 
   <div class="result" id="result" aria-live="polite">
     <div class="r-eyebrow">Within one mile of</div>
@@ -253,11 +283,13 @@
     <div class="alt"><a href="https://www.proformus.com/indy-parking-minimums" target="_blank" rel="noopener">The four-minute summary</a></div>
   </div>
 
+  <div id="legendWrap">
   <h2>On the map</h2>
   <div class="legend">
     <div class="row"><span class="sw" style="background:#D9483B"></span> Surface parking lot inside your mile</div>
     <div class="row"><span class="sw" style="background:#F3BDB7"></span> Surface parking lot, rest of the county</div>
     <div class="row"><span class="ring"></span> One mile from the address</div>
+  </div>
   </div>
 
   <p class="credit"><b>How this is counted.</b> Lots are the City's own IndyGIS
@@ -318,6 +350,7 @@ const CFG = {
 };
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const EMBED=document.documentElement.classList.contains('embedded');
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 
 /* ---------- map ---------- */
@@ -546,6 +579,10 @@ function showAt(lat,lng,label){
     :'';
   $('copyLink').textContent='Copy a link';
   $('result').classList.add('show');
+  if(EMBED){                        // the result takes its place beside or below the map; reframe to the new size
+    document.body.classList.add('has-result');
+    map.invalidateSize(); map.fitBounds(m.bounds,{padding:[18,18],animate:false});
+  }
   if(window.__reveal) window.__reveal();
 }
 
@@ -757,9 +794,19 @@ async function openShare(){
   const canCopy=shareCopyOk=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
   $('shareNote').textContent=canCopy?NOTE.copy:(canNative?NOTE.native:NOTE.none);
   $('shareCopyImg').hidden=!canCopy; $('shareCopyImg').textContent='Copy'; $('shareCopyCap').textContent='Copy caption';
-  $('share').hidden=false; $('shareClose').focus();
+  try{await $('shareImg').decode()}catch(e){}       // size the sheet with its picture in place
+  $('share').hidden=false;
+  if(EMBED){                        // the frame is as tall as its content, so put the sheet where the visitor is looking
+    const box=document.querySelector('.share-box'), btn=$('shareBtn').getBoundingClientRect();
+    const top=Math.max(8,Math.round(btn.bottom+window.scrollY-box.offsetHeight));
+    box.style.marginTop=top+'px';
+    const need=top+box.offsetHeight+8;              // never let the frame cut the sheet off
+    if(need>document.documentElement.getBoundingClientRect().height) document.body.style.minHeight=need+'px';
+    try{parent.postMessage({type:'indyimby-parking-focus',y:top,h:box.offsetHeight},'*')}catch(e){}
+  }
+  try{$('shareClose').focus({preventScroll:true})}catch(e){$('shareClose').focus()}
 }
-function closeShare(){ $('share').hidden=true; try{$('shareBtn').focus()}catch(e){} }
+function closeShare(){ $('share').hidden=true; document.body.style.minHeight=''; try{$('shareBtn').focus({preventScroll:true})}catch(e){} }
 /* A web link cannot carry a picture into a post. So every icon opens the post
    with the caption filled in and, where the browser allows, copies the image
    first so it can be pasted straight in. The Share button is the other route:
@@ -803,6 +850,7 @@ $('shareCopyCap').addEventListener('click',()=>{
 
 /* ---------- mobile: reciprocal map/panel expansion + result reveal ---------- */
 (function(){
+  if(EMBED) return;                 // no bottom sheet when embedded: the parts sit in the open
   const mq=window.matchMedia('(max-width:760px)');
   const panel=$('panel'), mapEl=$('map');
   if(!panel||!mapEl) return;
@@ -863,7 +911,13 @@ $('shareCopyCap').addEventListener('click',()=>{
 </script>
 <script>
 (function(){
-  if(window.self!==window.top){document.documentElement.classList.add('embedded');return;}
+  if(window.self!==window.top){
+    /* embedded: tell the page around us how tall we are, so its frame fits and never scrolls inside */
+    var post=function(){try{parent.postMessage({type:'indyimby-parking-height',h:Math.ceil(document.documentElement.getBoundingClientRect().height)},'*')}catch(e){}};
+    if(window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+    window.addEventListener('load',post); post();
+    return;
+  }
   var tb=document.getElementById('topbar'),btn=document.getElementById('tbBtn');
   if(!tb||!btn)return;
   function set(open){
