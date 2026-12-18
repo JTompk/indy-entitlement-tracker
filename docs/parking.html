@@ -285,12 +285,13 @@
         <a id="shX" target="_blank" rel="noopener" title="Post on X" aria-label="Post on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
         <a id="shBsky" target="_blank" rel="noopener" title="Post on Bluesky" aria-label="Post on Bluesky"><i class="fa-brands fa-bluesky" aria-hidden="true"></i></a>
         <a id="shThreads" target="_blank" rel="noopener" title="Post on Threads" aria-label="Post on Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
-        <a id="shFb" target="_blank" rel="noopener" title="Share on Facebook" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a id="shFb" target="_blank" rel="noopener" title="Share on Facebook" aria-label="Share on Facebook" data-linkonly="1"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
         <a id="shLi" target="_blank" rel="noopener" title="Share on LinkedIn" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
       </div>
     </div>
     <div class="share-cap"><span id="shareCap"></span> <button id="shareCopyCap" type="button">Copy caption</button></div>
-    <p class="share-note">The icons open a post with the caption filled in; attach the saved image. Your address is not on the image, but the circle is centered on the spot you mapped.</p>
+    <p class="share-note" id="shareNote"></p>
+    <p class="share-note">Your address is not on the image, but the circle is centered on the spot you mapped.</p>
   </div>
 </div>
 
@@ -603,7 +604,13 @@ $('copyLink').addEventListener('click',()=>{
    Builds a 1080 x 1080 picture of the mile in the browser: basemap, lots,
    circle, and the headline numbers. Nothing is uploaded. Phones get the
    system share sheet; computers get save / copy plus post links.         */
-let shareBlob=null, shareObjUrl=null;
+let shareBlob=null, shareObjUrl=null, shareFile=null, shareText='', shareNativeOk=false, shareCopyOk=false;
+const NOTE={
+  native:'Tap an icon and pick the app. The image and caption go with it.',
+  copy:'Each icon copies the image and opens a post with the caption filled in. Paste to attach the image.',
+  copied:'Image copied. Paste it into the post that just opened.',
+  none:'Save the image, then attach it to your post.',
+};
 
 function shareCaption(m){
   const stalls=roundStalls(m.stalls);
@@ -719,18 +726,32 @@ async function openShare(){
   $('shBsky').href='https://bsky.app/intent/compose?text='+E(full);
   $('shThreads').href='https://www.threads.net/intent/post?text='+E(full);
   $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+E(url);
-  $('shLi').href='https://www.linkedin.com/sharing/share-offsite/?url='+E(url);
-  let file=null; try{file=new File([shareBlob],'my-mile-of-parking.png',{type:'image/png'});}catch(e){}
-  const canNative=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  $('shLi').href='https://www.linkedin.com/feed/?shareActive=true&text='+E(full);
+  shareFile=null; try{shareFile=new File([shareBlob],'my-mile-of-parking.png',{type:'image/png'});}catch(e){}
+  shareText=full;
+  const canNative=shareNativeOk=!!(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]}));
   $('shareNative').hidden=!canNative;
-  $('shareNative').onclick=()=>{navigator.share({files:[file],text:full}).catch(()=>{});};
   /* where the system sheet exists it is the main button; otherwise saving is */
   $('shareSave').className=canNative?'linkbtn':'sharebtn';
-  const canCopy=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
+  const canCopy=shareCopyOk=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
+  $('shareNote').textContent=canNative?NOTE.native:(canCopy?NOTE.copy:NOTE.none);
   $('shareCopyImg').hidden=!canCopy; $('shareCopyImg').textContent='Copy'; $('shareCopyCap').textContent='Copy caption';
   $('share').hidden=false; $('shareClose').focus();
 }
 function closeShare(){ $('share').hidden=true; try{$('shareBtn').focus()}catch(e){} }
+/* A web link cannot carry a picture into a post. So: where the system share
+   sheet exists (phones), every icon hands it the image and caption, and the
+   visitor picks the app. Elsewhere an icon copies the image and opens the post
+   so it can be pasted straight in. */
+function nativeShare(){ navigator.share({files:[shareFile],text:shareText}).catch(()=>{}); }
+$('shareNative').addEventListener('click',nativeShare);
+document.querySelectorAll('.share-nets a').forEach(a=>a.addEventListener('click',e=>{
+  if(shareNativeOk){ e.preventDefault(); nativeShare(); return; }
+  if(shareCopyOk&&!a.dataset.linkonly){
+    try{ navigator.clipboard.write([new ClipboardItem({'image/png':shareBlob})]).then(()=>{$('shareNote').textContent=NOTE.copied},()=>{}); }catch(err){}
+  }
+  /* the link itself opens the post in a new tab */
+}));
 $('shareBtn').addEventListener('click',openShare);
 $('shareClose').addEventListener('click',closeShare);
 $('share').addEventListener('click',e=>{ if(e.target===$('share')) closeShare(); });
