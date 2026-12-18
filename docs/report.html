@@ -569,6 +569,8 @@ async function build(lat,lng,label){
     +'<span><i class="sq" style="background:rgba(233,105,95,.6)"></i>Surface parking lot</span><span><i style="background:#FAD980;border:2px solid #232320"></i>This address</span>';
 
   $('report').hidden=false; say('');
+  /* arriving from an alerts link: bring the sign-up box into view once the page has settled */
+  if(location.hash==='#alertForm') setTimeout(()=>{ $('alertForm').scrollIntoView({block:'center'}); try{$('alertEmail').focus({preventScroll:true})}catch(e){} },1500);
   map.fitBounds(L.latLngBounds(circ),{padding:[14,14]});
   /* Take one still of the map as first framed; the printed report uses it in place of the live map. */
   let snapped=false;
