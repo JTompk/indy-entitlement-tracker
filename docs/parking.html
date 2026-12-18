@@ -684,9 +684,30 @@ async function buildShareImage(m,withTiles){
   text('surface parking lot.',50+nw+30,MH+146,'500 44px Fraunces','#232320');
 
   const stalls=roundStalls(m.stalls); let x=54; const y=MH+222;
-  const chip=(color,label)=>{c.fillStyle=color;c.fillRect(x,y-22,22,22);x+=34;text(label,x,y,'500 31px Jost','#232320');x+=c.measureText(label).width+38;};
-  if(m.people>0) chip('#2378C3',fmt(m.people)+' residents'); else chip('#2378C3','No residents counted');
-  chip('#E9695F',(stalls?'about ':'')+fmt(stalls)+' parking stalls');
+  /* two small pictograms, drawn here: a person for residents, a car for stalls */
+  const person=(px,base,h,color)=>{            // 0.8h wide, standing on the text baseline
+    const k=h/30; c.fillStyle=color;
+    c.beginPath(); c.arc(px+12*k,base-23*k,6.5*k,0,2*Math.PI); c.fill();
+    c.beginPath(); c.moveTo(px+1*k,base); c.lineTo(px+1*k,base-6*k);
+    c.ellipse(px+12*k,base-6*k,11*k,8.5*k,0,Math.PI,2*Math.PI); c.lineTo(px+23*k,base); c.closePath(); c.fill();
+    return 24*k;
+  };
+  const car=(px,base,h,color)=>{               // side view, 1.6h wide
+    const k=h/30, P=(a,b)=>[px+a*k,base-b*k]; c.fillStyle=color;
+    c.beginPath(); c.moveTo(...P(9,13)); c.lineTo(...P(14,24)); c.quadraticCurveTo(...P(15,26),...P(18,26));
+    c.lineTo(...P(31,26)); c.quadraticCurveTo(...P(34,26),...P(36,24)); c.lineTo(...P(42,13)); c.closePath(); c.fill();
+    c.beginPath(); if(c.roundRect) c.roundRect(px,base-15*k,48*k,11*k,4*k); else c.rect(px,base-15*k,48*k,11*k); c.fill();
+    c.fillStyle='#FBFBF8';                      // windows, then the gaps around the wheels
+    c.beginPath(); c.moveTo(...P(13.5,15)); c.lineTo(...P(17,22.5)); c.lineTo(...P(23.5,22.5)); c.lineTo(...P(23.5,15)); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(...P(26.5,15)); c.lineTo(...P(26.5,22.5)); c.lineTo(...P(32,22.5)); c.lineTo(...P(37.5,15)); c.closePath(); c.fill();
+    [11.5,36.5].forEach(wx=>{c.beginPath(); c.arc(px+wx*k,base-4.5*k,7*k,0,2*Math.PI); c.fill();});
+    c.fillStyle=color;
+    [11.5,36.5].forEach(wx=>{c.beginPath(); c.arc(px+wx*k,base-4.5*k,4.7*k,0,2*Math.PI); c.fill();});
+    return 48*k;
+  };
+  const chip=(icon,color,label)=>{x+=icon(x,y+2,31,color)+13;text(label,x,y,'500 31px Jost','#232320');x+=c.measureText(label).width+40;};
+  if(m.people>0) chip(person,'#2378C3',fmt(m.people)+' residents'); else chip(person,'#2378C3','No residents counted');
+  chip(car,'#E9695F',(stalls?'about ':'')+fmt(stalls)+' parking stalls');
   const bits=[];
   if(m.people>0&&stalls>0){const per=stalls/m.people; bits.push((per<.095?per.toFixed(2):per.toFixed(1))+' stalls per resident');}
   bits.push((m.acres<10?m.acres.toFixed(1):fmt(m.acres))+' acres of lot');
