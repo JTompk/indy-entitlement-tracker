@@ -100,30 +100,34 @@
   #grab{display:none}
   @media (max-width:760px){
     body{flex-direction:column}
-    #panel{width:100%;min-width:0;height:auto;max-height:calc(52vh - 26px);order:2;border-right:none;border-top:1px solid var(--hairline);padding:18px 20px 24px}
+    #panel{width:100%;min-width:0;height:auto;max-height:calc(52vh - var(--tbh));order:2;border-right:none;border-top:1px solid var(--hairline);padding:18px 20px 24px}
     select,input[type=search],.lead input,.lead textarea{font-size:16px}
-    #map{order:1;min-height:calc(48vh - 26px);transition:min-height .28s ease}
+    #map{order:1;min-height:calc(48vh - var(--tbh));transition:min-height .28s ease}
     #grab{display:block;margin:-8px -20px 10px;padding:10px 0 8px;cursor:grab;touch-action:none}
     #grab span{display:block;width:44px;height:4px;margin:0 auto;background:var(--hairline);border-radius:2px}
     #panel{transition:max-height .28s ease}
-    body.panel-big #panel{max-height:calc(76vh - 26px)}
-    body.panel-big #map{min-height:calc(24vh - 26px)}
-    body.map-big #map{min-height:calc(76vh - 26px)}
-    body.map-big #panel{max-height:calc(24vh - 26px)}
+    body.panel-big #panel{max-height:calc(76vh - var(--tbh))}
+    body.panel-big #map{min-height:calc(24vh - var(--tbh))}
+    body.map-big #map{min-height:calc(76vh - var(--tbh))}
+    body.map-big #panel{max-height:calc(24vh - var(--tbh))}
   }
   @media (prefers-reduced-motion: reduce){#map,#panel{transition:none!important}}
 
-  /* ---------- site topbar ---------- */
-  .topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:1100;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:0 18px;background:var(--ink);border-bottom:1px solid var(--ink)}
-  .tb-wordmark{font-family:'Jost',sans-serif;font-weight:600;font-size:15px;
+  /* ---------- site header: identical on every page of both sites ----------
+     72px tall (64px on phones), 19px wordmark, 12.5px links. Keep in step with
+     .nav in indyimby-site/static/style.css.                                  */
+  :root{--tb:72px;--tbh:36px}
+  @media (max-width:880px){:root{--tb:64px;--tbh:32px}}
+  .topbar{position:fixed;top:0;left:0;right:0;height:var(--tb);z-index:1100;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:0 32px;background:var(--ink)}
+  .tb-wordmark{font-family:'Jost',sans-serif;font-weight:600;font-size:19px;
     letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);white-space:nowrap}
-  .tb-wordmark span{background:var(--accent);color:var(--ink);padding:1px 4px;margin-left:2px}
-  .topbar nav{display:flex;gap:2px;flex-wrap:nowrap;overflow:hidden}
-  .topbar nav a{font-family:'Jost',sans-serif;font-size:11.5px;font-weight:500;
-    letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--paper);
-    padding:5px 8px;white-space:nowrap}
+  .tb-wordmark span{background:var(--accent);color:var(--ink);padding:1px 5px;margin-left:3px}
+  .topbar nav{display:flex;gap:4px;flex-wrap:nowrap}
+  .topbar nav a{font-family:'Jost',sans-serif;font-size:12.5px;font-weight:500;
+    letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);
+    padding:6px 10px;line-height:1.7;white-space:nowrap;transition:background .12s ease}
   .topbar nav a:hover{background:var(--accent);color:var(--ink)}
   .tb-menu{display:none;flex-direction:column;justify-content:center;gap:6px;
     width:44px;height:44px;padding:10px;background:none;border:none;cursor:pointer}
@@ -131,19 +135,22 @@
   .topbar.open .tb-menu span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
   .topbar.open .tb-menu span:nth-child(2){opacity:0}
   .topbar.open .tb-menu span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-  body{padding-top:52px}
+  body{padding-top:var(--tb)}
   html.embedded .topbar{display:none}
   html.embedded body{padding-top:0}
   @media (max-width:880px){
-    .tb-menu{display:flex}
+    .topbar{padding:0 20px}
+    .tb-menu{display:flex;position:relative;z-index:2}
+    .tb-wordmark{position:relative;z-index:2}
     .topbar nav{display:none}
-    .topbar.open nav{display:flex;position:fixed;top:52px;left:0;right:0;bottom:0;
-      z-index:1099;flex-direction:column;gap:0;background:var(--ink);
-      padding:16px 24px 40px;overflow-y:auto}
-    .topbar.open nav a{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:500;
-      letter-spacing:-.01em;text-transform:none;padding:14px 2px;
-      border-bottom:1px solid #4A4A45;white-space:normal}
-    .topbar.open nav a:hover{background:none;color:var(--accent);box-shadow:none}
+    .topbar.open nav{display:flex;position:fixed;inset:0;z-index:1;
+      flex-direction:column;justify-content:center;gap:0;background:var(--ink);
+      padding:80px 32px 48px;overflow-y:auto}
+    .topbar.open nav a{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,7.5vw,34px);
+      font-weight:500;letter-spacing:-.01em;text-transform:none;padding:14px 4px;
+      border-bottom:1px solid #535350;white-space:normal}
+    .topbar.open nav a:first-child{border-top:1px solid #535350}
+    .topbar.open nav a:hover{background:none;color:var(--accent)}
   }
 </style>
 </head>
@@ -155,13 +162,12 @@
     <span></span><span></span><span></span>
   </button>
   <nav id="tbNav">
-    <a href="https://indyimby.com/start-here/">Start here</a>
-    <a href="https://indyimby.com/about/">About</a>
-    <a href="/">Live map</a>
-    <a href="/build">What can I build?</a>
-    <a href="https://indyimby.com/digest/">Digest</a>
+    <a href="/">Near you</a>
+    <a href="/build">Build</a>
     <a href="https://indyimby.com/parking/">Parking</a>
-    <a href="https://indyimby.com/how-to-testify/">Testify</a>
+    <a href="https://indyimby.com/digest/">This week</a>
+    <a href="https://indyimby.com/start-here/">How it works</a>
+    <a href="https://indyimby.com/about/">About</a>
   </nav>
 </header>
 
@@ -359,7 +365,7 @@ fetch('data/use_matrix.json').then(r=>r.json()).then(m=>{
     }
     paint();
     // re-run the verdict if a pin is already down
-    if(pin && currentUse) verdictAt(pin.getLatLng());
+    if(pin && currentUse) verdictAt(pin.getLatLng(), window.__pinLabel);
   });
   // deep link: /build?use=daycare (or ?q=) preselects and paints
   const uq=new URLSearchParams(location.search);
@@ -485,6 +491,7 @@ async function goToLead(){
 }
 
 async function verdictAt(latlng,label){
+  window.__pinLabel=label;
   if(pin) pin.remove();
   pin=L.circleMarker(latlng,{radius:8,weight:2,color:'#232320',fillColor:'#E5A000',fillOpacity:.95}).addTo(map);
   const u=CFG.layerUrl+'/query?geometry='+latlng.lng+','+latlng.lat
@@ -608,6 +615,17 @@ document.getElementById('addr').addEventListener('keydown',async e=>{
   map.setView([hit.lat,hit.lng],16);
   verdictAt(L.latLng(hit.lat,hit.lng),hit.label);
 });
+
+/* ?at=lat,lng[&label=...]: arrive with the pin already on an address (the homepage
+   and the other maps link here). The verdict appears as soon as a use is picked. */
+(function(){
+  const p=new URLSearchParams(location.search), at=p.get('at'); if(!at) return;
+  const [la,ln]=at.split(',').map(Number); if(!isFinite(la)||!isFinite(ln)) return;
+  const ll=L.latLng(la,ln); window.__pinLabel=(p.get('label')||'').slice(0,120)||undefined;
+  map.setView(ll,16);
+  pin=L.circleMarker(ll,{radius:8,weight:2,color:'#232320',fillColor:'#E5A000',fillOpacity:.95}).addTo(map);
+  const a=document.getElementById('addr'); if(a&&window.__pinLabel) a.value=window.__pinLabel;
+})();
 
 function warn(html){const w=document.getElementById('configwarn');w.innerHTML=html;w.style.display='block'}
 
