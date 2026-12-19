@@ -25,6 +25,9 @@ Method, kept identical to the study so the page backs the report:
   - residents = 2020 Census block population, counted where the block's
     internal point falls inside the circle
 
+After this, run scraper/parking_score.py: it turns these two files into the
+Parking Score grid (docs/data/parking_score.json).
+
 Requires: geopandas, pyogrio, shapely>=2  (pip install geopandas pyogrio)
 Usage:    python scraper/parking_map.py            (writes into docs/data/)
 

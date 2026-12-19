@@ -27,7 +27,7 @@ HEADER_CSS = between(p, '  /* ---------- site header: identical', '</style>')
 NAV = between(p, '<header class="topbar" id="topbar">', '</header>', True)
 last = p.rindex('<script>'); MENU_JS = p[last:p.index('</script>', last) + len('</script>')]
 GEOM = '\n'.join(fn(n) for n in ('decodeRing', 'lotLatLngs', 'grid', 'toXY', 'ringArea', 'circlePoly',
-                                  'clipRing', 'pointInRing', 'measure', 'roundStalls', 'cityGeocode', 'findAddress', 'censusGeocode', 'nominatim'))
+                                  'clipRing', 'pointInRing', 'measure', 'roundStalls', 'decodeScore', 'scoreAt', 'scoreBand', 'scoreColor', 'cityGeocode', 'findAddress', 'censusGeocode', 'nominatim'))
 
 T = r'''<!DOCTYPE html>
 <html lang="en">
@@ -125,6 +125,22 @@ T = r'''<!DOCTYPE html>
   .uses td{padding:10px 0;border-bottom:1px solid var(--hairline);vertical-align:baseline}
   .uses td:last-child{text-align:right;font-weight:500;white-space:nowrap;padding-left:14px}
   .v-P{color:var(--blue)} .v-S{color:#9A6F00} .v-N,.v-V{color:var(--red-deep)} .v-A{color:var(--ink-soft)}
+  .r-score{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 18px;max-width:520px;background:var(--ink);color:var(--paper)}
+  .r-score[hidden]{display:none}
+  .r-score-n{font-family:'Jost',sans-serif;font-size:44px;font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--accent);min-width:1.3em;text-align:center}
+  .r-score-t{display:flex;flex-direction:column;gap:2px;font-family:'Jost',sans-serif;line-height:1.3}
+  .r-score-t b{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+  .r-score-t span{font-family:'Fraunces',serif;font-size:18px;font-weight:500}
+  .r-score-t small{font-size:11.5px;opacity:.85}
+  .r-why{max-width:520px;font-family:'Jost',sans-serif;font-size:13px;line-height:1.55;border:1px solid var(--ink);border-top:none;padding:0 14px}
+  .r-why[hidden]{display:none}
+  .r-why summary{cursor:pointer;padding:9px 0;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .r-why p{margin:0 0 10px}
+  .r-why .bands{list-style:none;margin:0 0 12px;padding:0}
+  .r-why .bands li{display:flex;align-items:center;gap:8px;padding:3px 0}
+  .r-why .bands i{width:11px;height:11px;border:1px solid var(--ink);flex:none}
+  .r-why .bands b{font-weight:500;min-width:5.6em}
+  @media print{ .r-score{background:none!important;color:var(--ink);border:1.5px solid var(--ink)} .r-score-n{color:var(--ink)!important} }
   .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);margin-top:18px}
   .pk div{padding:16px 14px 14px 0}
   .pk b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:26px;line-height:1.1}
@@ -239,6 +255,23 @@ T = r'''<!DOCTYPE html>
 
     <section id="secParking">
       <h2>Parking in your mile</h2>
+      <div class="r-score" id="kScore" hidden>
+        <div class="r-score-n" id="kScoreN"></div>
+        <div class="r-score-t"><b>Parking Score</b><span id="kScoreBand"></span>
+          <small>Out of 100. Higher is not better: it means more of this mile is parking lot.</small></div>
+      </div>
+    <details class="r-why no-print" id="rWhy" hidden>
+      <summary>What the score means</summary>
+      <p>The Parking Score ranks the mile around an address by how much of its land is surface parking lot, against the mile around every Marion County resident. A 91 means more lot than 91% of the county lives with.</p>
+      <p><b>A high score is not a good score.</b> Every acre under a parking lot is an acre that is not homes, shops or parks. A low score is not automatically good either: it can mean a compact neighborhood, or open farmland.</p>
+      <ul class="bands">
+        <li><i style="background:#E9695F"></i><b>90 to 100</b> Sea of asphalt</li>
+        <li><i style="background:#E9695F"></i><b>70 to 89</b> Parking-heavy</li>
+        <li><i style="background:#FAD980"></i><b>40 to 69</b> About typical for Indy</li>
+        <li><i style="background:#FBFBF8"></i><b>15 to 39</b> Lightly paved</li>
+        <li><i style="background:#FBFBF8"></i><b>0 to 14</b> Hardly any lots</li>
+      </ul>
+    </details>
       <p class="lede" id="kLede"></p>
       <div class="pk" id="kTiles"></div>
       <p class="more no-print" id="kMore"></p>
@@ -326,10 +359,11 @@ async function build(lat,lng,label){
   const today=new Date(), iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const todayS=iso(today), yearAgo=iso(new Date(today.getFullYear()-1,today.getMonth(),today.getDate()));
 
-  let filings, lots, ctx, matrix, dinfo;
+  let filings, lots, ctx, matrix, dinfo, SC;
   try{
-    [filings,lots,ctx,matrix,dinfo]=await Promise.all([getJSON('data/filings.geojson'),getJSON('data/parking_lots.json'),
-      getJSON('data/parking_context.json'),getJSON('data/use_matrix.json'),getJSON('data/district_info.json').catch(()=>({districts:{}}))]);
+    [filings,lots,ctx,matrix,dinfo,SC]=await Promise.all([getJSON('data/filings.geojson'),getJSON('data/parking_lots.json'),
+      getJSON('data/parking_context.json'),getJSON('data/use_matrix.json'),getJSON('data/district_info.json').catch(()=>({districts:{}})),
+      getJSON('data/parking_score.json').then(decodeScore).catch(()=>null)]);
   }catch(err){ say('Could not load the data for this report ('+err.message+'). Try again in a moment.'); return; }
   CTX=ctx; OUTLINE=decodeRing(ctx.outline,ctx.q);
   if(!pointInRing(lng,lat,OUTLINE)){ $('ask').hidden=false; say('That spot is outside Marion County, where our records stop.'); return; }
@@ -349,6 +383,9 @@ async function build(lat,lng,label){
 
   /* ---------- parking ---------- */
   const m=measure(lat,lng), c=ctx.county, stalls=roundStalls(m.stalls);
+  const sc=m.nLots>0?scoreAt(SC,lat,lng):null; if(sc) m.rank=sc.score;      // same grid as the homepage and the parking map
+  $('kScore').hidden=$('rWhy').hidden=!sc;
+  if(sc){ $('kScoreN').textContent=sc.score; $('kScoreN').style.color=sc.color; $('kScoreBand').textContent=sc.band; }
   $('gPark').textContent=m.share.toFixed(1)+'%';
   $('kLede').innerHTML='<b>'+m.share.toFixed(1)+'%</b> of the land within a mile is surface parking lot, against '+c.parking_share_pct.toFixed(1)+'% for Marion County as a whole. '
     +(m.nLots===0?'':(m.rank>=50?'That is more than the mile around <b>'+m.rank+'%</b> of county residents.':'That is less than the mile around <b>'+(100-m.rank)+'%</b> of county residents.'));

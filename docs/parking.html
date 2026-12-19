@@ -56,6 +56,21 @@
   .result.show{display:block}
   .r-eyebrow{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
   .r-addr{font-weight:500;font-size:15px;margin:6px 0 0;line-height:1.3}
+  .r-score{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;background:var(--ink);color:var(--paper)}
+  .r-score[hidden]{display:none}
+  .r-score-n{font-family:'Jost',sans-serif;font-size:44px;font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--accent);min-width:1.3em;text-align:center}
+  .r-score-t{display:flex;flex-direction:column;gap:2px;font-family:'Jost',sans-serif;line-height:1.3}
+  .r-score-t b{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+  .r-score-t span{font-family:'Fraunces',serif;font-size:18px;font-weight:500}
+  .r-score-t small{font-size:11.5px;opacity:.85}
+  .r-why{font-family:'Jost',sans-serif;font-size:13px;line-height:1.55;border:1px solid var(--ink);border-top:none;padding:0 14px}
+  .r-why[hidden]{display:none}
+  .r-why summary{cursor:pointer;padding:9px 0;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .r-why p{margin:0 0 10px}
+  .r-why .bands{list-style:none;margin:0 0 12px;padding:0}
+  .r-why .bands li{display:flex;align-items:center;gap:8px;padding:3px 0}
+  .r-why .bands i{width:11px;height:11px;border:1px solid var(--ink);flex:none}
+  .r-why .bands b{font-weight:500;min-width:5.6em}
   .r-big{display:flex;align-items:baseline;gap:10px;margin-top:14px}
   .r-num{font-family:'Jost',sans-serif;font-size:46px;font-weight:500;line-height:1;letter-spacing:-.01em;color:var(--red-deep)}
   .r-big .r-what{font-family:'Jost',sans-serif;font-size:13.5px;line-height:1.35;color:var(--ink)}
@@ -267,6 +282,24 @@
     <div class="r-eyebrow">Within one mile of</div>
     <div class="r-addr" id="rAddr"></div>
 
+    <div class="r-score" id="rScoreBox" hidden>
+      <div class="r-score-n" id="rScore"></div>
+      <div class="r-score-t"><b>Parking Score</b><span id="rScoreBand"></span>
+        <small>Out of 100. Higher is not better: it means more of this mile is parking lot.</small></div>
+    </div>
+    <details class="r-why" id="rWhy" hidden>
+      <summary>What the score means</summary>
+      <p>The Parking Score ranks the mile around an address by how much of its land is surface parking lot, against the mile around every Marion County resident. A 91 means more lot than 91% of the county lives with.</p>
+      <p><b>A high score is not a good score.</b> Every acre under a parking lot is an acre that is not homes, shops or parks. A low score is not automatically good either: it can mean a compact neighborhood, or open farmland.</p>
+      <ul class="bands">
+        <li><i style="background:#E9695F"></i><b>90 to 100</b> Sea of asphalt</li>
+        <li><i style="background:#E9695F"></i><b>70 to 89</b> Parking-heavy</li>
+        <li><i style="background:#FAD980"></i><b>40 to 69</b> About typical for Indy</li>
+        <li><i style="background:#FBFBF8"></i><b>15 to 39</b> Lightly paved</li>
+        <li><i style="background:#FBFBF8"></i><b>0 to 14</b> Hardly any lots</li>
+      </ul>
+    </details>
+
     <div class="r-big">
       <div class="r-num" id="rShare"></div>
       <div class="r-what">of the land is<br>surface parking lot</div>
@@ -365,6 +398,7 @@
 const CFG = {
   lotsUrl: 'data/parking_lots.json',
   contextUrl: 'data/parking_context.json',
+  scoreUrl: 'data/parking_score.json',
   reportUrl: 'https://docs.proformus.com/parking-study/',
   nseg: 180,                    // sides of the polygon standing in for the circle
   shareUrl: 'https://indyimby.com/parking/',   // the link every shared post carries
@@ -398,6 +432,34 @@ let veil=null, ring=null, pin=null, outlineLayer=null;
 /* ---------- data ---------- */
 let LOTS=null, CTX=null, OUTLINE=null, current=null;
 
+/* ---------- Parking Score: the mile's parking share, ranked 0 to 100 ----------
+   Read off a precomputed grid (data/parking_score.json, built by
+   scraper/parking_score.py), so every page gives the same number for the same
+   spot. Higher = more of the mile is surface parking lot. Higher is NOT
+   better, and every place the score is shown has to say so. */
+function decodeScore(j){
+  const b=atob(j.grid), g=new Uint16Array(b.length>>1);
+  for(let k=0;k<g.length;k++) g[k]=b.charCodeAt(2*k)|(b.charCodeAt(2*k+1)<<8);
+  j.g=g; return j;
+}
+function scoreAt(S,lat,lng){
+  if(!S) return null;
+  const fy=(lat-S.lat0)/S.dlat, fx=(lng-S.lng0)/S.dlng, i=Math.floor(fy), j=Math.floor(fx);
+  if(i<0||j<0||i>=S.ny-1||j>=S.nx-1) return null;
+  const a=S.g[i*S.nx+j], b=S.g[i*S.nx+j+1], c=S.g[(i+1)*S.nx+j], d=S.g[(i+1)*S.nx+j+1];
+  if(a===65535||b===65535||c===65535||d===65535) return null;      // outside the county
+  const ty=fy-i, tx=fx-j, share=((a*(1-tx)+b*tx)*(1-ty)+(c*(1-tx)+d*tx)*ty)/100;
+  const P=S.share_percentiles; let score=0;
+  while(score<100&&P[score+1]<=share) score++;
+  return {share,score,band:scoreBand(score),color:scoreColor(score)};
+}
+function scoreBand(n){
+  const B=[[90, "Sea of asphalt"], [70, "Parking-heavy"], [40, "About typical for Indy"], [15, "Lightly paved"], [0, "Hardly any lots"]];
+  for(const b of B) if(n>=b[0]) return b[1];
+  return B[B.length-1][1];
+}
+function scoreColor(n){ return n>=70?'#E9695F':n>=40?'#FAD980':'#FBFBF8'; }   // red is the warning end
+let SCORE=null;
 function decodeRing(r,q){           // [x0,y0,dx,dy,...] -> Float64Array [lon,lat,...]
   const out=new Float64Array(r.length); let x=0,y=0;
   for(let i=0;i<r.length;i+=2){ x+=r[i]; y+=r[i+1]; out[i]=x/q; out[i+1]=y/q; }
@@ -406,8 +468,9 @@ function decodeRing(r,q){           // [x0,y0,dx,dy,...] -> Float64Array [lon,la
 const ready=Promise.all([
   fetch(CFG.lotsUrl).then(r=>{if(!r.ok) throw new Error('parking_lots.json '+r.status); return r.json();}),
   fetch(CFG.contextUrl).then(r=>{if(!r.ok) throw new Error('parking_context.json '+r.status); return r.json();}),
-]).then(([lots,ctx])=>{
-  CTX=ctx;
+  fetch(CFG.scoreUrl).then(r=>r.ok?r.json():null).then(j=>j&&decodeScore(j)).catch(()=>null),   // the score is extra: it never blocks the map
+]).then(([lots,ctx,score])=>{
+  CTX=ctx; SCORE=score;
   OUTLINE=decodeRing(ctx.outline,ctx.q);
   LOTS=lots.lots.map(l=>{
     const rings=[]; for(let i=1;i<l.length;i++) rings.push(decodeRing(l[i],lots.q));
@@ -557,6 +620,10 @@ function showAt(lat,lng,label){
     return;
   }
   const m=measure(lat,lng); current=m; m.label=label;
+  /* the grid's ranking replaces the page's own, so the number matches the homepage and the report */
+  const sc=m.nLots>0?scoreAt(SCORE,lat,lng):null; m.score=sc?sc.score:null; if(sc) m.rank=sc.score;
+  $('rScoreBox').hidden=$('rWhy').hidden=!sc;
+  if(sc){ $('rScore').textContent=sc.score; $('rScore').style.color=sc.color; $('rScoreBand').textContent=sc.band; }
   const c=CTX.county;
 
   /* map */
@@ -700,7 +767,7 @@ const NOTE={
 
 function shareCaption(m){
   const stalls=roundStalls(m.stalls);
-  let s=m.share.toFixed(1)+'% of the land within a mile of me is surface parking lot';
+  let s=(m.score!=null?'Parking Score '+m.score+'/100 (higher means more lot). ':'')+m.share.toFixed(1)+'% of the land within a mile of me is surface parking lot';
   if(m.people>0&&stalls>0) s+=': about '+fmt(stalls)+' stalls for '+fmt(m.people)+' residents';
   return s+'. Map your own mile:';
 }
@@ -757,6 +824,13 @@ async function buildShareImage(m,withTiles){
   sp('4px'); c.font='600 19px Jost'; const tag='ONE MILE // INDIANAPOLIS', tw=c.measureText(tag).width;
   c.fillStyle='#FBFBF8'; c.fillRect(40,40,tw+32,44); c.strokeStyle='#232320'; c.lineWidth=1.5; c.strokeRect(40,40,tw+32,44);
   text(tag,56,69,'600 19px Jost','#232320'); sp('0px');
+  if(m.score!=null){                           // the score, top right, with its warning label
+    const bw=236,bh=156,bx=W-40-bw,by=40;
+    c.fillStyle='#232320'; c.fillRect(bx,by,bw,bh);
+    sp('4px'); text('PARKING SCORE',bx+bw/2+2,by+36,'600 17px Jost','#FBFBF8','center'); sp('0px');
+    text(String(m.score),bx+bw/2,by+110,'500 78px Jost',scoreColor(m.score),'center');
+    sp('1.5px'); text('OF 100 // HIGHER = MORE LOT',bx+bw/2+1,by+139,'500 12.5px Jost','#C9C8C0','center'); sp('0px');
+  }
   /* the basemap's licence asks for this credit wherever the map is shown */
   c.font='400 15px Jost'; const cr='\u00A9 OpenStreetMap // lots: IndyGIS', cw=c.measureText(cr).width;
   c.fillStyle='rgba(251,251,248,.85)'; c.fillRect(W-cw-22,MH-30,cw+22,29);
