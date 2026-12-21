@@ -9,11 +9,11 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>What can you build here? — Indy Entitlement Tracker</title>
-<meta name="description" content="Pick a use — a daycare, a fourplex, a corner store — and see where Indianapolis zoning already says yes. And where it doesn't.">
+<meta name="description" content="Pick a use and an address. See whether Indianapolis zoning says yes, and how much building the lot can hold: floorplate, floors, homes and parking, each with its code section.">
 <meta property="og:site_name" content="IndyIMBY">
 <meta property="og:type" content="website">
 <meta property="og:title" content="What can you build here?">
-<meta property="og:description" content="Pick a use — a daycare, a fourplex, a corner store — and see where Indianapolis zoning already says yes. And where it doesn't.">
+<meta property="og:description" content="Pick a use and an address. See whether Indianapolis zoning says yes, and how much building the lot can hold: floorplate, floors, homes and parking, each with its code section.">
 <meta property="og:image" content="https://map.indyimby.com/og-build.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -60,6 +60,78 @@
   .verdict.v-v{border-top:2px solid var(--red)}   .verdict.v-v .v-word{color:#C4483D}
   .verdict.v-a{border-top:2px solid var(--blue)}  .verdict.v-a .v-word{color:var(--blue)}
   .verdict.v-x{border-top:2px solid var(--ink)}
+
+  /* ---------- lot study ---------- */
+  .study{margin-top:14px;border:1px solid var(--hairline);border-top:2px solid var(--ink);padding:16px 18px 14px;display:none;font-family:'Jost',sans-serif}
+  .study.show{display:block}
+  .st-eyebrow{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+  .st-wait{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.55}
+  .st-hero{font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:500;line-height:1.2;margin:8px 0 4px;letter-spacing:-.01em}
+  .st-hero mark{background:var(--accent);color:var(--ink);padding:0 4px}
+  .st-sub{font-size:13px;line-height:1.55;color:var(--ink)}
+  .st-plan{display:block;width:100%;height:auto;margin:12px 0 4px;background:#F4F3ED}
+  .st-view{display:flex;align-items:center;gap:0;margin:12px 0 0}
+  .st-view button{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:0}
+  .st-view button+button{border-left:none}
+  .st-view button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .st-view .hint{font-size:10px;color:var(--ink-soft);margin-left:auto;white-space:nowrap;padding-left:6px}
+  .st-view+.st-plan{margin-top:0}
+  .st-mass{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .st-mass.turning{cursor:grabbing}
+  .st-mass:focus{outline:none}
+  .st-mass:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .st-tod{margin-top:10px;padding:10px 12px;border:1px solid var(--ink);font-size:12px;line-height:1.5}
+  .st-tod .t{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .st-tod .src{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-soft);margin-top:4px}
+  .st-tod.off{border-color:var(--hairline);color:var(--ink-soft)}
+  .st-check{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font-size:12px;line-height:1.45;cursor:pointer}
+  .st-check input{width:16px;height:16px;margin:1px 0 0;flex:none;accent-color:#232320}
+  .st-check .src{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-soft);margin-top:2px}
+  .st-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10.5px;color:var(--ink-soft);margin-bottom:10px}
+  .st-key i{display:inline-block;width:14px;height:9px;vertical-align:-1px;margin-right:5px;border:1px solid var(--ink)}
+  .st-key i.k-env{border-style:dashed;background:none}
+  .st-key i.k-bld{background:var(--accent)}
+  .st-key i.k-lot{background:none}
+  .st-key i.k-ctx{background:#E4E3DC;border-color:#8E8E88}
+  .st-ctxnote{font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin:-4px 0 10px}
+  .st-floors{display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:9px 0;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+  .st-floors .lab{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;flex:1}
+  .st-floors button{width:30px;height:30px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:'Jost',sans-serif;font-size:16px;line-height:1;cursor:pointer;border-radius:0}
+  .st-floors button:hover:not(:disabled){background:var(--accent)}
+  .st-floors button:disabled{opacity:.3;cursor:default}
+  .st-floors .n{font-family:'IBM Plex Mono',monospace;font-size:14px;min-width:34px;text-align:center}
+  .st-floors .of{font-size:11px;color:var(--ink-soft)}
+  .st-rows{margin-top:6px}
+  .st-row{padding:8px 0;border-bottom:1px solid var(--hairline)}
+  .st-row .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .st-row .k{font-size:13px;line-height:1.35;flex:none;max-width:48%}
+  .st-row .v{font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.4;text-align:right}
+  .st-row .why{font-size:11.5px;line-height:1.45;color:var(--ink-soft);margin-top:3px}
+  .st-row .src{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.02em;color:var(--ink-soft);margin-top:3px}
+  .st-h{font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:18px 0 2px}
+  .st-bar{display:flex;height:12px;margin:10px 0 5px;border:1px solid var(--ink)}
+  .st-bar span{display:block;height:100%}
+  .st-bar .b-bld{background:var(--accent)}
+  .st-bar .b-park{background:repeating-linear-gradient(45deg,#232320 0 2px,#FBFBF8 2px 5px)}
+  .st-bar .b-open{background:var(--paper)}
+  .st-barkey{font-size:11px;color:var(--ink-soft);line-height:1.5}
+  .st-note{font-size:12px;line-height:1.5;color:var(--ink);margin-top:10px;padding:9px 11px;background:var(--accent-tint)}
+  .st-flags{margin:10px 0 0;padding-left:16px;font-size:12px;line-height:1.5;color:var(--ink)}
+  .st-flags li{margin-bottom:4px}
+  .st-menu{width:100%;border-collapse:collapse;margin-top:4px}
+  .st-menu th{font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-align:right;padding:6px 0 4px 8px;border-bottom:1px solid var(--ink)}
+  .st-menu th:first-child{text-align:left;padding-left:0}
+  .st-menu td{font-size:11.5px;padding:7px 0 7px 8px;border-bottom:1px solid var(--hairline);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+  .st-menu td:first-child{text-align:left;padding-left:0;font-family:'Jost',sans-serif;font-size:12.5px;white-space:normal}
+  .st-menu tr.pick{cursor:pointer}
+  .st-menu tr.pick:hover td{background:var(--accent-tint)}
+  .st-menu tr.on td{background:var(--accent-tint)}
+  .study details{margin-top:14px;border-top:1px solid var(--hairline);padding-top:9px}
+  .study summary{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  .study details p{font-size:11.5px;line-height:1.55;color:var(--ink-soft);margin-top:7px}
+  .study details a,.st-cta{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .st-cta{display:block;margin-top:14px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-underline-offset:3px}
+  .st-cta:hover{background:var(--accent);text-decoration:none}
 
   .lead{margin-top:14px;background:var(--accent);padding:18px;display:none}
   .lead.show{display:block}
@@ -177,7 +249,8 @@
     <div class="eyebrow">IndyIMBY</div>
     <h1>What can you build here?</h1>
     <div class="caption">Pick something you want to build. The map paints where
-    Indianapolis zoning says yes, maybe, and no — live from the city's own GIS.</div>
+    Indianapolis zoning says yes, maybe, and no. Then check an address to see
+    how much building that lot can hold.</div>
   </div>
 
   <h2>I want to build a…</h2>
@@ -193,7 +266,7 @@
 
   <h2>Check an address</h2>
   <input type="search" id="addr" placeholder="e.g. 1505 N Delaware St" >
-  <div style="font-size:11px;color:var(--ink-soft);margin-top:6px">…or just click anywhere on the map.</div>
+  <div style="font-family:'Jost',sans-serif;font-size:11px;color:var(--ink-soft);margin-top:6px">…or click a lot on the map. You get a verdict and a lot study.</div>
 
   <div class="verdict" id="verdict">
     <div class="v-eyebrow" id="vEyebrow">Verdict</div>
@@ -202,6 +275,8 @@
     <div class="v-word" id="vWord"></div>
     <div class="v-body" id="vBody"></div>
   </div>
+
+  <div class="study" id="study" aria-live="polite"></div>
 
   <div class="lead" id="lead">
     <h3 id="leadHead">Need a rezoning? That's what we do.</h3>
@@ -217,6 +292,7 @@
       <input type="hidden" name="proposed_use" id="fUse">
       <input type="hidden" name="zoning_district" id="fZone">
       <input type="hidden" name="verdict" id="fVerdict">
+      <input type="hidden" name="lot_study" id="fStudy">
       <button type="submit">Ask Proformus about this site</button>
     </form>
     <div class="alt">Prefer email? <a id="mailtoLink" href="#">Write to us directly</a></div>
@@ -226,14 +302,16 @@
   the map queries the city's GIS for what's on screen, so it needs a
   neighborhood-sized view.</div>
 
-  <p class="credit">Zoning polygons served live by MapIndy (City of Indianapolis GIS).
+  <p class="credit">Zoning polygons, parcels and street centerlines served live by MapIndy (City of Indianapolis GIS).
+  Yards, heights, floor area ratios and parking ratios in the lot study come from the
+  consolidated ordinance effective August 19, 2026; each figure names its table.
   Use permissions machine-read from Table 743-1 of The Zoning Ordinance,
   Indianapolis–Marion County, effective March 2, 2026, and verified row by row.
   Secondary (overlay) districts, commitments, variances, and use-specific
   standards can change the answer for a specific site — and DP, SU, and
   Historic districts follow their own approvals. This is a screening tool,
   not legal advice.
-  Part of <a href="https://indyimby.com">IndyIMBY</a> ·
+  Part of <a href="https://indyimby.com">IndyIMBY</a> //
   <a href="index.html">back to the tracker</a></p>
 </aside>
 
@@ -244,6 +322,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/protomaps-leaflet@5.1.0/dist/protomaps-leaflet.js"></script>
+<script src="lot-yield.js?v=1"></script>
 <script>
 /* ================= CONFIG =================
    MapIndy Zoning theme service — layer 6 is the base zoning polygons
@@ -257,6 +336,10 @@ const CFG = {
   minZoom: 13,                 // don't query county-wide
   maxFeaturesPerView: 3000,    // pagination cap per viewport
   leadEmail: 'jeffery@proformus.com',   // mailto fallback for the lead card
+  /* lot study: all four live on the same MapIndy Zoning service as layer 6 */
+  svc: 'https://gis.indy.gov/server/rest/services/MapIndy/Zoning/MapServer',
+  parcels: 28, contextArea: 21, streets: 30, tod: 32, ihpc: 18, buildings: 4,
+  parcelFields: 'PARCEL_C,STNUMBER,FULL_STNAME,ESTSQFT,PROPERTY_SUB_CLASS_DESCRIPTION',
 };
 const FIELD_CANDIDATES = ['ZONING','ZONE_CLASS','ZONING_1','ZONE','DISTRICT','ZONEDESC','ZONING_DISTRICT','CLASS'];
 
@@ -335,6 +418,7 @@ function resolveUse(q){
   const n=String(q).toLowerCase().trim();
   if(!n) return null;
   let u=MATRIX.uses.find(u=>u.id===n); if(u) return u;
+  u=MATRIX.uses.find(u=>(u.aliases||ALIASES[u.id]||[]).includes(n)); if(u) return u;   // an exact everyday word beats a partial label match
   u=MATRIX.uses.find(u=>u.label.toLowerCase().includes(n)); if(u) return u;
   for(const cand of MATRIX.uses){
     const words=cand.aliases||ALIASES[cand.id]||[];
@@ -364,8 +448,9 @@ fetch('data/use_matrix.json').then(r=>r.json()).then(m=>{
       map.flyTo([39.7743,-86.1580], CFG.minZoom+1, {duration:.9});
     }
     paint();
-    // re-run the verdict if a pin is already down
-    if(pin && currentUse) verdictAt(pin.getLatLng(), window.__pinLabel);
+    // re-run the verdict (and the lot study) if a pin is already down
+    STUDY.floors=null;
+    if(pin) verdictAt(pin.getLatLng(), window.__pinLabel);
   });
   // deep link: /build?use=daycare (or ?q=) preselects and paints
   const uq=new URLSearchParams(location.search);
@@ -380,13 +465,16 @@ fetch('data/use_matrix.json').then(r=>r.json()).then(m=>{
       sel.focus();
     }
   }
+  // arrived with ?at= but no use: the lot study does not need one
+  if(pin && !currentUse) verdictAt(pin.getLatLng(), window.__pinLabel);
 }).catch(()=>warn('Could not load <b>data/use_matrix.json</b> — commit the matrix file next to this page.'));
 
 /* Classify a raw district value against the current use.
    Matching is forgiving: exact, then hyphen-insensitive, then prefix
    (so "D-5 (FF)" or "C-3 w/ commitments" still land on the base district). */
-function classify(raw){
-  if(!currentUse) return null;
+function classify(raw,use){
+  use=use||currentUse;
+  if(!use) return null;
   let v=norm(raw);
   const tr=MATRIX.gis_translate||{};
   if(tr[v]) v=norm(tr[v]);
@@ -397,10 +485,10 @@ function classify(raw){
     const n=norm(d);
     return v===n || v.replace(/-/g,'')===n.replace(/-/g,'') || v.startsWith(n);
   });
-  if(hit(currentUse.P)) return 'P';
-  if(hit(currentUse.S)) return 'S';
-  if(hit(currentUse.V)) return 'V';
-  if(hit(currentUse.A)) return 'A';
+  if(hit(use.P)) return 'P';
+  if(hit(use.S)) return 'S';
+  if(hit(use.V)) return 'V';
+  if(hit(use.A)) return 'A';
   const known=(MATRIX.districts_known||[]).some(d=>{
     const n=norm(d);
     return v===n || v.replace(/-/g,'')===n.replace(/-/g,'') || v.startsWith(n);
@@ -465,7 +553,7 @@ async function fetchZoning(bounds,seq){
 }
 
 /* ---------- verdict at a point ---------- */
-map.on('click',e=>{ if(currentUse) verdictAt(e.latlng); });
+map.on('click',e=>{ if(MATRIX) verdictAt(e.latlng); });
 
 /* ---------- popup CTA → lead card ---------- */
 let popupLatLng=null;
@@ -493,7 +581,7 @@ async function goToLead(){
 async function verdictAt(latlng,label){
   window.__pinLabel=label;
   if(pin) pin.remove();
-  pin=L.circleMarker(latlng,{radius:8,weight:2,color:'#232320',fillColor:'#E5A000',fillOpacity:.95}).addTo(map);
+  pin=L.circleMarker(latlng,{pane:map.getPane('pin')?'pin':'overlayPane',radius:5,weight:2,color:'#232320',fillColor:'#E5A000',fillOpacity:.95}).addTo(map);
   const u=CFG.layerUrl+'/query?geometry='+latlng.lng+','+latlng.lat
     +'&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects'
     +'&outFields=*&returnGeometry=false&f=json';
@@ -506,12 +594,25 @@ async function verdictAt(latlng,label){
     }
     district=a[fieldName]||null;
   }catch(err){/* fall through to unknown verdict */}
-  showVerdict(district,label||('Dropped pin — '+latlng.lat.toFixed(4)+', '+latlng.lng.toFixed(4)));
+  const shown=label||('Dropped pin — '+latlng.lat.toFixed(4)+', '+latlng.lng.toFixed(4));
+  showVerdict(district,shown);
+  runStudy(latlng,district,shown);
 }
 
 function showVerdict(district,label){
   const v=document.getElementById('verdict'), lead=document.getElementById('lead');
   const cls=district?classify(district):null;
+  if(district&&!currentUse){
+    v.className='verdict show v-u';
+    document.getElementById('vAddr').textContent=label;
+    document.getElementById('vZone').textContent='Zoned '+district;
+    document.getElementById('vWord').textContent='Pick a use for a verdict';
+    document.getElementById('vBody').textContent='Choose something to build above and this card will say whether zoning allows it here. The lot study below works either way.';
+    lead.classList.remove('show');
+    document.getElementById('fAddr').value=label; document.getElementById('fZone').value=district;
+    if(window.__revealVerdict) window.__revealVerdict();
+    return;
+  }
   const vcls={P:'v-p',S:'v-s',V:'v-v',A:(currentUse&&currentUse.acc)?'v-a':'v-s',N:'v-n',X:'v-x',U:'v-u'}[cls]||'v-u';
   v.className='verdict show '+vcls;
   document.getElementById('vAddr').textContent=label;
@@ -592,6 +693,407 @@ function showVerdict(district,label){
 }
 function setLead(h,p){document.getElementById('leadHead').textContent=h;document.getElementById('leadBody').textContent=p}
 
+/* ================= LOT STUDY =================
+   A pin gives a verdict; the study says how much the lot can hold. The maths
+   lives in lot-yield.js and the standards in data/dimensional.json. This
+   block only fetches the lot's surroundings and draws the result.          */
+map.createPane('study').style.zIndex=450; map.getPane('study').style.pointerEvents='none';
+map.createPane('pin').style.zIndex=470;   map.getPane('pin').style.pointerEvents='none';
+let DIM=null;
+const LY=window.LotYield;
+const STUDY={seq:0,floors:null,transit:false,view:'ctx',az:-0.62,cache:null,pending:null,last:null,layer:L.layerGroup().addTo(map)};
+const studyOpts=c=>{const o={tod:c.tod||{},transit:STUDY.transit}; if(STUDY.floors!=null) o.floors=STUDY.floors; return o;};
+fetch('data/dimensional.json').then(r=>r.json()).then(d=>{
+  DIM=d; if(STUDY.pending){const a=STUDY.pending;STUDY.pending=null;runStudy.apply(null,a);}
+}).catch(()=>{});
+const gq=(layer,params)=>fetch(CFG.svc+'/'+layer+'/query?'+params).then(r=>r.json());
+const nf=n=>Math.round(n).toLocaleString('en-US');
+const stWait=t=>'<div class="st-eyebrow">Lot study</div><div class="st-wait">'+t+'</div>';
+
+async function runStudy(latlng,district,label){
+  const box=document.getElementById('study');
+  if(!LY) return;
+  if(!DIM){STUDY.pending=[latlng,district,label];return;}
+  const seq=++STUDY.seq, key=latlng.lat.toFixed(6)+','+latlng.lng.toFixed(6);
+  if(!district){box.classList.remove('show');STUDY.layer.clearLayers();STUDY.cache=null;return;}
+  if(STUDY.cache&&STUDY.cache.key===key){STUDY.cache.district=district;STUDY.cache.label=label;renderStudy();return;}
+  STUDY.floors=null; STUDY.transit=false; STUDY.cache=null; STUDY.layer.clearLayers();
+  box.className='study show'; box.innerHTML=stWait('Reading the lot from the City\u2019s parcel map\u2026');
+  try{
+    const pt='geometry='+latlng.lng+','+latlng.lat+'&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects';
+    const pj=await gq(CFG.parcels,pt+'&outFields='+CFG.parcelFields+'&outSR=4326&geometryPrecision=7&f=geojson');
+    if(seq!==STUDY.seq) return;
+    const parcel=pj.features&&pj.features[0];
+    if(!parcel||!parcel.geometry){box.innerHTML=stWait('No parcel at this spot. It may be street or other right-of-way. Click inside a lot to study it.');return;}
+    let x0=180,y0=90,x1=-180,y1=-90;
+    (function walk(c){ if(typeof c[0]==='number'){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);y0=Math.min(y0,c[1]);y1=Math.max(y1,c[1]);} else c.forEach(walk); })(parcel.geometry.coordinates);
+    const dx=0.0009, dy=0.0007;        /* about 250 ft of context on every side */
+    const env='geometry='+[x0-dx,y0-dy,x1+dx,y1+dy].map(v=>v.toFixed(6)).join(',')
+      +'&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&geometryPrecision=7&f=geojson';
+    /* the TOD overlay covers lots "wholly or partially" inside it, so test the lot's outline, not the pin */
+    const g0=parcel.geometry, ring0=g0.type==='Polygon'?g0.coordinates[0]:null;
+    const lotGeom=ring0&&ring0.length<=90
+      ? 'geometry='+encodeURIComponent(JSON.stringify({rings:[ring0.map(c=>[+c[0].toFixed(6),+c[1].toFixed(6)])],spatialReference:{wkid:4326}}))+'&geometryType=esriGeometryPolygon&inSR=4326&spatialRel=esriSpatialRelIntersects'
+      : 'geometry='+[x0,y0,x1,y1].map(v=>v.toFixed(6)).join(',')+'&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects';
+    const count=(layer,geom)=>gq(layer,geom+'&returnCountOnly=true&f=json').then(j=>j.count>0).catch(()=>null);
+    const [nb,zo,st,cx,inTod,inIhpc,bl]=await Promise.all([
+      gq(CFG.parcels,env+'&outFields='+CFG.parcelFields),
+      gq(6,env+'&outFields='+fieldName),
+      gq(CFG.streets,env+'&outFields=FULL_STNAME,T_FARE,PROP_ROW'),
+      gq(CFG.contextArea,pt+'&outFields=COMPACTCONTEXTAREA&returnGeometry=false&f=json'),
+      count(CFG.tod,lotGeom), count(CFG.ihpc,lotGeom),
+      gq(CFG.buildings,env.replace('geometryPrecision=7','geometryPrecision=6')+'&outFields=OBJECTID').catch(()=>({features:[]}))]);
+    if(seq!==STUDY.seq) return;
+    (zo.features||[]).forEach(f=>{f.properties.LABEL=f.properties[fieldName];});
+    const ctx=(cx.features||[]).some(f=>/compact/i.test((f.attributes||{}).COMPACTCONTEXTAREA||''))?'compact':'metro';
+    /* the street the visitor typed decides the front on a corner lot; a dropped pin falls back to the parcel's own address */
+    const typed=(/^\s*\d+[A-Z]?\s+(?:[NSEW]\.?\s+)?([^,]+)/i.exec(label||'')||[])[1]||'';
+    const lot=LY.analyzeLot({parcel,neighbors:nb.features||[],zoning:zo.features||[],streets:st.features||[],buildings:bl.features||[],addressStreet:/^Dropped pin/.test(label||'')?'':typed});
+    if(!lot){box.innerHTML=stWait('This parcel\u2019s outline could not be read.');return;}
+    STUDY.cache={key,lot,ctx,district,label,fresh:true,tod:{inOverlay:!!inTod,historic:!!inIhpc,unknown:inTod===null}};
+    renderStudy();
+  }catch(err){
+    if(seq===STUDY.seq) box.innerHTML=stWait('The City\u2019s parcel service did not answer. Click the lot again in a moment.');
+  }
+}
+
+/* which study to show for the chosen use, and the sentence that explains any fallback */
+function studyFor(c){
+  const sp=MATRIX.special_prefixes||{}, v=norm(c.district);
+  const special=Object.keys(sp).find(p=>v.startsWith(norm(p)));
+  const dk=LY.resolveDistrict(c.district,DIM);
+  if(special||!dk) return {none:true,why:special?sp[special]:'\u201c'+c.district+'\u201d is not one of the districts with a dimensional table in Chapter 744'};
+  const use=currentUse, cls=use?classify(c.district):null, opts=studyOpts(c);
+  let pre='', s=null, shown=use;
+  if(use){
+    const lower=use.label.toLowerCase();
+    if(use.acc){ pre='<b>'+esc(use.label)+'</b> is an accessory use: it rides along with a main building. This is the envelope for that main building.'; shown=null; }
+    else if(cls==='N'||cls==='U'||cls==='A'){ pre='Zoning does not allow <b>'+esc(lower)+'</b> here as a main use, so it has no by-right yield. This is what the lot holds under the '+esc(dk)+' district it has.'; shown=null; }
+    else{
+      s=LY.study(c.lot,c.district,c.ctx,DIM,use,opts);
+      if(!s.ok){ pre=esc(s.message||'')+' This is the general '+esc(dk)+' envelope instead.'; s=null; shown=null; }
+      else if(cls==='S') pre='These numbers assume the special exception is granted.';
+      else if(cls==='V') pre='The vacancy rule is about reusing an existing building. These numbers show what new construction would be held to.';
+    }
+  }
+  if(!s) s=LY.study(c.lot,c.district,c.ctx,DIM,null,opts);
+  return {s,pre,use:shown,dk};
+}
+
+function renderStudy(){
+  const c=STUDY.cache, box=document.getElementById('study'); if(!c||!DIM||!MATRIX) return;
+  const lot=c.lot, P=lot.props||{}, r=studyFor(c);
+  const lotLine=nf(lot.area)+' sf // '+Math.round(lot.width)+' \u00d7 '+Math.round(lot.depth)+' ft';
+  const row=(k,v,src,why)=>'<div class="st-row"><div class="top"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>'+(why?'<div class="why">'+why+'</div>':'')+(src?'<div class="src">'+src+'</div>':'')+'</div>';
+  drawStudyOnMap(lot,r.s&&r.s.ok?r.s:null,c.fresh); c.fresh=false;
+  if(r.none||!r.s||!r.s.ok){
+    box.className='study show';
+    box.innerHTML='<div class="st-eyebrow">Lot study</div>'
+      +'<div class="st-hero">'+nf(lot.area)+' sf lot</div>'
+      +'<div class="st-sub">'+esc(r.why||(r.s&&r.s.message)||'No envelope could be drawn for this district')+'. Districts like this follow their own approved plan or a section this study does not read, so no envelope is drawn.</div>'
+      +planSVG(lot,null)
+      +'<div class="st-rows">'+row('Lot',lotLine,'City parcel map'+(P.PARCEL_C?', parcel '+esc(P.PARCEL_C):''))+'</div>'
+      +'<a class="st-cta" href="#lead">Need the approved plan read? Ask Proformus &rarr;</a>';
+    document.getElementById('fStudy').value='Lot '+nf(lot.area)+' sf; no envelope ('+c.district+')';
+    return;
+  }
+  const s=r.s, K=s.parked, Z=s.zoning, use=r.use, A=lot.area, F=s.floors;
+  const unitWord=n=>s.unitWord==='rooms'?(n===1?'room':'rooms'):(s.kind==='detached'?(n===1?'house':'houses'):(n===1?'home':'homes'));
+  const floorWord=n=>(n===1?'1 floor':(n+' floors'));
+  /* headline */
+  let hero, sub='';
+  if(K.gfa<1){ hero='<mark>Nothing fits</mark> inside the required yards'; }
+  else if(K.units!=null&&s.kind==='detached') hero='<mark>1 house</mark> of up to '+nf(K.gfa)+' sf';
+  else if(K.units!=null) hero='<mark>'+nf(K.units)+' '+unitWord(K.units)+'</mark> in '+nf(K.gfa)+' sf on '+floorWord(F.n);
+  else hero='<mark>'+nf(K.gfa)+' sf</mark>'+(use?' of '+esc(use.label.toLowerCase()):' of building')+' on '+floorWord(F.n);
+  const lost=Z.gfa-K.gfa>Math.max(50,Z.gfa*0.02)||(Z.units!=null&&K.units!=null&&Z.units>K.units);
+  if(s.parking.constrains&&K.stalls) sub='With its '+nf(K.stalls)+' required parking stalls laid out on the surface.';
+  else if(s.parking.exempt) sub=esc(s.parking.exempt);
+  else if(!use) sub='The largest building the '+esc(s.dk)+' standards allow, before any use-specific parking.';
+  /* rows */
+  let rows='';
+  rows+=row('Lot',lotLine,'City parcel map'+(P.PARCEL_C?', parcel '+esc(P.PARCEL_C):''));
+  rows+=row('Zoning',esc(s.dk)+' // '+(s.ctx==='compact'?'Compact':'Metro')+' area'+(s.tod.inOverlay?' // TOD overlay':''),'MapIndy zoning, Compact Context Area and TOD overlay layers',esc(s.districtName||''));
+  if(s.form.label) rows+=row('Building form',esc(s.form.label),esc(s.form.cite||''));
+  rows+=row('Floorplate',nf(K.footprint)+' sf',esc(K.binding.cite),'Held to this by '+esc(K.binding.label));
+  rows+=row('Floors',String(F.n),esc((s.rules.find(x=>x.label==='Height')||{}).cite||''),
+    (F.unlimited?'No height limit in feet. Showing '+F.n+'; the control goes to '+F.max+'.':'Up to '+F.max+' at '+F.ftf+' ft a floor under the '+F.height+' ft limit')+'. Floor height is an assumption.');
+  rows+=row('Floor area',nf(K.gfa)+' sf',K.far!=null?esc('Table 744-201-2 // Sec. 740-303.C'):'Sec. 740-303.C',
+    (K.floors.some(f=>f.stepped)?'Upper floors step back, so they are smaller than the ground floor. ':'')+(K.far!=null?'Floor area ratio at this height: '+K.far.toFixed(2)+' ('+nf(K.far*A)+' sf)':'Floorplate \u00d7 floors'));
+  if(K.units!=null){
+    let why='';
+    if(s.fixedUnits==null&&s.unitWord!=='rooms') why='At '+nf(s.perUnitGross)+' gross sf a home ('+DIM.assumptions.apartment_net_sf+' sf average, '+Math.round(DIM.assumptions.efficiency*100)+'% efficient). An assumption, not code.';
+    else if(s.unitWord==='rooms') why='At '+DIM.assumptions.hotel_gross_sf_per_room+' gross sf a room. An assumption, not code.';
+    else if(s.unitNote) why=esc(s.unitNote);
+    if(s.splits) why+=(why?' ':'')+'The lot is wide and large enough to plat '+s.splits.n+' lots of this type ('+s.splits.width+' ft, '+nf(s.splits.area)+' sf each), one building apiece.';
+    rows+=row(s.unitWord==='rooms'?'Rooms':'Homes',nf(K.units),s.form.type?esc(s.form.cite||''):'',why);
+  }
+  if(use||s.parking.exempt||!s.parking.unknown){
+    const pv=s.parking.exempt?'None':(s.parking.unknown?'Not modeled':nf(K.stalls)+(K.stalls===1?' stall':' stalls'));
+    const pw=s.parking.exempt?esc(s.parking.exempt):(s.parking.unknown?'The code sets this use\u2019s parking by seats, beds, bays or students, so it is not counted here.':esc(s.parking.label)+(s.parking.constrains?'. About '+nf(K.parkArea)+' sf of pavement.':'. Usually a garage or pad off the alley; not taken out of the floorplate.'));
+    rows+=row('Required parking',pv,esc(s.parking.cite),pw);
+  }
+  /* the ground: building, parking, everything else */
+  const pb=K.footprint/A*100, pp=s.parking.constrains?K.parkArea/A*100:0, po=Math.max(0,100-pb-pp);
+  const bar='<div class="st-bar" role="img" aria-label="Share of the lot: building '+Math.round(pb)+' percent, parking '+Math.round(pp)+' percent, open '+Math.round(po)+' percent">'
+    +'<span class="b-bld" style="width:'+pb.toFixed(1)+'%"></span><span class="b-park" style="width:'+pp.toFixed(1)+'%"></span><span class="b-open" style="width:'+po.toFixed(1)+'%"></span></div>'
+    +'<div class="st-barkey">Of the lot: building '+Math.round(pb)+'%'+(pp>0.5?' // parking '+Math.round(pp)+'%':'')+' // yards and open ground '+Math.round(po)+'%</div>';
+  let bite='';
+  if(lost) bite='<div class="st-note"><b>What parking costs here.</b> Under the same yards and height, with no parking to fit, this lot holds '
+    +(Z.units!=null&&s.fixedUnits==null?nf(Z.units)+' '+unitWord(Z.units)+' in ':'')+nf(Z.gfa)+' sf. The required stalls take it down to '
+    +(K.units!=null&&s.fixedUnits==null?nf(K.units)+' '+unitWord(K.units)+' in ':'')+nf(K.gfa)+' sf.</div>';
+  /* transit-oriented development overlay */
+  let todBox='';
+  const TD=DIM.tod, td=s.tod, big=v=>isFinite(v)?nf(v)+(td.scale&&td.scale.unit==='rooms'?' rooms':' sf'):'';
+  if(td.inOverlay&&td.applies){
+    let t='This lot is within 1,000 ft of a rapid-transit line, so the overlay\u2019s rules sit on top of '+esc(s.dk)+'.';
+    if(td.specific) t+=' <b>'+(td.specific.barred?'Not allowed here: ':'For this use: ')+'</b>'+esc(td.specific.text)+(td.specific.tooBig?' <b>This lot is larger than that.</b>':'');
+    if(td.scale){
+      const sc=td.scale;
+      if(!isFinite(sc.capP)) t+=' It sets no size limit on '+esc(sc.label)+' in '+esc(s.dk)+'.';
+      else t+=' By right, '+esc(sc.label)+' here stops at <b>'+big(sc.capP)+'</b>. '
+        +(sc.capS>sc.capP?(isFinite(sc.capS)?'Up to '+big(sc.capS)+' takes a special exception, and anything larger is not allowed.':'Anything larger takes a special exception.'):'Anything larger is not allowed.');
+    }else if(td.scaleNote) t+=' '+esc(td.scaleNote);
+    else if(use&&s.housing) t+=' Its size tiers cover commercial and industrial uses, not housing.';
+    todBox='<div class="st-tod"><span class="t">TOD overlay applies</span>'+t+'<span class="src">'+esc(TD.cite)+(td.scale?' // '+esc(td.scale.cite):'')+(td.specific?' // '+esc(td.specific.cite):'')+'</span></div>';
+  }else if(td.inOverlay){
+    todBox='<div class="st-tod off"><span class="t">Inside the TOD overlay line</span>'+esc(td.exempt||'')+'.<span class="src">'+esc(TD.cite)+'.A</span></div>';
+  }else if(c.tod&&c.tod.unknown){
+    todBox='<div class="st-tod off"><span class="t">TOD overlay</span>The City\u2019s overlay layer did not answer, so this lot was not checked against it.</div>';
+  }
+  /* the transit parking cut: a fact about the nearest stop that no City layer records, so the visitor says */
+  let transitBox='';
+  if(use&&!s.parking.exempt&&!s.parking.unknown){
+    transitBox='<label class="st-check"><input type="checkbox" id="stTransit"'+(STUDY.transit?' checked':'')+'><span>A sheltered rapid-transit stop is within a quarter mile of this lot. Take 30% off the required parking.'
+      +(td.inOverlay?' This lot is inside the TOD overlay, so check the nearest station.':'')+'<span class="src">'+esc(TD.transit_parking.cite)+'</span></span></label>';
+  }
+  /* floors control */
+  const oi=F.options.indexOf(F.n);
+  const stepper='<div class="st-floors"><span class="lab">Floors</span>'
+    +'<button type="button" data-fl="-1" aria-label="One floor fewer"'+(oi<=0?' disabled':'')+'>&minus;</button>'
+    +'<span class="n">'+F.n+'</span>'
+    +'<button type="button" data-fl="1" aria-label="One floor more"'+(oi>=F.options.length-1?' disabled':'')+'>+</button>'
+    +'<span class="of">of '+F.max+(F.unlimited?' modeled':' allowed')+'</span></div>';
+  /* the rules that shaped it */
+  const rules=s.rules.map(x=>row(esc(x.label),esc(x.value),esc(x.cite),esc(x.note))).join('');
+  /* everything else this lot takes by right */
+  const menu=LY.menu(lot,c.district,c.ctx,DIM,MATRIX.uses,u=>classify(c.district,u)==='P',studyOpts(c));
+  let mt='';
+  if(menu.length){
+    mt='<div class="st-h">By right on this lot</div><table class="st-menu"><tr><th>Use</th><th>Floorplate</th><th>Yield</th><th>Stalls</th></tr>'
+      +menu.map(m=>{const k=m.s.parked, on=use&&use.id===m.use.id;
+        const y=k.units!=null?nf(k.units)+' '+(m.s.unitWord==='rooms'?'rm':(k.units===1?'home':'homes')):nf(k.gfa)+' sf';
+        return '<tr class="pick'+(on?' on':'')+'" data-use="'+esc(m.use.id)+'" tabindex="0" title="Study this use"><td>'+esc(m.use.label)+'</td><td>'+nf(k.footprint)+' \u00d7 '+m.s.floors.n+'</td><td>'+y+'</td><td>'+(m.s.parking.exempt?'0':nf(k.stalls))+'</td></tr>';}).join('')
+      +'</table><div class="st-barkey" style="margin-top:6px">Floorplate in sf \u00d7 floors, at the height that yields most, parking on the surface. Tap a row to study it.</div>';
+  }
+  const fl=s.flags.slice();
+  if(c.tod&&c.tod.historic) fl.unshift('This lot is in a locally designated historic area. New construction needs approval from the Indianapolis Historic Preservation Commission, which can set its own height and placement.');
+  const flags=fl.length?'<ul class="st-flags">'+fl.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'';
+  const AS=DIM.assumptions;
+  box.className='study show';
+  box.innerHTML='<div class="st-eyebrow">Lot study // first pass</div>'
+    +'<div class="st-hero">'+hero+'</div>'
+    +(sub?'<div class="st-sub">'+sub+'</div>':'')
+    +(r.pre?'<div class="st-note">'+r.pre+'</div>':'')
+    +todBox
+    +'<div class="st-view" role="group" aria-label="Drawing">'
+      +[['ctx','Context'],['mass','Massing'],['plan','Plan']].map(v=>'<button type="button" data-view="'+v[0]+'" aria-pressed="'+(STUDY.view===v[0])+'">'+v[1]+'</button>').join('')
+      +(STUDY.view!=='plan'?'<span class="hint">Drag to turn</span>':'')+'</div>'
+    +(STUDY.view==='plan'?planSVG(lot,s):massSVG(lot,s,STUDY.az,STUDY.view==='ctx'))
+    +'<div class="st-key"><span><i class="k-lot"></i>Lot line</span><span><i class="k-env"></i>'+(STUDY.view!=='plan'?'As-of-right envelope':'Inside the required yards')+'</span><span><i class="k-bld"></i>'+(STUDY.view!=='plan'?'Building':'Floorplate')+'</span>'
+      +(STUDY.view==='ctx'?'<span><i class="k-ctx"></i>Neighbours, nominal height</span>':'')+'</div>'
+    +(STUDY.view==='ctx'?ctxNote(lot):'')
+    +stepper+transitBox
+    +'<div class="st-rows">'+rows+'</div>'
+    +bar+bite+flags
+    +'<div class="st-h">The rules that drew it</div><div class="st-rows">'+rules+'</div>'
+    +mt
+    +'<details><summary>Sources and what is not checked</summary>'
+    +'<p>Standards: <a href="'+esc(DIM.source_url)+'" target="_blank" rel="noopener">'+esc(DIM.source)+'</a>. Lot lines, neighbouring lots and building footprints, zoning across each line and street classes: MapIndy, read live.</p>'
+    +'<p>Assumptions, not code: '+AS.sqft_per_stall+' sf of pavement per parking stall, the figure the Proformus parking study uses; '+AS.floor_to_floor.residential+' ft floor to floor for housing and '+AS.floor_to_floor.nonresidential+' ft for other uses; apartments averaging '+AS.apartment_net_sf+' sf at '+Math.round(AS.efficiency*100)+'% efficiency; all required parking on the surface, behind the front yard.</p>'
+    +'<p>Checked: the transit-oriented development overlay (boundary, exemptions, size tiers and its use restrictions). Its frontage designations and the distance to a station are not mapped by the City, so the rules that hang on them are stated, not tested. '+esc(DIM.parking_rules.transit_note)+'</p>'
+    +'<p>Not checked: the Regional Center, historic, flood and wellfield overlays, recorded commitments and variances, stream corridors, landscaping and Green Factor, front transitional yards, height bonuses, building and fire code.</p>'
+    +'<p>A first pass for screening a site. It is not a zoning determination.</p></details>'
+    +'<a class="st-cta" href="#lead">Want this lot tested by a planner? Ask Proformus &rarr;</a>';
+  document.getElementById('fStudy').value='Lot '+nf(A)+' sf, '+s.dk+' '+s.ctx+'; '+(s.form.label||'')+'; '+F.n+' floors; floorplate '+nf(K.footprint)+' sf; floor area '+nf(K.gfa)+' sf'
+    +(K.units!=null?'; '+K.units+' '+s.unitWord:'')+'; '+K.stalls+' stalls; limit: '+K.binding.label
+    +(td.inOverlay?'; TOD overlay '+(td.applies?'applies':'(exempt)'):'');
+  STUDY.last={lot,s};
+  bindMass();
+}
+
+/* plan drawing: street at the bottom, like a site plan */
+function planSVG(lot,s){
+  const fT=lot.fT, fN=lot.fN, X=p=>p[0]*fT[0]+p[1]*fT[1], Y=p=>p[0]*fN[0]+p[1]*fN[1];
+  const pts=lot.ring.map(p=>[X(p),Y(p)]);
+  const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+  const x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs), y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+  const W=300, mx=50, mt=20, mb=40, k=Math.min((W-2*mx)/Math.max(1,x1-x0),190/Math.max(1,y1-y0));
+  const H=Math.round((y1-y0)*k+mt+mb), ox=(W-(x1-x0)*k)/2;
+  const T=p=>[(X(p)-x0)*k+ox,(Y(p)-y0)*k+mt];
+  const path=r=>r.length?'M'+r.map(p=>{const q=T(p);return q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('L')+'Z':'';
+  let g='';
+  if(s){
+    g+='<path d="'+path(s.envelope.poly)+'" fill="none" stroke="#232320" stroke-width="1" stroke-dasharray="4 3"/>';
+    g+='<path d="'+path(s.parked.poly)+'" fill="#FAD980" stroke="#232320" stroke-width="1"/>';
+  }
+  g+='<path d="'+path(lot.ring)+'" fill="none" stroke="#232320" stroke-width="1.8"/>';
+  /* label the long lines: what they are and the yard they owe */
+  const big=Math.max(x1-x0,y1-y0), seen={};
+  const NAME={front:'front',corner:'corner',side:'side',rear:'rear'};
+  lot.edges.forEach((e,i)=>{
+    if(e.len<big*0.22) return;
+    const y=s?s.yards[i]:null, kind=y?y.kind:e.kind, m=T(e.mid), n=[e.n[0]*fT[0]+e.n[1]*fT[1], e.n[0]*fN[0]+e.n[1]*fN[1]];
+    let t=(e.abut==='alley'?'alley':NAME[kind]||kind)+(y?(y.base>0.05?' '+(Math.round(y.base*10)/10)+'\u2032':' 0\u2032'):'');
+    const key=t+Math.round(n[0])+Math.round(n[1]); if(seen[key]) return; seen[key]=1;
+    const ax=Math.abs(n[0])>Math.abs(n[1]);
+    const tx=m[0]+n[0]*7, ty=m[1]+n[1]*(n[1]>0?13:7)+(ax?3:0);
+    g+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="'+(ax?(n[0]>0?'start':'end'):'middle')+'" font-family="Jost,sans-serif" font-size="9.5" fill="#232320">'+esc(t)+'</text>';
+    if((kind==='front'||kind==='corner')&&e.street&&e.street.name&&!ax){
+      g+='<text x="'+m[0].toFixed(1)+'" y="'+(m[1]+n[1]*26+(n[1]>0?0:-4)).toFixed(1)+'" text-anchor="middle" font-family="Jost,sans-serif" font-size="8.5" letter-spacing="1.6" fill="#6E6E68">'+esc(e.street.name.toUpperCase())+'</text>';
+    }
+  });
+  /* north */
+  const nx=fT[1], ny=fN[1], cx=W-18, cy=18;
+  g+='<line x1="'+(cx-nx*9).toFixed(1)+'" y1="'+(cy-ny*9).toFixed(1)+'" x2="'+(cx+nx*9).toFixed(1)+'" y2="'+(cy+ny*9).toFixed(1)+'" stroke="#6E6E68" stroke-width="1"/>'
+    +'<text x="'+(cx+nx*15).toFixed(1)+'" y="'+(cy+ny*15+3).toFixed(1)+'" text-anchor="middle" font-family="Jost,sans-serif" font-size="8.5" fill="#6E6E68">N</text>';
+  return '<svg class="st-plan" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Plan of the lot showing its lot lines, the area inside the required yards and the floorplate">'+g+'</svg>';
+}
+
+/* massing: an axonometric of the floors inside the as-of-right envelope. Street toward the viewer; drag to turn. */
+function massInner(lot,s,az,ctxOn){
+  const fT=lot.fT, fN=lot.fN, c=lot.cen, cx=c[0]*fT[0]+c[1]*fT[1], cy=c[0]*fN[0]+c[1]*fN[1];
+  const ca=Math.cos(az), sa=Math.sin(az), E=32*Math.PI/180, sE=Math.sin(E), cE=Math.cos(E);
+  const CX=lot.context, ctx=!!(ctxOn&&CX&&(CX.buildings.length||CX.parcels.length));
+  const R0=Math.max.apply(null,lot.ring.map(p=>Math.hypot(p[0]-c[0],p[1]-c[1]))), R=ctx?CX.radius:R0;
+  const M=s.massing, zb=M.parked.length?M.parked[M.parked.length-1].z1:0, Zmax=Math.max(M.top||0,zb,1);
+  const W=300, pad=ctx?6:16, k=Math.min((W-2*pad)/(2*R),(ctx?250:236)/(2*R*sE+Zmax*cE));
+  const H=Math.round(k*(2*R*sE+Zmax*cE)+2*pad+12), oy=pad+10+k*(R*sE+Zmax*cE);
+  const rot=p=>{const x=p[0]*fT[0]+p[1]*fT[1]-cx, y=p[0]*fN[0]+p[1]*fN[1]-cy; return [x*ca-y*sa, x*sa+y*ca];};
+  const scr=(r,z)=>[W/2+k*r[0], oy+k*(r[1]*sE-z*cE)];
+  const pts=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  /* one extruded block: only the walls that face the viewer, far ones first, then the roof */
+  const block=(rr,z0,z1,col)=>{
+    let o='', sgn=0; const n=rr.length;
+    for(let i=0;i<n;i++){const a=rr[i],b=rr[(i+1)%n]; sgn+=a[0]*b[1]-b[0]*a[1];}
+    const walls=[];
+    for(let i=0;i<n;i++){ const a=rr[i], b=rr[(i+1)%n], dx=b[0]-a[0], dy=b[1]-a[1], ny=sgn>0?-dx:dx;   /* outward normal, toward-viewer part */
+      if(ny>1e-6) walls.push({a,b,d:(a[1]+b[1])/2,face:Math.abs(dx)/(Math.hypot(dx,dy)||1)}); }
+    walls.sort((u,v)=>u.d-v.d);
+    walls.forEach(w=>{ o+='<polygon points="'+pts([scr(w.a,z0),scr(w.b,z0),scr(w.b,z1),scr(w.a,z1)])+'" fill="'+(w.face>0.72?col.w1:w.face>0.35?col.w2:col.w3)+'" stroke="'+col.s+'" stroke-width="'+col.sw+'" stroke-linejoin="round"/>'; });
+    return o+'<polygon points="'+pts(rr.map(r=>scr(r,z1)))+'" fill="'+col.top+'" stroke="'+col.s+'" stroke-width="'+col.sw+'" stroke-linejoin="round"/>';
+  };
+  const GOLD={w1:'#F6D477',w2:'#EDC65F',w3:'#E2B74C',top:'#FAD980',s:'#232320',sw:.7}, GOLDH=Object.assign({},GOLD,{top:'#FCE7A8'});
+  const GREY={w1:'#E4E3DC',w2:'#D6D5CD',w3:'#C9C8C0',top:'#EEEDE7',s:'#8E8E88',sw:.45};
+  let g='';
+  /* ground: the neighbouring lots, so the streets read as the gaps between them */
+  if(ctx) CX.parcels.forEach(r=>{ g+='<polygon points="'+pts(r.map(p=>scr(rot(p),0)))+'" fill="#FBFBF8" stroke="#D5D4CC" stroke-width=".5" stroke-linejoin="round"/>'; });
+  g+='<polygon points="'+pts(lot.ring.map(p=>scr(rot(p),0)))+'" fill="'+(ctx?'#FDF2D7':'#FBFBF8')+'" stroke="#232320" stroke-width="'+(ctx?1.3:1.6)+'" stroke-linejoin="round"/>';
+  const shell=(op)=>{ let o='';
+    M.shells.forEach((sh,i)=>{
+      const rr=sh.poly.map(rot);
+      rr.forEach(r=>{const a=scr(r,sh.z0), b=scr(r,sh.z1); o+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>';});
+      if(i===0) o+='<polygon points="'+pts(rr.map(r=>scr(r,sh.z0)))+'" fill="rgba(35,35,32,.045)"/>';
+      if(!(M.open&&i===M.shells.length-1)) o+='<polygon points="'+pts(rr.map(r=>scr(r,sh.z1)))+'" fill="none"/>';
+      if(i>0) o+='<polygon points="'+pts(rr.map(r=>scr(r,sh.z0)))+'" fill="none"/>';
+    });
+    return '<g fill="none" stroke="#232320" stroke-width=".8" stroke-dasharray="3 3" opacity="'+op+'">'+o+'</g>'; };
+  /* everything that stands up, drawn far to near */
+  const things=[];
+  if(ctx){
+    const CH=DIM.assumptions.context_heights;
+    CX.buildings.forEach(b=>{ if(b.own) return;
+      const rule=CH.rules.find(r=>(r.under&&b.area<r.under)||(r.match&&new RegExp(r.match,'i').test(b.cls)));
+      const rr=b.ring.map(rot), d=rr.reduce((m,r)=>m+r[1],0)/rr.length;
+      things.push({d,draw:()=>block(rr,0,rule?rule.h:CH.default,GREY)});
+    });
+  }
+  const sc=rot(c);
+  things.push({d:sc[1],draw:()=>{ let o=shell(.55);
+    M.parked.forEach(fl=>{ o+=block(fl.poly.map(rot),fl.z0,fl.z1,fl.half?GOLDH:GOLD); });
+    return o+shell(.22); }});
+  things.sort((u,v)=>u.d-v.d).forEach(t=>{ g+=t.draw(); });
+  /* street names */
+  const label=(q,t,strong)=>'<text x="'+Math.max(8+t.length*3.3,Math.min(W-8-t.length*3.3,q[0])).toFixed(1)+'" y="'+Math.max(22,Math.min(H-5,q[1])).toFixed(1)+'" text-anchor="middle" font-family="Jost,sans-serif" font-size="'+(strong?8.5:7.5)+'" letter-spacing="1.4" fill="'+(strong?'#232320':'#6E6E68')+'" paint-order="stroke" stroke="#F4F3ED" stroke-width="2.4">'+esc(t.toUpperCase())+'</text>';
+  if(ctx){
+    const front=lot.frontStreet&&lot.frontStreet.name;
+    CX.streets.forEach(st=>{ g+=label(scr(rot(st.at),0),st.name,st.name===front); });
+  }else{
+    const fe=lot.edges.filter(e=>e.kind==='front'&&e.street&&e.street.name).sort((a,b)=>b.len-a.len)[0];
+    if(fe){ const m=rot(fe.mid), nn=rot([c[0]+fe.n[0],c[1]+fe.n[1]]);
+      if(nn[1]>0.25){ const q=scr([m[0]+nn[0]*22/k,m[1]+nn[1]*22/k],0); g+=label([q[0],q[1]+4],fe.street.name,false); } }
+  }
+  /* height, in words */
+  const lim=M.open?'no limit':(Math.round(M.top)+' ft allowed');
+  g+='<text x="10" y="14" font-family="IBM Plex Mono,monospace" font-size="9" fill="#232320">'+(zb?Math.round(zb)+' ft built // ':'')+lim+'</text>';
+  return {g,W,H};
+}
+/* say plainly what the grey blocks are: real footprints, assumed heights */
+function ctxNote(lot){
+  const CX=lot.context, CH=DIM.assumptions.context_heights; if(!CX) return '';
+  const n=CX.buildings.filter(b=>!b.own).length, own=CX.buildings.some(b=>b.own);
+  if(!n) return '<div class="st-ctxnote">The City maps no neighbouring building footprints within '+Math.round(CX.radius)+' ft.</div>';
+  return '<div class="st-ctxnote">'+n+' neighbouring buildings from the City\u2019s footprint map. It records no heights, so they stand at a nominal height: '
+    +CH.rules.map(r=>r.label).concat([CH.default_label]).join(', ')+'.'+(own?' What stands on this lot today is left out.':'')+'</div>';
+}
+function massSVG(lot,s,az,ctxOn){
+  const m=massInner(lot,s,az,ctxOn);
+  return '<svg class="st-plan st-mass" id="stMass" viewBox="0 0 '+m.W+' '+m.H+'" role="img" aria-label="Massing drawing: the building\u2019s floors stacked inside the dashed as-of-right envelope'+(ctxOn?', among the neighbouring lots and buildings':'')+'">'+m.g+'</svg>';
+}
+function bindMass(){
+  const el=document.getElementById('stMass'); if(!el||!STUDY.last) return;
+  let x=null;
+  const turn=dx=>{ STUDY.az+=dx*0.012; el.innerHTML=massInner(STUDY.last.lot,STUDY.last.s,STUDY.az,STUDY.view==='ctx').g; };
+  el.addEventListener('pointerdown',e=>{x=e.clientX;el.classList.add('turning');try{el.setPointerCapture(e.pointerId)}catch(err){}});
+  el.addEventListener('pointermove',e=>{ if(x===null) return; const dx=e.clientX-x; if(Math.abs(dx)<1) return; x=e.clientX; turn(dx); });
+  const end=()=>{x=null;el.classList.remove('turning')};
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  el.setAttribute('tabindex','0');
+  el.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault();turn(-8);} else if(e.key==='ArrowRight'){e.preventDefault();turn(8);} });
+}
+
+function drawStudyOnMap(lot,s,fit){
+  STUDY.layer.clearLayers();
+  const LL=r=>r.map(p=>{const q=lot.toLL(p);return [q[1],q[0]];});
+  if(s&&s.envelope.poly.length) L.polygon(LL(s.envelope.poly),{pane:'study',interactive:false,color:'#232320',weight:1.2,dashArray:'4 4',fill:false}).addTo(STUDY.layer);
+  if(s&&s.parked.poly.length) L.polygon(LL(s.parked.poly),{pane:'study',interactive:false,color:'#232320',weight:1,fillColor:'#FAD980',fillOpacity:.85}).addTo(STUDY.layer);
+  const outline=L.polygon(LL(lot.ring),{pane:'study',interactive:false,color:'#232320',weight:2.2,fill:false}).addTo(STUDY.layer);
+  if(fit){
+    window.__progZoom=true; map.once('moveend',()=>{setTimeout(()=>{window.__progZoom=false},50)});
+    map.fitBounds(outline.getBounds().pad(0.9),{maxZoom:19,animate:true});
+  }
+}
+
+document.getElementById('study').addEventListener('change',e=>{
+  if(e.target&&e.target.id==='stTransit'){ STUDY.transit=e.target.checked; renderStudy(); }
+});
+document.getElementById('study').addEventListener('click',e=>{
+  const vb=e.target.closest('[data-view]');
+  if(vb){ STUDY.view=vb.dataset.view; renderStudy(); return; }
+  const b=e.target.closest('[data-fl]');
+  if(b&&STUDY.cache){
+    const r=studyFor(STUDY.cache); if(!r.s||!r.s.ok) return;
+    const o=r.s.floors.options, i=o.indexOf(r.s.floors.n)+(+b.dataset.fl);
+    if(i>=0&&i<o.length){STUDY.floors=o[i];renderStudy();}
+    return;
+  }
+  const tr=e.target.closest('tr.pick');
+  if(tr){ const sel=document.getElementById('useSelect'); sel.value=tr.dataset.use; sel.dispatchEvent(new Event('change')); return; }
+  const a=e.target.closest('.st-cta');
+  if(a){
+    e.preventDefault();
+    const lead=document.getElementById('lead');
+    if(!lead.classList.contains('show')){ setLead('Tell us about this lot.','Proformus reads the site\u2019s actual entitlements, checks the envelope against overlays and commitments, and tells you what is winnable.'); lead.classList.add('show'); }
+    if(window.matchMedia('(max-width:760px)').matches&&window.__revealVerdict){window.__revealVerdict('lead');return;}
+    try{lead.scrollIntoView({behavior:'smooth',block:'start'})}catch(err){lead.scrollIntoView()}
+  }
+});
+document.getElementById('study').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const tr=e.target.closest('tr.pick'); if(tr){e.preventDefault();tr.click();}
+});
+
+
 /* ---------- address search: City address points, then Census, then Nominatim ---------- */
 /* The City's own address points come first. The Census geocoder only estimates a
    spot along the block, which can land on a neighbour's lot and report its zoning. */
@@ -613,7 +1115,7 @@ async function cityGeocode(q){
 }
 document.getElementById('addr').addEventListener('keydown',async e=>{
   if(e.key!=='Enter') return;
-  const q=e.target.value.trim(); if(!q||!currentUse) {if(!currentUse) alert('Pick a use first.'); return;}
+  const q=e.target.value.trim(); if(!q||!MATRIX) return;
   const full=/indian|,\s*in/i.test(q)?q:(q+', Indianapolis, IN');
   let hit=await cityGeocode(q);
   if(!hit) try{
@@ -641,7 +1143,7 @@ document.getElementById('addr').addEventListener('keydown',async e=>{
   const [la,ln]=at.split(',').map(Number); if(!isFinite(la)||!isFinite(ln)) return;
   const ll=L.latLng(la,ln); window.__pinLabel=(p.get('label')||'').slice(0,120)||undefined;
   map.setView(ll,16);
-  pin=L.circleMarker(ll,{radius:8,weight:2,color:'#232320',fillColor:'#E5A000',fillOpacity:.95}).addTo(map);
+  pin=L.circleMarker(ll,{pane:map.getPane('pin')?'pin':'overlayPane',radius:5,weight:2,color:'#232320',fillColor:'#E5A000',fillOpacity:.95}).addTo(map);
   const a=document.getElementById('addr'); if(a&&window.__pinLabel) a.value=window.__pinLabel;
 })();
 
@@ -689,7 +1191,7 @@ function warn(html){const w=document.getElementById('configwarn');w.innerHTML=ht
     if(document.body.classList.contains('panel-big')) panelDefault(); else panelBig();
   });
   /* map grows when actually navigated — pan or zoom, not a verdict tap */
-  try{map.on('dragstart zoomstart',mapBig)}catch(e){}
+  try{map.on('dragstart zoomstart',()=>{ if(!window.__progZoom) mapBig(); })}catch(e){}
   /* the lead moment: a verdict lands -> grow the panel and put the card on screen */
   window.__revealVerdict=function(id){
     if(!mq.matches) return;

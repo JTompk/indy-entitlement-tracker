@@ -46,3 +46,40 @@ Approvals, historical Rezonings, Legal Non-Conforming Use) ship enabled in
 
 
 
+
+
+## Lot study on the Build page
+
+`docs/build.html` answers two questions for any address: does zoning allow the
+use, and how much building can the lot hold. The second part is the lot study.
+
+- `docs/lot-yield.js` does the work. It reads the parcel, its neighbours, the
+  zoning across each lot line and the street centerlines (all live from the
+  MapIndy Zoning service), decides which lines are front, side, rear, alley or
+  corner, applies the yards, and solves for the largest floorplate, floor area
+  and unit count. It solves twice: under zoning alone, and with the required
+  parking laid out on the surface.
+- `docs/data/dimensional.json` holds every standard, transcribed from the
+  City's consolidated ordinance (effective August 19, 2026), with the table or
+  section each one came from. The page prints that citation beside the number.
+- The `assumptions` and `use_models` blocks in that file are not code: stall
+  size, floor heights, average apartment size, and which floor count each use
+  starts at. Edit them there to recalibrate.
+
+- The card draws the result three ways: a context model, a close-up massing
+  view and a plan with the yard on each lot line. The first two are an
+  axonometric SVG (drag to turn) that stacks the floors inside the dashed
+  as-of-right envelope. The context model sets that among the neighbouring
+  lots, street names and the City's building footprints (Zoning layer 4). That
+  layer has no heights, so neighbours stand at the nominal heights in
+  `assumptions.context_heights`; the card says so.
+- The transit-oriented development overlay is checked for every lot: the
+  boundary (Zoning layer 32), the exemptions for D-, CBD- and I- districts and
+  IHPC historic areas (layer 18), the size tiers of Table 742-207-1, which cap
+  what a commercial use can be by right, and the use restrictions of Table
+  742-207-2. These live in the `tod` block of `dimensional.json`. The 30%
+  transit parking cut (Sec. 744-403.D) is a tick box, because the City
+  publishes no layer of qualifying stops.
+
+When the ordinance is amended, update `dimensional.json` and its `source`
+lines. Nothing in the pipeline regenerates it.
