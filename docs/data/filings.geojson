@@ -70134,7 +70134,345 @@
     "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-c241ee77887145bebd62ff2f788eaa85.pdf",
     "ingested": "2026-12-12"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.156895,
+     39.838713
+    ]
+   },
+   "properties": {
+    "case": "2026-VAC-011",
+    "year": 2026,
+    "prefix": "VAC",
+    "type": "Other",
+    "address": "1 NORTH MERIDIAN STREET",
+    "township": "Center",
+    "council_district": 12,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VAC-011 | 1 North Meridian Street Center Township, Council District #12 Indy PropCo, LLC, by Kevin Hautzinger Vacation of air rights of a portion of Court Street, between an elevation of 726.1 feet and 741.14 feet and being 7.5 feet in width, beginning 12.02 feet from the east right-of-way line of Meridian Street, east 23 feet to a point, with a waiver of the assessment of benefits. **Staff to request continuance to January 13, 2027 meeting. Petitions for Public Hearing PETITIONS TO BE EXPEDITED: 2.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.071438,
+     39.7732
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-044",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "5617 LOWELL AVENUE",
+    "township": "Warren",
+    "council_district": 14,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-044 | 5617 Lowell Avenue Warren Township, Council District #14, zoned D-5 (IHPC) (TOD), Marissa (Cox) Babbitt, by Wert & Associates, LLC, Approval of a Subdivision Plat to be known as Jamie\u2019s Lowell Avenue Addition, dividing 0.172-acre into two single-family attached lots. 3. 2026PLT048 | 415 East 32nd St Center Township, Council District #8, zoned D-5 DeQuan Branch Approval of a Subdivision Plat, to be known as Visionary Empire Homes, subdividing 0.17-acre into two lots. 4.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.119408,
+     39.719691
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-049",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "3191 SOUTH TACOMA AVENUE",
+    "township": "Perry",
+    "council_district": 19,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-049 | 3191 South Tacoma Avenue Perry Township, Council District #19, zoned D-5 Eduardo Aguilar, by Jorge Oscar Gonzales Approval of a Subdivision Plat to be known as Aviator\u2019s Tacoma Avenue Addition, subdividing 0.57-acres into three lots. 5.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.22866,
+     39.753733
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-053",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "1001 FOLTZ STREET",
+    "township": "Wayne",
+    "council_district": 17,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-053 | 1001 Foltz Street Wayne Township, Council District #17, zoned D-4 (FW) Ryan Tanselle Approval of Subdivision Plat to be known as Foltz Street Subdivision, dividing 1.986 acres into two lots. 6.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.265319,
+     39.655216
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-054",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "6200 AND 6310 WEST SOUTHPORT ROAD",
+    "township": "Decatur",
+    "council_district": 21,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-054 | 6200 and 6310 West Southport Road Decatur Township, Council District #21, zoned D-4 / D-P CPG Land LLC, by Rachel Keesling Approval of a Subdivision Plat to be known as Waldyn, Section 1, dividing 34.132 acres into 58 lots. 7.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.144746,
+     39.872768
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-056",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "6418 CARROLLTON AVENUE",
+    "township": "Washington",
+    "council_district": 7,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-056 | 6418 Carrollton Avenue and 725 East 65th Street Washington Township, Council District #7, zoned MU-2 (FF) (TOD) and MU-1 (FF) (TOD) Veranda Carollton, LLC (Gary Thrapp) and Veranda I, LLC (Gary Thrapp), by Weihe Engineers Approval of Subdivision Plat to be known as Replat of Lots 44 and 45 of Light\u2019s Broad Ripple Addition, dividing 0.34-acre into two lots. 8.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.318115,
+     39.655434
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-061",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "7445 KENTUCKY AVENUE",
+    "township": "Decatur",
+    "council_district": 21,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-061 | 7445 Kentucky Avenue Decatur Township, Council District #21, zoned C-S Weihe Engineers, Inc., by Joshua Werner Approval of a Subdivision Plat, to be known as Oberlin at Camby Village, Section 1A Amended, to establish new easements on Lot 200. 9.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138181,
+     39.801872
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-062",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "2422 YANDES STREET",
+    "township": "Center",
+    "council_district": 8,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-062 | 2422 Yandes Street Center Township, Council District #8, zoned I-4 Elizabeth S. Lahr, by Stoeppelwerth & Associates Inc. Approval of a Subdivision Plat, to be known as Bruce Baker Original Plat, dividing 1.87-acres into one lot and two blocks. 10.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.256339,
+     39.910896
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-063",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "5430 W 86TH STREET",
+    "township": "Pike",
+    "council_district": 1,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-063 | 5430 W 86th Street Pike Township, Council District #1, zoned C-4 and I-4 Josh Werner Approval of a Subdivision Plat to be known as Replat of 5450 W 86th Street, dividing 4.93 acres into one lot and one block. 11.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.143392,
+     39.817667
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-066",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "807 EAST 34TH STREET",
+    "township": "Center",
+    "council_district": 8,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-066 | 807 East 34th Street Center Township, Council District #8, zoned D-5 Jadon L. Peacock, by Jack Neu Approval of a Subdivision Plat, to be known as Replat of Lot 252 in Osgood\u2019s Forest Park, Fourth Section, dividing 0.233-acre into two lots. 12.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.076574,
+     39.705684
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-067",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "5342 ELMWOOD AVENUE",
+    "township": "Franklin",
+    "council_district": 20,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-067 | 5342 Elmwood Avenue Franklin Township (Beach Grove), Council District #20, zoned C-7/I-2 Elmwood Flex Partners LLC, by Andrew Wert of Wert & Associates LLC Approval of a Subdivision Plat to be known as Jamie\u2019s Elmwood Avenue Addition to divide 3.787 acres into two lots. 13.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148366,
+     39.791212
+    ]
+   },
+   "properties": {
+    "case": "2026-VAC-009",
+    "year": 2026,
+    "prefix": "VAC",
+    "type": "Other",
+    "address": "1802 RUCKLE STREET",
+    "township": "Center",
+    "council_district": 13,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VAC-009 | 1730 & 1802 Ruckle Street Center Township, Council District #13 Holly Mate Holdings LCC & Anderson Smith, by Jonathan Brown Vacation of a portion of an east-west alley west of Ruckle Street, being 15.125 feet in width, beginning at the west right-of-way line of Ruckle Street, west 135 feet, to the east right-of-way line of the first north-south alley west of Ruckle Street, with a waiver of the assessment of benefits. PETITIONS FOR PUBLIC HEARING (Continued Petitions): 14.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -85.980358,
+     39.86317
+    ]
+   },
+   "properties": {
+    "case": "2026-PLT-060",
+    "year": 2026,
+    "prefix": "PLT",
+    "type": "Plat / Subdivision",
+    "address": "10640 EAST 59TH STREET",
+    "township": "Lawrence",
+    "council_district": 10,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-PLT-060 | 10640 East 59th Street City of Lawrence, Lawrence Township, Council District #10, zoned I-2 WCA Building LLC, by Kevin Buchheit Approval of a Subdivision Plat, to be known as Osborn Ditch at 59th, dividing 17.182 acres into two lots, with a waiver of the sidewalk requirement along 59th Street. PETITIONS FOR PUBLIC HEARING (New Petitions): Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of the proposals are available for examination prior to the hearing by emailing planneroncall@indy.",
+    "board": "Plat Committee",
+    "meeting_date": "2026-12-29",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
+    "ingested": "2026-12-23"
+   }
   }
  ],
- "updated": "2026-12-21T20:03:39+00:00"
+ "updated": "2026-12-23T17:44:02+00:00"
 }
