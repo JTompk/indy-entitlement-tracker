@@ -78,6 +78,14 @@ jobs:
             echo "Not Monday - scrape only."
           fi
 
+      # Neighborhood group websites: drop any that died or were bought by a
+      # stranger since last week, so the mile report never links to one.
+      - name: Check neighborhood group links
+        if: steps.gate.outputs.digest == 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scraper/org_links.py
+
       - name: Generate digest draft
         if: steps.gate.outputs.digest == 'true'
         run: python scraper/digest.py

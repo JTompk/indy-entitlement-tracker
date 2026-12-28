@@ -763,15 +763,19 @@ async function build(lat,lng,label){
   gisAt(CFG.council,lat,lng,'COUNCIL').then(a=>{ if(a[0]&&a[0].COUNCIL){ who.push([1,'Council district','City-County Council District '+esc(String(+a[0].COUNCIL||a[0].COUNCIL))]); draw(); } }).catch(()=>{});
   gisAt(CFG.township,lat,lng,'TOWNSHIP').then(a=>{ if(a[0]&&a[0].TOWNSHIP){ who.push([2,'Township',esc(title(a[0].TOWNSHIP))+' Township']); draw(); } }).catch(()=>{});
   gisAt(CFG.hood,lat,lng,'NAME').then(a=>{ if(a[0]&&a[0].NAME){ who.push([3,'Neighborhood',esc(a[0].NAME)]); draw(); } }).catch(()=>{});
-  gisAt(CFG.orgs,lat,lng,'ORG_NAME,ORG_TYPE,URL,NORTH,STATUS,TOWNSHIP1,TOWNSHIP2,TOWNSHIP3,TOWNSHIP4,TOWNSHIP5,TOWNSHIP6,TOWNSHIP7,TOWNSHIP8,TOWNSHIP9').then(a=>{
+  Promise.all([gisAt(CFG.orgs,lat,lng,'ORG_NAME,ORG_TYPE,URL,NORTH,STATUS,TOWNSHIP1,TOWNSHIP2,TOWNSHIP3,TOWNSHIP4,TOWNSHIP5,TOWNSHIP6,TOWNSHIP7,TOWNSHIP8,TOWNSHIP9'),getJSON('data/org_links.json').then(j=>j.links||{}).catch(()=>({}))]).then(([a,LINKS])=>{
     /* registered neighborhood associations only, by name and website: the registry also lists officers, which we leave out */
     const span=o=>[1,2,3,4,5,6,7,8,9].filter(i=>String(o['TOWNSHIP'+i]||'').trim()).length;   // countywide umbrella groups span many townships
-    let local=a.filter(o=>o.ORG_TYPE==='N'&&o.ORG_NAME&&!/^varies$/i.test(o.NORTH||'')&&!/^i/i.test(o.STATUS||''));
+    /* the registry's web addresses are often dead or resold: link only those scraper/org_links.py found working */
+    const linkOf=o=>LINKS[String(o.ORG_NAME).trim()]||'', named=o=>{const u=linkOf(o), name=esc(String(o.ORG_NAME).trim().replace('Englewoood','Englewood'));
+      return /^https?:\/\/[^\s"<>]+$/i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+name+'</a>':name;};
+    const isCDC=o=>/development corp|\bCDC\b|Southeast Neighborhood Development|Irvington Development Org/i.test(o.ORG_NAME||'');
+    const cdcs=a.filter(o=>isCDC(o)&&linkOf(o)&&span(o)<=4&&!/^varies$/i.test(o.NORTH||'')&&!/^i/i.test(o.STATUS||''));
+    const cdcList=[...new Set(cdcs.map(named))].slice(0,4);
+    if(cdcList.length){ who.push([5,cdcList.length===1?'Community development corporation':'Community development corporations',cdcList.join('<br>')]); draw(); }
+    let local=a.filter(o=>o.ORG_TYPE==='N'&&o.ORG_NAME&&!isCDC(o)&&!/^varies$/i.test(o.NORTH||'')&&!/^i/i.test(o.STATUS||''));
     const least=Math.max(1,Math.min.apply(null,local.map(span))); local=local.filter(o=>span(o)<=least);   // keep the most local ones
-    const seen={}, list=local.filter(o=>!seen[o.ORG_NAME]&&(seen[o.ORG_NAME]=1)).slice(0,6).map(o=>{
-      let u=String(o.URL||'').trim(); if(u&&!/^https?:\/\//i.test(u)) u='https://'+u; if(!/^https?:\/\/[^\s"<>]+\.[^\s"<>]+$/i.test(u)) u='';
-      return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o.ORG_NAME)+'</a>':esc(o.ORG_NAME);
-    });
+    const seen={}, list=local.filter(o=>!seen[o.ORG_NAME]&&(seen[o.ORG_NAME]=1)).slice(0,6).map(named);
     if(list.length){ who.push([4,'Neighborhood groups registered with the city',list.join('<br>')]); draw(); }
   }).catch(()=>{});
 }

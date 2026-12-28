@@ -1,0 +1,8 @@
+{
+ "_note": "Corrections to website links in the city's neighborhood registry. Name exactly as registered -> right address, or \"\" for no link. Checked every Monday by scraper/org_links.py like all the others.",
+ "Historic Irvington Community Council": "https://www.irvingtoncommunitycouncil.com/",
+ "Twin Aire Neighborhood Coalition": "https://www.sendcdc.org/",
+ "Windsor Park Neighborhood Association Land Use Committee": "https://www.windsorparkindy.com/",
+ "Southeast Community Organization (SECO)": "",
+ "John H. Boner Community Center": "https://jbncenters.org/"
+}
