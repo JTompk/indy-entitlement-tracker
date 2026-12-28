@@ -1,0 +1,34 @@
+name: Permits import
+
+# Runs when permit exports are uploaded to data/permits/ (see the README there).
+# Separate from the filings pipeline so neither can hold up the other.
+on:
+  push:
+    branches: [main]
+    paths: ["data/permits/*.csv"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: permits-import
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scraper/permits.py
+      - name: Commit the map layer
+        run: |
+          git config user.name "filings-bot"
+          git config user.email "actions@github.com"
+          git add docs/data/permits.geojson data/permits_geocoded.json data/permits_unmatched.json
+          if git diff --cached --quiet; then echo "No permit changes."; exit 0; fi
+          git commit -m "Permits update: $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push

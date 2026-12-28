@@ -90,6 +90,7 @@
   .viewswitch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   h2:has(.pick){display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.14em}
   .pick{letter-spacing:0;text-transform:none;white-space:nowrap}
+  #permitsThrough{font-size:12px;color:var(--ink-soft)}
   .pick button{font-family:'Jost',sans-serif;font-size:12px;color:var(--ink);background:none;border:0;
     padding:0 0 0 10px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
   .pick button:hover{background:var(--accent)}
@@ -215,6 +216,9 @@
     <span class="pick"><button type="button" id="typesAll">all</button><button type="button" id="typesNone">none</button></span></h2>
   <div class="filters" id="typeFilters"></div>
 
+  <h2>Building permits <span class="pick" id="permitsThrough"></span></h2>
+  <div class="filters" id="permitFilters"></div>
+
   <h2>City case layers</h2>
   <div class="filters" id="cityFilters"></div>
 
@@ -241,12 +245,18 @@
     uses) come from MapIndy's GIS and reach back decades, but reflect
     the city's own record-keeping, including its gaps and occasional
     data-entry errors.</p>
+    <p><b>Building permits</b> come from the city's Accela portal, 2026
+    onward, one dot per address. They cover remodels and repairs as well as
+    new buildings; the city's list doesn't say which. An issued permit
+    means work is allowed, not that it has started.</p>
     <p>Coverage grows every week from here. Spot something wrong?
     <a href="https://indyimby.com/about/">Tell us.</a></p>
   </details>
 
   <p class="note">Solid dots are petitions compiled weekly from public DMD board
   agendas. Ring markers are case layers served by the city's own MapIndy GIS.
+  Dark-outlined dots are building permits: filled once issued, pale while in
+  review, faded when closed.
   Locations may be approximate; verify against the linked source.</p>
 </aside>
 
@@ -277,8 +287,11 @@ const AGENDA_COLORS = {
 };
 const CITY_PALETTE = ['#E9695F','#2378C3','#4F8A5B','#8A6FB0','#E5A000','#5F7480','#8A5A44','#476A6F'];
 const cityColors = {};
+const PERMIT_COLORS = {"House permits":'#3E9E8F', "Multifamily permits":'#0E6E66', "Commercial permits":'#B4508E', "Demolition permits":'#232320'};
+const permitsByCase = {};
 function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 function colorFor(p){
+  if(p.group==='permit') return PERMIT_COLORS[p.type] || AGENDA_COLORS.Other;
   return p.group==='city'
     ? (cityColors[p.type] ??= CITY_PALETTE[Object.keys(cityColors).length % CITY_PALETTE.length])
     : (AGENDA_COLORS[p.type] || AGENDA_COLORS.Other);
@@ -296,7 +309,7 @@ protomapsL.leafletLayer({
 }).addTo(map);
 
 let features = [], layerGroup = L.layerGroup().addTo(map);
-const state = { agendaTypes:new Set(), cityTypes:new Set(), board:'', yearFrom:'', yearTo:'', q:'', view:'dots' };
+const state = { agendaTypes:new Set(), cityTypes:new Set(), permitTypes:new Set(), board:'', yearFrom:'', yearTo:'', q:'', view:'dots' };
 
 // Week mode: ?week=YYYY-MM-DD shows only that week's upcoming docket
 // (agenda petitions with meeting_date inside a 10-day window). Digest
@@ -347,8 +360,9 @@ if(weekParam && /^\d{4}-\d{2}-\d{2}$/.test(weekParam)){
 
 Promise.allSettled([
   fetch('data/filings.geojson').then(r=>r.json()),
-  fetch('data/city_layers.geojson').then(r=>r.json())
-]).then(([agenda, city])=>{
+  fetch('data/city_layers.geojson').then(r=>r.json()),
+  fetch('data/permits.geojson').then(r=>r.json())
+]).then(([agenda, city, permits])=>{
   let updated = null;
   if(agenda.status==='fulfilled'){
     (agenda.value.features||[]).forEach(f=>{f.properties.group='agenda';features.push(f)});
@@ -357,6 +371,14 @@ Promise.allSettled([
   if(city.status==='fulfilled'){
     (city.value.features||[]).forEach(f=>{f.properties.group='city';features.push(f)});
     updated = city.value.updated || updated;
+  }
+  if(permits.status==='fulfilled'){
+    (permits.value.features||[]).forEach(f=>{
+      f.properties.group='permit'; features.push(f);
+      (f.properties.cases||[]).forEach(([c])=>(permitsByCase[c] ??= []).push(f.properties));
+    });
+    if(permits.value.through) document.getElementById('permitsThrough').textContent =
+      'through '+new Date(permits.value.through+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
   }
   document.getElementById('updated').textContent = updated ? updated.slice(0,10) : '—';
   document.getElementById('total').textContent = features.length;
@@ -396,10 +418,11 @@ function checkboxRow(container, label, count, color, ring, onToggle, checked=tru
 }
 
 function buildFilters(){
-  const aCounts={}, cCounts={}, boards=new Set(), years=new Set();
+  const aCounts={}, cCounts={}, pCounts={}, boards=new Set(), years=new Set();
   features.forEach(f=>{
     const p=f.properties;
-    (p.group==='city'?cCounts:aCounts)[p.type]=((p.group==='city'?cCounts:aCounts)[p.type]||0)+1;
+    const into = p.group==='city' ? cCounts : p.group==='permit' ? pCounts : aCounts;
+    into[p.type]=(into[p.type]||0)+1;
     if(p.board) boards.add(p.board);
     if(p.year && p.year >= 1990 && p.year <= new Date().getFullYear() + 2) years.add(p.year);
   });
@@ -407,10 +430,20 @@ function buildFilters(){
   const order=Object.keys(AGENDA_COLORS).filter(t=>aCounts[t])
     .concat(Object.keys(aCounts).filter(t=>!(t in AGENDA_COLORS)));
   if(!order.length) tf.innerHTML='<span class="count">— none yet —</span>';
+  // ?show=permits opens on building permits alone.
+  const permitsOnly = urlq.get('show')==='permits';
   order.forEach(t=>{
-    state.agendaTypes.add(t);
+    if(!permitsOnly) state.agendaTypes.add(t);
     checkboxRow(tf,t,aCounts[t],AGENDA_COLORS[t]||AGENDA_COLORS.Other,false,
-      on=>{on?state.agendaTypes.add(t):state.agendaTypes.delete(t);render()});
+      on=>{on?state.agendaTypes.add(t):state.agendaTypes.delete(t);render()}, !permitsOnly);
+  });
+  const pf=document.getElementById('permitFilters');
+  const pKeys=Object.keys(PERMIT_COLORS).filter(t=>pCounts[t]);
+  if(!pKeys.length) pf.innerHTML='<span class="count">— none yet —</span>';
+  pKeys.forEach(t=>{
+    if(permitsOnly) state.permitTypes.add(t);
+    checkboxRow(pf,t,pCounts[t],PERMIT_COLORS[t],false,
+      on=>{on?state.permitTypes.add(t):state.permitTypes.delete(t);render()}, permitsOnly);
   });
   const cf=document.getElementById('cityFilters');
   const cKeys=Object.keys(cCounts).sort();
@@ -446,7 +479,7 @@ function passes(p){
     if(p.group!=='agenda') return false;
     if(!p.meeting_date || p.meeting_date < state.week.from || p.meeting_date > state.week.to) return false;
   }
-  if(!(p.group==='city' ? state.cityTypes : state.agendaTypes).has(p.type)) return false;
+  if(!(p.group==='city' ? state.cityTypes : p.group==='permit' ? state.permitTypes : state.agendaTypes).has(p.type)) return false;
   if(state.board && p.board!==state.board) return false;
   if(state.yearFrom && (!p.year || p.year < +state.yearFrom)) return false;
   if(state.yearTo && (!p.year || p.year > +state.yearTo)) return false;
@@ -489,7 +522,10 @@ function drawDots(list){
     const c=colorFor(p);
     // Tax incentives get the walkshed "station" treatment: gold fill,
     // ink outline, larger radius — the priority category reads first.
-    const style = p.group==='city'
+    const style = p.group==='permit'
+      ? {radius:6.5, weight:1.5, color:'#232320', fillColor:c, opacity:Object.keys(p.stages).some(k=>k!=='Closed')?1:.45,
+         fillOpacity:p.stages.Issued ? .95 : p.stages['In review']||p.stages['Ready to issue'] ? .18 : .35}
+      : p.group==='city'
       ? {radius:6, weight:2.5, color:c, fillColor:c, fillOpacity:.15}
       : p.type==='Tax incentive'
         ? {radius:10, weight:1.5, color:'#232320', fillColor:c, fillOpacity:.95}
@@ -512,7 +548,7 @@ const heat = (function(){
   const W=-86.36, E=-85.90, S=39.60, N=39.96;                               // Marion County, with margin
   const LADDER=[1,2,5,10,20,50,100,200,500,1000,2000];
   const RGB=HEAT_RAMP.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
-  let pts=null, nCases=0, grids={}, cur=null;
+  let pts=null, nCases=0, noun='case', rule='', grids={}, cur=null;
 
   map.createPane('heat').style.zIndex=350;
   const canvas=L.DomUtil.create('canvas','leaflet-zoom-hide',map.getPane('heat'));
@@ -525,6 +561,11 @@ const heat = (function(){
   function setData(list){
     grids={}; cur=null;
     if(!list){ pts=null; draw(); return; }
+    const some = g => list.some(f=>(f.properties.group==='permit')===g);
+    const mixed = some(true) && some(false);
+    noun = mixed ? 'filing' : some(true) ? 'permit site' : 'case';
+    rule = mixed ? ' selected: cases once, permits once per address.'
+      : some(true) ? ' selected. Permits at one address count once.' : ' selected, each counted once.';
     const cases=new Map();
     list.forEach((f,i)=>{
       const [lng,lat]=f.geometry.coordinates, k=caseKey(f.properties)||('#'+i);
@@ -594,16 +635,16 @@ const heat = (function(){
   const ctl=L.control({position:'bottomleft'}); let box;
   ctl.onAdd=()=>{ box=L.DomUtil.create('div','heatkey'); box.hidden=true; L.DomEvent.disableClickPropagation(box); return box; };
   ctl.addTo(map);
-  const plural = n => n.toLocaleString('en-US')+(n===1?' case':' cases');
+  const plural = n => n.toLocaleString('en-US')+' '+noun+(n===1?'':'s');
   const touch = window.matchMedia('(hover:none)').matches;
   const HINT = touch ? 'Tap the map for a count.' : 'Click the map for a breakdown.';
   function key(on){
     box.hidden=!on; if(!on) return;
     if(!nCases){ box.innerHTML='<b>No cases match.</b> Turn on a filing type or widen the years.'; return; }
     const g=gridFor(radius());
-    box.innerHTML='<b>Cases within '+radiusName(g.r)+'</b><div class="ramp">'
+    box.innerHTML='<b>'+noun[0].toUpperCase()+noun.slice(1)+'s within '+radiusName(g.r)+'</b><div class="ramp">'
       + g.steps.map((n,i)=>'<div><i style="background-image:linear-gradient('+HEAT_RAMP[i]+','+HEAT_RAMP[i]+')"></i>'+n+(i===g.steps.length-1?'+':'')+'</div>').join('')
-      + '</div><div class="total">'+plural(nCases)+' selected, each counted once.</div><div class="here">'+HINT+'</div>';
+      + '</div><div class="total">'+plural(nCases)+rule+'</div><div class="here">'+HINT+'</div>';
   }
   map.on('mousemove',e=>{
     if(!pts||!cur||touch) return;
@@ -678,7 +719,28 @@ map.on('popupopen', async e=>{
   }catch(err){/* parcel service unavailable — popup stays as-is */}
 });
 
+function permitPopup(p){
+  const day = d => new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const stages = ['Issued','Ready to issue','In review','Closed'].filter(k=>p.stages[k]).map(k=>p.stages[k].toLocaleString('en-US')+' '+k.toLowerCase()).join(' // ');
+  return `<div class="pop" style="min-width:270px">
+    <span class="case">${p.count} permit${p.count===1?'':'s'}</span>
+    <span class="badge" style="background:${colorFor(p)}">${esc(p.type)}</span>
+    <div class="addr">${esc(p.address)}</div>
+    <div class="meta">${stages}</div>
+    <table>${p.permits.map(([d,n,s])=>`<tr><td>${day(d)} // ${esc(s)}</td><td>${esc(n)}</td></tr>`).join('')}</table>
+    ${p.count>p.permits.length?`<div class="meta">and ${p.count-p.permits.length} earlier</div>`:''}
+    ${p.cases.length?`<div class="summary">Zoning at this address: ${p.cases.map(([c,t])=>`<a href="?case=${encodeURIComponent(c)}">${esc(c)}</a> (${esc(t)})`).join(', ')}</div>`:''}
+    <div class="meta" style="margin:6px 0 0">May be a new building, a remodel or a repair.
+    <a href="https://aca-prod.accela.com/INDY/Cap/CapHome.aspx?module=Permits&TabName=Permits" target="_blank" rel="noopener">Look it up in Accela</a></div>
+  </div>`;
+}
+
 function popup(p){
+  if(p.group==='permit') return permitPopup(p);
+  const built = (permitsByCase[p.case]||[]).map(b=>{
+    const st = b.stages.Issued ? 'issued' : b.stages['Ready to issue'] ? 'ready to issue' : b.stages['In review'] ? 'in review' : 'closed';
+    return `${b.type.replace(' permits','')} permit ${st}`;
+  }).join(', ');
   const zoning = p.zoning_from&&p.zoning_to
     ? `<div class="zoning">${esc(p.zoning_from)} → ${esc(p.zoning_to)}</div>` : '';
   const meta=[p.board,p.meeting_date,
@@ -694,6 +756,7 @@ function popup(p){
     <div class="addr">${esc(p.address||'')}</div>
     <div class="meta">${meta}</div>
     ${zoning}
+    ${built?`<div class="meta"><b>Building permits at this address:</b> ${esc(built)}</div>`:''}
     <div class="summary">${esc(p.summary||'')}</div>
     ${link}
   </div>`;
