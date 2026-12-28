@@ -80,6 +80,39 @@
   .pop a{font-size:12px;color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
   .pop a:hover{background:var(--accent)}
 
+  /* ---------- heat map: view switch, legend, spot popup ---------- */
+  .viewswitch{display:flex;margin-top:16px;border:1px solid var(--ink)}
+  .viewswitch button{flex:1;min-height:38px;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;
+    color:var(--ink);background:none;border:0;border-radius:0;cursor:pointer}
+  .viewswitch button+button{border-left:1px solid var(--ink)}
+  .viewswitch button:hover{background:var(--accent-tint)}
+  .viewswitch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .viewswitch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  h2:has(.pick){display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.14em}
+  .pick{letter-spacing:0;text-transform:none;white-space:nowrap}
+  .pick button{font-family:'Jost',sans-serif;font-size:12px;color:var(--ink);background:none;border:0;
+    padding:0 0 0 10px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .pick button:hover{background:var(--accent)}
+  .leaflet-heat-pane{mix-blend-mode:multiply;pointer-events:none}
+  #map.heat{cursor:crosshair}
+  .heatkey{font-family:'Jost',sans-serif;background:var(--paper);color:var(--ink);border:1px solid var(--ink);
+    padding:10px 12px;width:252px;font-size:12.5px;line-height:1.4}
+  .heatkey[hidden]{display:none}
+  .heatkey b{font-weight:600}
+  .heatkey .ramp{display:flex;margin:8px 0 2px}
+  .heatkey .ramp div{flex:1;font-family:'IBM Plex Mono',monospace;font-size:11px}
+  .heatkey .ramp i{display:block;height:10px;margin-bottom:3px;background-color:#E2DFDA;background-blend-mode:multiply}
+  .heatkey .here{color:var(--ink-soft);margin-top:4px}
+  @media (max-width:760px){
+    .heatkey{width:196px;padding:8px 10px}
+    .heatkey .total,.heatkey .here{display:none}
+    .heatkey .ramp{margin:6px 0 0}
+  }
+  .pop table{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0 8px}
+  .pop td{padding:2px 0;vertical-align:baseline}
+  .pop td:last-child{text-align:right;font-family:'IBM Plex Mono',monospace;padding-left:14px}
+  .pop td .swatch{display:inline-block;margin-right:7px}
+
   #empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:900;pointer-events:none}
   #empty[hidden]{display:none}
   #empty .card{pointer-events:auto;background:var(--paper);color:var(--ink);border:1px solid var(--ink);max-width:420px;padding:26px;font-size:14.5px;line-height:1.6}
@@ -173,7 +206,13 @@
     <div class="stat"><div class="num" id="total">0</div><div class="lbl">total tracked</div></div>
   </div>
 
-  <h2>Filing type — weekly agendas</h2>
+  <div class="viewswitch" role="group" aria-label="Map view">
+    <button type="button" id="viewDots" aria-pressed="true">Dots</button>
+    <button type="button" id="viewHeat" aria-pressed="false">Heat map</button>
+  </div>
+
+  <h2>Filing type — weekly agendas
+    <span class="pick"><button type="button" id="typesAll">all</button><button type="button" id="typesNone">none</button></span></h2>
   <div class="filters" id="typeFilters"></div>
 
   <h2>City case layers</h2>
@@ -257,7 +296,7 @@ protomapsL.leafletLayer({
 }).addTo(map);
 
 let features = [], layerGroup = L.layerGroup().addTo(map);
-const state = { agendaTypes:new Set(), cityTypes:new Set(), board:'', yearFrom:'', yearTo:'', q:'' };
+const state = { agendaTypes:new Set(), cityTypes:new Set(), board:'', yearFrom:'', yearTo:'', q:'', view:'dots' };
 
 // Week mode: ?week=YYYY-MM-DD shows only that week's upcoming docket
 // (agenda petitions with meeting_date inside a 10-day window). Digest
@@ -322,6 +361,8 @@ Promise.allSettled([
   document.getElementById('updated').textContent = updated ? updated.slice(0,10) : '—';
   document.getElementById('total').textContent = features.length;
   if(!features.length){document.getElementById('empty').hidden=false;}
+  // A few city records arrive with no coordinates; they can't be mapped.
+  features = features.filter(f=>f.geometry && isFinite(f.geometry.coordinates[0]) && isFinite(f.geometry.coordinates[1]));
   buildFilters(); render(); focusCase();
 });
 
@@ -399,30 +440,50 @@ function buildFilters(){
   });
 }
 
+// The panel's selections. Dots and heat map both draw exactly what passes this.
+function passes(p){
+  if(state.week){
+    if(p.group!=='agenda') return false;
+    if(!p.meeting_date || p.meeting_date < state.week.from || p.meeting_date > state.week.to) return false;
+  }
+  if(!(p.group==='city' ? state.cityTypes : state.agendaTypes).has(p.type)) return false;
+  if(state.board && p.board!==state.board) return false;
+  if(state.yearFrom && (!p.year || p.year < +state.yearFrom)) return false;
+  if(state.yearTo && (!p.year || p.year > +state.yearTo)) return false;
+  if(state.q){
+    const hay=`${p.case||''} ${p.address||''} ${p.summary||''} ${p.board||''}`.toLowerCase();
+    if(!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+
 function render(){
-  layerGroup.clearLayers(); let shown=0; render._stack={};
-  features.forEach(f=>{
+  const list = features.filter(f=>passes(f.properties));
+  document.getElementById('shown').textContent=list.length;
+  heat.setData(state.view==='heat' ? list : null);
+  drawDots(list);
+}
+
+// In heat view the dots stay off until you're close enough to read them, and
+// only the ones around the view are drawn.
+const DOTS_ZOOM = 14;
+// Thousands of SVG dots make zooming crawl; big sets go on a single canvas.
+const dotCanvas = L.canvas({padding:.5});
+function drawDots(list){
+  layerGroup.clearLayers(); drawDots._list=list; drawDots._stack={};
+  drawDots._on = state.view==='dots' || map.getZoom() >= DOTS_ZOOM;
+  if(!drawDots._on) return;
+  const area = drawDots._area = state.view==='heat' ? map.getBounds().pad(.5) : null;
+  const big = area || list.length > 3000;
+  list.forEach(f=>{
     const p=f.properties;
-    if(state.week){
-      if(p.group!=='agenda') return;
-      if(!p.meeting_date || p.meeting_date < state.week.from || p.meeting_date > state.week.to) return;
-    }
-    const active = p.group==='city' ? state.cityTypes.has(p.type) : state.agendaTypes.has(p.type);
-    if(!active) return;
-    if(state.board && p.board!==state.board) return;
-    if(state.yearFrom && (!p.year || p.year < +state.yearFrom)) return;
-    if(state.yearTo && (!p.year || p.year > +state.yearTo)) return;
-    if(state.q){
-      const hay=`${p.case||''} ${p.address||''} ${p.summary||''} ${p.board||''}`.toLowerCase();
-      if(!hay.includes(state.q)) return;
-    }
-    shown++;
+    if(area && !area.contains([f.geometry.coordinates[1],f.geometry.coordinates[0]])) return;
     let [lon,lat]=f.geometry.coordinates;
     // Multiple resolutions often share one site (e.g. real + personal
     // property abatements) — fan stacked incentive markers out slightly.
     if(p.kind==='resolution'){
       const ck = lon.toFixed(5)+','+lat.toFixed(5);
-      const n = (render._stack[ck] = (render._stack[ck]||0) + 1) - 1;
+      const n = (drawDots._stack[ck] = (drawDots._stack[ck]||0) + 1) - 1;
       if(n > 0){ lon += 0.0006 * n; lat += 0.0003 * n; }
     }
     const c=colorFor(p);
@@ -433,11 +494,164 @@ function render(){
       : p.type==='Tax incentive'
         ? {radius:10, weight:1.5, color:'#232320', fillColor:c, fillOpacity:.95}
         : {radius:7, weight:1.5, color:'#ffffff', fillColor:c, fillOpacity:.9};
+    if(big) style.renderer=dotCanvas;
     const mk=L.circleMarker([lat,lon],style).bindPopup(popup(p),{maxWidth:320});
     mk.feature=p; mk.addTo(layerGroup);
   });
-  document.getElementById('shown').textContent=shown;
 }
+
+/* ---------- heat map ----------
+   Shades every spot by how many of the selected cases fall within a set distance
+   of it: a mile at county scale, then half, then a quarter as you zoom in.
+   A case is counted ONCE. The data holds one record per agenda appearance, so a
+   rezoning continued ten times has ten records; counting records would map
+   continuances. A case that covers several parcels is split across them.       */
+const HEAT_RAMP = ['#FBE6A6','#F3C04C','#DC9222','#AD6315','#6F3A12'];
+const heat = (function(){
+  const MI_LAT = 1/69.0, MI_LNG = 1/(69.172*Math.cos(39.78*Math.PI/180));   // degrees per mile here
+  const W=-86.36, E=-85.90, S=39.60, N=39.96;                               // Marion County, with margin
+  const LADDER=[1,2,5,10,20,50,100,200,500,1000,2000];
+  const RGB=HEAT_RAMP.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+  let pts=null, nCases=0, grids={}, cur=null;
+
+  map.createPane('heat').style.zIndex=350;
+  const canvas=L.DomUtil.create('canvas','leaflet-zoom-hide',map.getPane('heat'));
+  canvas.style.position='absolute';
+
+  const caseKey = p => String(p.case||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const radius = () => { const z=map.getZoom(); return z>=14 ? .25 : z>=12 ? .5 : 1; };
+  const radiusName = r => r===1 ? 'a mile' : r===.5 ? 'half a mile' : 'a quarter mile';
+
+  function setData(list){
+    grids={}; cur=null;
+    if(!list){ pts=null; draw(); return; }
+    const cases=new Map();
+    list.forEach((f,i)=>{
+      const [lng,lat]=f.geometry.coordinates, k=caseKey(f.properties)||('#'+i);
+      if(!cases.has(k)) cases.set(k,new Map());
+      const spots=cases.get(k), at=lng.toFixed(5)+','+lat.toFixed(5);
+      if(!spots.has(at)) spots.set(at,{lng,lat,k,p:f.properties});
+    });
+    pts=[]; nCases=cases.size;
+    cases.forEach(spots=>spots.forEach(s=>{ s.w=1/spots.size; pts.push(s); }));
+    draw();
+  }
+
+  // One county-wide grid per distance, so colours hold still while you pan.
+  function gridFor(r){
+    if(grids[r]) return grids[r];
+    const dx=r/8*MI_LNG, dy=r/8*MI_LAT, nx=Math.ceil((E-W)/dx)+1, ny=Math.ceil((N-S)/dy)+1;
+    const v=new Float32Array(nx*ny), reach=10;      // full weight to .75r, fading out by 1.25r
+    pts.forEach(p=>{
+      const gx=(p.lng-W)/dx, gy=(N-p.lat)/dy;
+      for(let j=Math.max(0,Math.ceil(gy-reach)); j<=Math.min(ny-1,gy+reach); j++)
+        for(let i=Math.max(0,Math.ceil(gx-reach)); i<=Math.min(nx-1,gx+reach); i++){
+          const t=(1.25-Math.hypot(i-gx,j-gy)/8)/.5;
+          if(t>0) v[j*nx+i] += p.w*(t>=1 ? 1 : t*t*(3-2*t));
+        }
+    });
+    let max=0; for(let i=0;i<v.length;i++) if(v[i]>max) max=v[i];
+    const steps=LADDER.filter(n=>n===1 || n<=max).slice(-HEAT_RAMP.length);
+    return grids[r]={r,dx,dy,nx,ny,v,steps};
+  }
+  function draw(){
+    const on=!!pts;
+    canvas.style.display=on?'':'none'; key(on);
+    if(!on) return;
+    const g=cur=gridFor(radius()), size=map.getSize(), k=Math.min(window.devicePixelRatio||1,2);
+    const w=canvas.width=Math.round(size.x*k), h=canvas.height=Math.round(size.y*k);
+    canvas.style.width=size.x+'px'; canvas.style.height=size.y+'px';
+    L.DomUtil.setPosition(canvas,map.containerPointToLayerPoint([0,0]));
+    const ctx=canvas.getContext('2d'), img=ctx.createImageData(w,h), d=img.data;
+    const cut=g.steps.map(n=>n-.5);
+    const lng0=map.containerPointToLatLng([0,0]).lng, dl=(map.containerPointToLatLng([size.x,0]).lng-lng0)/w;
+    for(let y=0;y<h;y++){
+      const gy=(N-map.containerPointToLatLng([0,y/k]).lat)/g.dy, j=Math.floor(gy), fy=gy-j;
+      if(j<0||j>=g.ny-1) continue;
+      for(let x=0;x<w;x++){
+        const gx=(lng0+x*dl-W)/g.dx, i=Math.floor(gx), fx=gx-i;
+        if(i<0||i>=g.nx-1) continue;
+        const o=j*g.nx+i, a=g.v[o], b=g.v[o+1], c=g.v[o+g.nx], e=g.v[o+g.nx+1];
+        const val=(a+(b-a)*fx)*(1-fy)+(c+(e-c)*fx)*fy;
+        if(val<cut[0]) continue;
+        let s=0; while(s<cut.length-1 && val>=cut[s+1]) s++;
+        const q=(y*w+x)*4, rgb=RGB[s];
+        d[q]=rgb[0]; d[q+1]=rgb[1]; d[q+2]=rgb[2]; d[q+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+  }
+
+  // Exact count around one spot: distinct cases, by filing type.
+  function near(ll,r){
+    const seen=new Map();
+    (pts||[]).forEach(p=>{
+      if(!seen.has(p.k) && Math.hypot((p.lng-ll.lng)/MI_LNG,(p.lat-ll.lat)/MI_LAT)<=r) seen.set(p.k,p.p);
+    });
+    return seen;
+  }
+
+  const ctl=L.control({position:'bottomleft'}); let box;
+  ctl.onAdd=()=>{ box=L.DomUtil.create('div','heatkey'); box.hidden=true; L.DomEvent.disableClickPropagation(box); return box; };
+  ctl.addTo(map);
+  const plural = n => n.toLocaleString('en-US')+(n===1?' case':' cases');
+  const touch = window.matchMedia('(hover:none)').matches;
+  const HINT = touch ? 'Tap the map for a count.' : 'Click the map for a breakdown.';
+  function key(on){
+    box.hidden=!on; if(!on) return;
+    if(!nCases){ box.innerHTML='<b>No cases match.</b> Turn on a filing type or widen the years.'; return; }
+    const g=gridFor(radius());
+    box.innerHTML='<b>Cases within '+radiusName(g.r)+'</b><div class="ramp">'
+      + g.steps.map((n,i)=>'<div><i style="background-image:linear-gradient('+HEAT_RAMP[i]+','+HEAT_RAMP[i]+')"></i>'+n+(i===g.steps.length-1?'+':'')+'</div>').join('')
+      + '</div><div class="total">'+plural(nCases)+' selected, each counted once.</div><div class="here">'+HINT+'</div>';
+  }
+  map.on('mousemove',e=>{
+    if(!pts||!cur||touch) return;
+    const el=box.querySelector('.here'); if(el) el.textContent='Here: '+plural(near(e.latlng,cur.r).size)+'. Click for a breakdown.';
+  });
+  map.on('mouseout',()=>{ const el=box.querySelector('.here'); if(el) el.textContent=HINT; });
+  map.on('click',e=>{
+    if(!pts||!cur) return;
+    const seen=near(e.latlng,cur.r), by=new Map();
+    seen.forEach(p=>{ const t=by.get(p.type)||{n:0,p}; t.n++; by.set(p.type,t); });
+    const rows=[...by].sort((a,b)=>b[1].n-a[1].n).map(([t,o])=>
+      '<tr><td><span class="swatch" style="background:'+colorFor(o.p)+'"></span>'+esc(t)+'</td><td>'+o.n+'</td></tr>').join('');
+    L.popup({maxWidth:300}).setLatLng(e.latlng).setContent('<div class="pop"><div class="addr">'+plural(seen.size)
+      +' within '+radiusName(cur.r)+'</div>'+(rows?'<table>'+rows+'</table>':'')
+      +'<a href="/report?at='+e.latlng.lat.toFixed(5)+','+e.latlng.lng.toFixed(5)+'" target="_top">Full report for this spot</a></div>').openOn(map);
+  });
+  map.on('moveend resize',draw);
+  return {setData};
+})();
+map.on('moveend',()=>{
+  if(state.view!=='heat' || !drawDots._list) return;
+  const want = map.getZoom()>=DOTS_ZOOM;
+  if(drawDots._on !== want || (want && !drawDots._area.contains(map.getBounds()))) drawDots(drawDots._list);
+});
+
+// Link straight to it with ?view=heat (works with &embed=1 for posts).
+function setView(v, redraw=true){
+  state.view=v;
+  document.getElementById('viewDots').setAttribute('aria-pressed',v==='dots');
+  document.getElementById('viewHeat').setAttribute('aria-pressed',v==='heat');
+  document.getElementById('map').classList.toggle('heat',v==='heat');
+  if(!redraw) return;
+  map.closePopup(); render();
+  const u=new URL(location.href); v==='heat'?u.searchParams.set('view','heat'):u.searchParams.delete('view');
+  try{history.replaceState(null,'',u)}catch(e){}
+}
+// On phones, a tap in the panel expands it over the map; switching views shouldn't.
+['click','focusin'].forEach(ev=>document.querySelector('.viewswitch').addEventListener(ev,e=>e.stopPropagation()));
+document.getElementById('viewDots').addEventListener('click',()=>setView('dots'));
+document.getElementById('viewHeat').addEventListener('click',()=>setView('heat'));
+if(urlq.get('view')==='heat' && !urlq.get('case')) setView('heat',false);
+function setAllTypes(on){
+  document.querySelectorAll('#typeFilters input').forEach(i=>{i.checked=on});
+  state.agendaTypes=new Set(on ? features.filter(f=>f.properties.group==='agenda').map(f=>f.properties.type) : []);
+  render();
+}
+document.getElementById('typesAll').addEventListener('click',()=>setAllTypes(true));
+document.getElementById('typesNone').addEventListener('click',()=>setAllTypes(false));
 
 map.on('popupopen', async e=>{
   const src=e.popup._source, p=src&&src.feature;
