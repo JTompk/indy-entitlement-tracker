@@ -40,11 +40,11 @@ T = r'''<!DOCTYPE html>
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Your mile: a report for any Indianapolis address — IndyIMBY</title>
-<meta name="description" content="Type an address and get one page on the mile around it: what is proposed nearby, what the zoning allows on the lot, how much of the land is parking, and who decides.">
+<meta name="description" content="Type an address and get one page on the mile around it: what is proposed and permitted nearby, what the zoning allows on the lot, how much of the land is parking, and who decides.">
 <meta property="og:site_name" content="IndyIMBY">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your mile: a report for any Indianapolis address">
-<meta property="og:description" content="What is proposed nearby, what the zoning allows on the lot, how much of the land is parking, and who decides.">
+<meta property="og:description" content="What is proposed and permitted nearby, what the zoning allows on the lot, how much of the land is parking, and who decides.">
 <meta property="og:image" content="https://indyimby.com/static/og-card.png">
 <meta property="og:url" content="https://map.indyimby.com/report">
 <meta name="twitter:card" content="summary_large_image">
@@ -82,8 +82,8 @@ T = r'''<!DOCTYPE html>
   #status{font-family:'Jost',sans-serif;font-size:14px;margin-top:22px;padding:12px 14px;border:1px solid var(--ink);background:var(--accent-tint)}
 
   /* at a glance */
-  .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:30px 0 0}
-  .tile{padding:20px 18px 18px;border-right:1px solid var(--hairline);text-decoration:none;display:block}
+  .glance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:30px 0 0}
+  .tile{padding:20px 14px 18px;border-right:1px solid var(--hairline);text-decoration:none;display:block}
   .tile:last-child{border-right:none}
   a.tile:hover{background:var(--accent)}
   .tile b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:clamp(24px,3.2vw,34px);line-height:1.05;letter-spacing:.005em;color:var(--blue)}
@@ -97,7 +97,7 @@ T = r'''<!DOCTYPE html>
   .legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
   .legend i.sq{border-radius:0}
 
-  section{margin-top:46px}
+  section{margin-top:46px;scroll-margin-top:96px}
   h2{font-size:26px;font-weight:500;line-height:1.15;letter-spacing:-.01em;display:table;
     background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 94%,transparent 94%);padding:0 8px 2px;margin-left:-8px}
   .lede{font-family:'Jost',sans-serif;font-size:15.5px;line-height:1.6;margin-top:14px;max-width:68ch}
@@ -159,7 +159,8 @@ T = r'''<!DOCTYPE html>
   @media (max-width:700px){
     .rep{padding:30px 20px 56px}
     .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .tile:nth-child(2){border-right:none} .tile:nth-child(-n+2){border-bottom:1px solid var(--hairline)}
+    .tile:nth-child(even){border-right:none} .tile:nth-child(-n+4){border-bottom:1px solid var(--hairline)}
+    .tile:last-child{grid-column:1/-1}
     #rmap{height:340px}
     .plist li{grid-template-columns:14px 1fr}
     .p-when{grid-column:2;text-align:left}
@@ -192,7 +193,7 @@ T = r'''<!DOCTYPE html>
   <div id="ask" hidden>
     <div class="eyebrow">Your mile // report</div>
     <h1>One page on the mile around any address.</h1>
-    <p class="rep-sub">What is proposed nearby, what the zoning allows on the lot, how much of the land is parking, and who decides.</p>
+    <p class="rep-sub">What is proposed and permitted nearby, what the zoning allows on the lot, how much of the land is parking, and who decides.</p>
     <form class="addrrow" id="askForm" autocomplete="off">
       <input type="search" id="askAddr" placeholder="e.g. 1505 N Delaware St" aria-label="Street address in Marion County" required>
       <button type="submit">Build it</button>
@@ -217,6 +218,7 @@ T = r'''<!DOCTYPE html>
     <div class="glance">
       <a class="tile" href="#secProposals"><b id="gCount">–</b><span>proposals within a mile, past 12 months</span></a>
       <a class="tile ink" href="#secProposals"><b id="gNext">–</b><span id="gNextL">next hearing nearby</span></a>
+      <a class="tile" href="#secPermits"><b id="gPermits">–</b><span id="gPermitsL">addresses with building permits</span></a>
       <a class="tile park" href="#secParking"><b id="gPark">–</b><span>of the land is surface parking lot</span></a>
       <a class="tile ink" href="#secLot"><b id="gZone">–</b><span>zoning on this lot</span></a>
     </div>
@@ -244,6 +246,16 @@ T = r'''<!DOCTYPE html>
         </div>
         <p class="alertnote">We keep your email and a map square about half a mile across, never the address you looked up, so an alert can reach a little past a mile. Unsubscribe from any email.</p>
       </form>
+    </section>
+
+    <section id="secPermits">
+      <h2>What&rsquo;s been permitted near you</h2>
+      <p class="lede" id="bLede"></p>
+      <h3 id="bLinkedH" hidden>Permits where a case was also filed</h3>
+      <ul class="plist" id="bLinked"></ul>
+      <h3 id="bRecentH" hidden>Latest building permits</h3>
+      <ul class="plist" id="bRecent"></ul>
+      <p class="more" id="bMore"></p>
     </section>
 
     <section id="secLot">
@@ -286,7 +298,7 @@ T = r'''<!DOCTYPE html>
     <section id="secNext" class="no-print">
       <h2>What you can do</h2>
       <ol class="todo">
-        <li>Read the proposals above. Each one links to the city agenda it appears on.</li>
+        <li>Read the proposals near the top. Each one links to the city agenda it appears on.</li>
         <li>If one matters to you, <a href="https://indyimby.com/how-to-testify/">show up and say so</a>. Two minutes at the microphone counts.</li>
         <li><a href="#alertForm">Sign up for alerts</a> so new filings in this mile reach you.</li>
         <li>Send this report to a neighbor with the link button at the top.</li>
@@ -325,6 +337,7 @@ const TYPE_PLAIN = {'Rezoning':'Rezoning','Variance / Special Exception':'Varian
 const TYPE_PLURAL = {'Rezoning':'rezonings','Variance / Special Exception':'variances or special exceptions','Plat / Subdivision':'new subdivisions',
   'Historic (IHPC)':'historic district reviews','Modification':'changes to earlier approvals','Commitment / Covenant':'changes to site commitments',
   'Approval / Appeal':'approvals or appeals','Tax incentive':'tax incentives','MDC Resolution':'commission resolutions','Development Plan':'development plans','Other':'other filings'};
+const PERMIT_COLOR = {'House and duplex permits':'#D9731A','Multifamily permits':'#00856A','Commercial permits':'#8E44AD','Demolition permits':'#232320'};
 const VERDICT = {P:'Allowed',S:'Needs a hearing',V:'Only in a long-vacant building',A:'Only as a sideline to another use',N:'Needs a rezoning',U:'Not in the 2026 table'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -359,11 +372,11 @@ async function build(lat,lng,label){
   const today=new Date(), iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const todayS=iso(today), yearAgo=iso(new Date(today.getFullYear()-1,today.getMonth(),today.getDate()));
 
-  let filings, lots, ctx, matrix, dinfo, SC;
+  let filings, lots, ctx, matrix, dinfo, SC, permits;
   try{
-    [filings,lots,ctx,matrix,dinfo,SC]=await Promise.all([getJSON('data/filings.geojson'),getJSON('data/parking_lots.json'),
+    [filings,lots,ctx,matrix,dinfo,SC,permits]=await Promise.all([getJSON('data/filings.geojson'),getJSON('data/parking_lots.json'),
       getJSON('data/parking_context.json'),getJSON('data/use_matrix.json'),getJSON('data/district_info.json').catch(()=>({districts:{}})),
-      getJSON('data/parking_score.json').then(decodeScore).catch(()=>null)]);
+      getJSON('data/parking_score.json').then(decodeScore).catch(()=>null),getJSON('data/permits.geojson').catch(()=>null)]);
   }catch(err){ say('Could not load the data for this report ('+err.message+'). Try again in a moment.'); return; }
   CTX=ctx; OUTLINE=decodeRing(ctx.outline,ctx.q);
   if(!pointInRing(lng,lat,OUTLINE)){ $('ask').hidden=false; say('That spot is outside Marion County, where our records stop.'); return; }
@@ -436,6 +449,43 @@ async function build(lat,lng,label){
   $('pMore').innerHTML=(recent.length>SHOW?'And '+(recent.length-SHOW)+' more. ':'')+'<a href="/?'+at+'">See every proposal in this mile on the map &rarr;</a>'
     +(cases.length>year.length?' The map also holds '+(cases.length-year.length)+(cases.length-year.length===1?' older one.':' older ones.'):'');
 
+  /* ---------- building permits: one entry per address and permit type ---------- */
+  const built=[];
+  for(const f of (permits&&permits.features)||[]){
+    const g=f.geometry.coordinates, x=(g[0]-lng)*m.g.kx, y=(g[1]-lat)*m.g.ky, d=Math.sqrt(x*x+y*y);
+    if(d<=ctx.radius_m&&f.properties.meeting_date>=yearAgo) built.push({p:f.properties,ll:[g[1],g[0]],mi:d/1609.344,when:f.properties.meeting_date});
+  }
+  built.sort((a,b)=>a.when>b.when?-1:a.when<b.when?1:a.mi-b.mi);
+  const places=list=>new Set(list.map(b=>b.p.address)).size, kind=t=>t.replace(' permits','').toLowerCase();
+  const STAGES=['Issued','Ready to issue','In review','Closed'];
+  const permitItem=b=>{
+    const p=b.p, st=STAGES.filter(k=>p.stages[k]).map(k=>(p.count>1?p.stages[k]+' ':'')+k.toLowerCase()).join(', ');
+    return '<li><span class="dot" style="background:'+(PERMIT_COLOR[p.type]||'#6B7280')+'"></span>'
+      +'<div class="p-what">'+esc(p.type.replace(' permits',''))+(p.count===1?' permit':' permits')+' at '+esc(title(p.address))+'</div>'
+      +'<div class="p-when">'+longDate(b.when)+'</div>'
+      +'<div class="p-meta">'+(p.count>1?p.count+' permits: '+st:esc(p.permits[0][1])+' // '+st)+' // '+(b.mi<.015?'right here':b.mi<.095?'next door':b.mi.toFixed(1)+' mi away')
+      +(p.cases.length?(p.cases.length===1?' // same address as case ':' // same address as cases ')+p.cases.map(c=>'<a href="/?case='+encodeURIComponent(c[0])+'">'+esc(c[0])+'</a>').join(', '):'')+'</div></li>';
+  };
+  if(!permits){
+    $('gPermits').textContent='n/a'; $('bLede').textContent='The permit records did not load just now. Try again in a moment.';
+  }else{
+    const since=permits.from&&permits.from>yearAgo?permits.from:yearAgo, sinceS=new Date(since+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    const n=places(built), issued=places(built.filter(b=>b.p.stages.Issued)), linked=built.filter(b=>b.p.cases.length), rest=built.filter(b=>!b.p.cases.length);
+    const kinds=Object.keys(PERMIT_COLOR).map(t=>[t,built.filter(b=>b.p.type===t).length]).filter(k=>k[1]).sort((a,b)=>b[1]-a[1]).map(k=>k[1]+' '+kind(k[0]));
+    $('gPermits').textContent=fmt(n); $('gPermitsL').textContent=(n===1?'address':'addresses')+' with building permits since '+sinceS;
+    $('bLede').innerHTML=n
+      ?'<b>'+fmt(n)+(n===1?' address':' addresses')+'</b> within a mile '+(n===1?'has':'have')+' a building permit on file since '+sinceS+': '+esc(kinds.join(', '))+'. '
+        +(issued?'<b>'+fmt(issued)+'</b> '+(issued===1?'has':'have')+' at least one permit issued and still open. ':'')
+        +'These cover remodels and repairs as well as new buildings, and the city\u2019s list does not say which.'
+      :'No building permits are on file within a mile since '+sinceS+' among the types we track.';
+    const SHOWP=10;
+    $('bLinkedH').hidden=!linked.length; $('bLinked').innerHTML=linked.slice(0,SHOWP).map(permitItem).join('');
+    $('bRecentH').hidden=!rest.length; $('bRecentH').textContent=linked.length?'Other recent building permits':'Latest building permits';
+    $('bRecent').innerHTML=rest.slice(0,SHOWP).map(permitItem).join('');
+    const left=Math.max(0,linked.length-SHOWP)+Math.max(0,rest.length-SHOWP);
+    $('bMore').innerHTML=n?(left?'And '+left+' more. ':'')+'<a href="/?show=permits&'+at+'">See every permit in this mile on the map &rarr;</a>':'';
+  }
+
   /* ---------- map ---------- */
   const map=L.map('rmap',{scrollWheelZoom:false,zoomSnap:.25});
   const tiles=protomapsL.leafletLayer({...CFG.basemap,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> // <a href="https://protomaps.com">Protomaps</a> // lots: IndyGIS'}).addTo(map);
@@ -444,14 +494,20 @@ async function build(lat,lng,label){
   L.polygon(m.shapes,{renderer:L.canvas({padding:.3}),stroke:false,fillColor:'#E9695F',fillOpacity:.5,interactive:false}).addTo(map);
   L.polygon([[[85,-180],[85,180],[-85,180],[-85,-180]],circ],{stroke:false,fillColor:'#FBFBF8',fillOpacity:.6,smoothFactor:0,interactive:false}).addTo(map);
   L.polygon(circ,{color:'#232320',weight:1.6,fill:false,smoothFactor:0,interactive:false}).addTo(map);
+  built.slice().reverse().forEach(b=>{                       // small and underneath: proposals stay the main thing on this map
+    const color=PERMIT_COLOR[b.p.type]||'#6B7280'; dots.push({ll:b.ll,color,r:3.5,w:1,line:'#fff'});
+    L.circleMarker(b.ll,{radius:3.5,weight:1,color:'#fff',fillColor:color,fillOpacity:.95})
+      .bindPopup('<b>'+esc(b.p.type)+'</b><br>'+esc(title(b.p.address))+'<br>'+b.p.count+(b.p.count===1?' permit':' permits')+' // latest '+longDate(b.when)).addTo(map);
+  });
   recent.slice().reverse().concat(upcoming).forEach(n=>{
-    const up=n.when>=todayS; dots.push({ll:n.ll,up,color:TYPE_COLOR[n.p.type]||TYPE_COLOR.Other});
+    const up=n.when>=todayS; dots.push({ll:n.ll,r:up?8:6,w:up?2:1.2,line:up?'#232320':'#fff',color:TYPE_COLOR[n.p.type]||TYPE_COLOR.Other});
     L.circleMarker(n.ll,{radius:up?8:6,weight:up?2:1.2,color:up?'#232320':'#fff',fillColor:TYPE_COLOR[n.p.type]||TYPE_COLOR.Other,fillOpacity:.95})
       .bindPopup('<b>'+esc(TYPE_PLAIN[n.p.type]||n.p.type)+'</b><br>'+esc(title(n.p.address||''))+'<br>'+esc(n.p.case||'')+(n.when?' // '+longDate(n.when):'')).addTo(map);
   });
   L.circleMarker([lat,lng],{radius:7,weight:2,color:'#232320',fillColor:'#FAD980',fillOpacity:1,interactive:false}).addTo(map);
   const types=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,5);
   $('legend').innerHTML=types.map(t=>'<span><i style="background:'+(TYPE_COLOR[t]||TYPE_COLOR.Other)+'"></i>'+esc(TYPE_PLAIN[t]||t)+'</span>').join('')
+    +Object.keys(PERMIT_COLOR).filter(t=>built.some(b=>b.p.type===t)).map(t=>'<span><i style="width:8px;height:8px;background:'+PERMIT_COLOR[t]+'"></i>'+esc(t.replace(/s$/,''))+'</span>').join('')
     +'<span><i class="sq" style="background:rgba(233,105,95,.6)"></i>Surface parking lot</span><span><i style="background:#FAD980;border:2px solid #232320"></i>This address</span>';
 
   $('report').hidden=false; say('');
@@ -472,7 +528,7 @@ async function build(lat,lng,label){
       c2.fillStyle='rgba(233,105,95,.5)'; for(const shape of m.shapes){c2.beginPath(); shape.forEach(trace); c2.fill('evenodd');}
       c2.beginPath(); c2.rect(0,0,W,H); trace(circ); c2.fillStyle='rgba(251,251,248,.6)'; c2.fill('evenodd');
       c2.beginPath(); trace(circ); c2.lineWidth=1.6; c2.strokeStyle='#232320'; c2.stroke();
-      dots.forEach(d=>{const q=P(d.ll); c2.beginPath(); c2.arc(q.x,q.y,d.up?8:6,0,2*Math.PI); c2.fillStyle=d.color; c2.fill(); c2.lineWidth=d.up?2:1.2; c2.strokeStyle=d.up?'#232320':'#fff'; c2.stroke();});
+      dots.forEach(d=>{const q=P(d.ll); c2.beginPath(); c2.arc(q.x,q.y,d.r,0,2*Math.PI); c2.fillStyle=d.color; c2.fill(); c2.lineWidth=d.w; c2.strokeStyle=d.line; c2.stroke();});
       const h=P([lat,lng]); c2.beginPath(); c2.arc(h.x,h.y,7,0,2*Math.PI); c2.fillStyle='#FAD980'; c2.fill(); c2.lineWidth=2; c2.strokeStyle='#232320'; c2.stroke();
       c2.font='11px Jost, sans-serif'; const cr='\u00A9 OpenStreetMap // lots: IndyGIS', cw=c2.measureText(cr).width;
       c2.fillStyle='rgba(251,251,248,.85)'; c2.fillRect(W-cw-14,H-20,cw+14,20); c2.fillStyle='#6E6E68'; c2.fillText(cr,W-cw-7,H-6);
@@ -484,6 +540,7 @@ async function build(lat,lng,label){
 
   $('fine').innerHTML='<b>What this is.</b> A summary drawn from public records, not a zoning determination or legal advice; check with the Department of Metropolitan Development before relying on it. '
     +'Proposals are those on city hearing agendas since mid-2025 (Metropolitan Development Commission, Hearing Examiner, Boards of Zoning Appeals, Plat Committee, IHPC); locations are approximate. '
+    +(permits&&permits.through?'Building permits are from the city\u2019s Accela records through '+longDate(permits.through)+', leaving out cancelled ones; an issued permit means work is allowed, not that it has started. ':'')
     +'Zoning, council district, township and neighborhood come live from the City&rsquo;s GIS. Parking is the IndyGIS surface-lot layer, which leaves out garages, driveways, street parking and most apartment lots; stalls are estimated at one per 330 square feet, as in the Proformus study '
     +'<a href="https://docs.proformus.com/parking-study/">Required Parking in Indianapolis</a>. Residents are 2020 Census blocks. '
     +'<span class="no-print">Planning something on this lot? <a href="/build?'+at+'">Check a use, or ask Proformus about the site</a>.</span> '

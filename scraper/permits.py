@@ -35,7 +35,7 @@ TYPES = [  # first match wins
     (re.compile(r"wreck|demol", re.I), "Demolition permits"),
     (re.compile(r"multi-?family", re.I), "Multifamily permits"),
     (re.compile(r"non-?residential", re.I), "Commercial permits"),
-    (re.compile(r"one or two family|1-2 family", re.I), "House permits"),
+    (re.compile(r"one or two family|1-2 family", re.I), "House and duplex permits"),
 ]
 DROP = {"cancelled", "transferred", "void", "withdrawn", "denied"}
 STAGE = {"issued": "Issued", "permit amendment": "Issued", "closed": "Closed",
@@ -84,7 +84,8 @@ def city_geocode(addresses, cache):
             return
         for hit in found:
             a, at = part[hit["attributes"]["ResultID"]], hit.get("location") or {}
-            same = hit.get("address", "").split(" ")[0] == a.split(" ")[0]
+            # New lots come back with a parcel number in front: "6031395, 4144 FLOWERING WAY, ..."
+            same = re.search(r"(^|, )" + re.escape(a.split(" ")[0]) + " ", hit.get("address", ""))
             if hit.get("score", 0) >= 85 and same and isinstance(at.get("x"), float):
                 cache[a] = [round(at["x"], 6), round(at["y"], 6)]
 
@@ -145,6 +146,7 @@ def main():
                           "summary": " ".join(n for _, n, _, _ in rows)}})
     OUT_PATH.write_text(json.dumps({"type": "FeatureCollection",
                                     "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                    "from": min((r[0] for v in sites.values() for r in v), default=None),
                                     "through": max((f["properties"]["meeting_date"] for f in feats), default=None),
                                     "features": feats}, separators=(",", ":")))
     save_json(MISSED_PATH, missed)

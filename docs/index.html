@@ -287,7 +287,7 @@ const AGENDA_COLORS = {
 };
 const CITY_PALETTE = ['#E9695F','#2378C3','#4F8A5B','#8A6FB0','#E5A000','#5F7480','#8A5A44','#476A6F'];
 const cityColors = {};
-const PERMIT_COLORS = {"House permits":'#3E9E8F', "Multifamily permits":'#0E6E66', "Commercial permits":'#B4508E', "Demolition permits":'#232320'};
+const PERMIT_COLORS = {"House and duplex permits":'#D9731A', "Multifamily permits":'#00856A', "Commercial permits":'#8E44AD', "Demolition permits":'#232320'};
 const permitsByCase = {};
 function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 function colorFor(p){
@@ -657,8 +657,19 @@ const heat = (function(){
     seen.forEach(p=>{ const t=by.get(p.type)||{n:0,p}; t.n++; by.set(p.type,t); });
     const rows=[...by].sort((a,b)=>b[1].n-a[1].n).map(([t,o])=>
       '<tr><td><span class="swatch" style="background:'+colorFor(o.p)+'"></span>'+esc(t)+'</td><td>'+o.n+'</td></tr>').join('');
+    // Permits get counted here even when they're switched off on the map.
+    const also=new Map();
+    features.forEach(f=>{
+      const p=f.properties; if(p.group!=='permit' || state.permitTypes.has(p.type)) return;
+      if((state.yearFrom && p.year < +state.yearFrom) || (state.yearTo && p.year > +state.yearTo)) return;
+      const [x,y]=f.geometry.coordinates;
+      if(Math.hypot((x-e.latlng.lng)/MI_LNG,(y-e.latlng.lat)/MI_LAT)<=cur.r) also.set(p.type,(also.get(p.type)||0)+1);
+    });
+    const alsoRows=[...also].sort((a,b)=>b[1]-a[1]).map(([t,n])=>
+      '<tr><td><span class="swatch" style="background:'+PERMIT_COLORS[t]+'"></span>'+esc(t)+'</td><td>'+n+'</td></tr>').join('');
     L.popup({maxWidth:300}).setLatLng(e.latlng).setContent('<div class="pop"><div class="addr">'+plural(seen.size)
       +' within '+radiusName(cur.r)+'</div>'+(rows?'<table>'+rows+'</table>':'')
+      +(alsoRows?'<div class="meta" style="margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--hairline)">Addresses with building permits</div><table>'+alsoRows+'</table>':'')
       +'<a href="/report?at='+e.latlng.lat.toFixed(5)+','+e.latlng.lng.toFixed(5)+'" target="_top">Full report for this spot</a></div>').openOn(map);
   });
   map.on('moveend resize',draw);
