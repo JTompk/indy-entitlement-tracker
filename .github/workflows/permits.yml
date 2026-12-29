@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "filings-bot"
           git config user.email "actions@github.com"
-          git add docs/data/permits.geojson data/permits_geocoded.json data/permits_unmatched.json
+          git add docs/data/permits.geojson data/permits_geocoded.json data/permits_parcels.json data/permits_unmatched.json
           if git diff --cached --quiet; then echo "No permit changes."; exit 0; fi
           git commit -m "Permits update: $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
