@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#232320">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Indy in 3D (beta) — IndyIMBY</title>
+<meta name="description" content="Indianapolis in 3D: measured building shapes and trees, with what's proposed and being built on top.">
+<meta property="og:site_name" content="IndyIMBY">
+<meta property="og:title" content="Indy in 3D (beta)">
+<meta property="og:description" content="Measured building shapes and trees, with what's proposed and being built on top.">
+<meta property="og:image" content="https://map.indyimby.com/og-map.png">
+<meta property="og:url" content="https://map.indyimby.com/3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lib/maplibre-gl.css">
+<style>
+  :root{--ink:#232320;--paper:#FBFBF8;--accent:#FAD980;--accent-tint:#FDF2D7;--blue:#2378C3;--ink-soft:#6E6E68;--hairline:#E3E2DB;--tb:72px}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--paper);padding-top:var(--tb);-webkit-font-smoothing:antialiased}
+  #map{position:absolute;inset:var(--tb) 0 0 0;background:#E7E4DC}
+  .card{position:absolute;z-index:5;background:var(--paper);border:1px solid var(--ink)}
+  #head{top:calc(var(--tb) + 14px);left:14px;width:306px;padding:16px 16px 14px}
+  #head h1{font-family:'Fraunces',Georgia,serif;font-size:23px;font-weight:500;letter-spacing:-.01em;line-height:1.15;display:flex;align-items:center;gap:9px}
+  .beta{font-family:'Jost',sans-serif;font-size:12px;font-weight:600;background:var(--accent);padding:2px 7px;letter-spacing:0}
+  #head p{font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:6px}
+  .switch{display:flex;border:1px solid var(--ink);margin-top:12px}
+  .switch a{flex:1;text-align:center;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;padding:8px 4px}
+  .switch a+a{border-left:1px solid var(--ink)}
+  .switch a:hover{background:var(--accent-tint)}
+  .switch a[aria-current]{background:var(--ink);color:var(--paper)}
+  .find{display:flex;margin-top:10px}
+  .find input{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--ink);border-right:0;border-radius:0;background:var(--paper);color:var(--ink)}
+  button{font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;min-height:36px;padding:0 13px;cursor:pointer}
+  button:hover{background:var(--accent-tint)}
+  button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  :is(button,a,input,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  select{font:inherit;font-size:13.5px;width:100%;margin-top:8px;padding:8px 8px;border:1px solid var(--hairline);border-radius:0;background:var(--paper);color:var(--ink)}
+  .say{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-top:6px}.say:empty{display:none}
+  .key{list-style:none;padding:0;margin-top:12px;border-top:1px solid var(--hairline)}
+  .key label{display:flex;align-items:center;gap:9px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--hairline);cursor:pointer}
+  .key i{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink-soft)}
+  .key .n{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  .key input{accent-color:var(--ink)}
+  details{font-size:12.5px;line-height:1.55;color:var(--ink-soft);margin-top:10px}
+  summary{cursor:pointer;color:var(--ink)}
+  details p{margin-top:6px}
+  #tools{right:14px;bottom:34px;border:0;background:none;display:flex;gap:6px}
+  #busy{left:50%;top:calc(var(--tb) + 14px);transform:translateX(-50%);font-size:13px;padding:6px 12px}
+  #busy[hidden]{display:none}
+  .maplibregl-popup-content{font-family:'Jost',sans-serif;border-radius:0;border:1px solid var(--ink);padding:13px 16px;background:var(--paper);box-shadow:none;font-size:13px;line-height:1.5}
+  .maplibregl-popup-content b{display:block;font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:500;line-height:1.25;padding-right:12px}
+  .maplibregl-popup-content a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;display:block;margin-top:3px}
+  .maplibregl-popup-content a:hover{background:var(--accent)}
+  .maplibregl-popup-content .soft{color:var(--ink-soft)}
+  .maplibregl-popup-close-button{min-height:0;border:0;background:none;font-size:17px;padding:2px 7px}
+  .maplibregl-ctrl-group{border-radius:0!important;box-shadow:none!important;border:1px solid var(--ink)}
+  .maplibregl-ctrl-group button{min-height:0;padding:0;border-left:0;border-right:0;border-bottom:0}
+  @media(max-width:760px){
+    #head{left:0;right:0;top:auto;bottom:0;width:auto;border-width:1px 0 0;padding:12px 16px;max-height:52vh;overflow:auto}
+    #head:not(.open) .extra{display:none} #head p.lede{display:none}
+    #tools{bottom:auto;top:calc(var(--tb) + 10px);right:52px} .find input,select{font-size:16px}
+  }
+  @media(min-width:761px){#more{display:none}}
+  #more{margin-top:8px;width:100%}
+
+  /* site header: identical on every page of both sites */
+  @media (max-width:880px){:root{--tb:64px}}
+  .topbar{position:fixed;top:0;left:0;right:0;height:var(--tb);z-index:1100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 32px;background:var(--ink)}
+  .tb-wordmark{font-weight:600;font-size:19px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);white-space:nowrap}
+  .tb-wordmark span{background:var(--accent);color:var(--ink);padding:1px 5px;margin-left:3px}
+  .topbar nav{display:flex;gap:4px}
+  .topbar nav a{font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);padding:6px 10px;line-height:1.7;white-space:nowrap}
+  .topbar nav a:hover{background:var(--accent);color:var(--ink)}
+  .tb-menu{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:10px;background:none;border:none}
+  .tb-menu:hover{background:none}
+  .tb-menu span{display:block;height:1.5px;background:var(--paper)}
+  @media (max-width:880px){
+    .topbar{padding:0 20px}.tb-menu{display:flex;position:relative;z-index:2}.tb-wordmark{position:relative;z-index:2}.topbar nav{display:none}
+    .topbar.open nav{display:flex;position:fixed;inset:0;z-index:1;flex-direction:column;justify-content:center;gap:0;background:var(--ink);padding:80px 32px 48px;overflow-y:auto}
+    .topbar.open nav a{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,7.5vw,34px);letter-spacing:-.01em;text-transform:none;padding:14px 4px;border-bottom:1px solid #535350}
+  }
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="tb-wordmark" href="https://indyimby.com">INDY<span>IMBY</span></a>
+  <button class="tb-menu" id="tbBtn" aria-expanded="false" aria-controls="tbNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="tbNav">
+    <a href="/">Near you</a><a href="/build">Build</a><a href="https://indyimby.com/parking/">Parking</a><a href="https://indyimby.com/digest/">This week</a><a href="https://indyimby.com/start-here/">How it works</a><a href="https://indyimby.com/about/">About</a>
+  </nav>
+</header>
+<div id="map"></div>
+<section class="card" id="head">
+  <h1>Indy in 3D <span class="beta">Beta</span></h1>
+  <p class="lede">Drag to move. Right-drag, or two fingers, to turn and tilt. Click a building for its height.</p>
+  <div class="switch"><a href="/" id="to2d">2D map</a><a href="/3d" aria-current="page">3D beta</a></div>
+  <form class="find" id="find" role="search"><input type="search" id="q" placeholder="Go to an address" aria-label="Go to an address"><button>Go</button></form>
+  <div class="say" id="say" role="status"></div>
+  <button type="button" id="more" aria-expanded="false">Places, projects and notes</button>
+  <div class="extra">
+    <select id="jump" aria-label="Jump to a place"><option value="">Jump to a place</option></select>
+    <ul class="key" id="key"></ul>
+    <details><summary>Where the shapes come from</summary>
+      <p>Outlines are from IndyGIS. Heights and trees were measured by Indiana's 2025 survey from the air. The big downtown buildings are modeled one by one from that survey and 2026 photos.</p>
+      <p>The Signia Hilton opened after the survey, so it uses its published height, and the roof of its lower slab is an estimate. Other buildings finished since 2025 are missing. About 1 building in 7 has a guessed height, mostly where trees hide the roof; click one to see.</p></details>
+  </div>
+</section>
+<div class="card" id="tools"><button type="button" id="photo" aria-pressed="false">Photo ground</button><button type="button" id="spin" aria-pressed="false">Circle</button><button type="button" id="trees" aria-pressed="true">Trees</button></div>
+<div class="card" id="busy" role="status" hidden>Raising buildings…</div>
+
+<script type="module">
+import * as maplibregl from '/lib/maplibre-gl.mjs';
+import {Protocol, layers, namedFlavor} from '/lib/map3d-deps.js';
+import {CityLayer} from '/lib/city3d.js';
+maplibregl.setWorkerUrl(new URL('/lib/maplibre-gl-worker.mjs',location.href).href);
+const $=id=>document.getElementById(id), phone=matchMedia('(max-width:760px)').matches, home=location.origin;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const protocol=new Protocol(); maplibregl.addProtocol('pmtiles',protocol.tile);
+
+/* ---------- ground ---------- */
+const flavor={...namedFlavor('light'), subplace_label:'#5F5B52', subplace_label_halo:'#F7F5EF', background:'#E7E4DC', earth:'#EDEAE3', park_a:'#C6D6AE', park_b:'#B7CC9C', wood_a:'#BCCFA2', wood_b:'#AFC593', scrub_a:'#CBD8B4', scrub_b:'#C3D2AA', water:'#9CC7D8',
+  pedestrian:'#E9E6DD', school:'#EAE4D8', hospital:'#EEE3DF', industrial:'#E6E3DC', zoo:'#C6D6AE', aerodrome:'#DFDEDA', minor_service:'#F6F4EF', minor_a:'#F9F8F4', minor_b:'#FFFFFF', link:'#F6E7B8', major:'#F6E7B8', highway:'#F2D98F',
+  minor_casing:'#CFCBC0', major_casing_early:'#D9C891', major_casing_late:'#D9C891', highway_casing_early:'#D3B96F', highway_casing_late:'#D3B96F', link_casing:'#D9C891', minor_service_casing:'#D8D4CA'};
+const base=layers('streets',flavor,{lang:'en'}).filter(l=>!/^buildings|pois|shields|oneway/.test(l.id));
+const isLabel=l=>l.type==='symbol', roads=l=>/roads_labels|water/.test(l.id);
+// on a phone the map sits above the panel and gives way when it opens
+const fit=()=>{ $('map').style.bottom = matchMedia('(max-width:760px)').matches ? $('head').offsetHeight+'px' : ''; window.map.resize && window.map.resize(); };
+fit(); new ResizeObserver(fit).observe($('head')); addEventListener('resize',fit);
+const D=location.origin+'/data/';
+const CATS=[{k:'new',name:'New buildings',c:'#C2410C'},{k:'proposed',name:'Proposed projects',c:'#2378C3'},{k:'incentive',name:'Tax incentives',c:'#E5A000'}];
+const h=/^#map=([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)(?:\/(-?[\d.]+)\/([\d.]+))?/.exec(location.hash);
+const map=new maplibregl.Map({container:'map', center:h?[+h[3],+h[2]]:[-86.1581,39.7672], zoom:h?+h[1]:phone?15.2:15.7, bearing:h&&h[4]?+h[4]:-24, pitch:h&&h[5]?+h[5]:58,
+  maxPitch:72, minZoom:11, maxZoom:19.4, maxBounds:[[-86.55,39.52],[-85.75,40.05]], attributionControl:false, canvasContextAttributes:{antialias:true},
+  style:{version:8, glyphs:home+'/fonts/{fontstack}/{range}.pbf',
+    sources:{streets:{type:'vector',url:'pmtiles://'+D+'indy.pmtiles',attribution:'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://protomaps.com">Protomaps</a>'},
+      city:{type:'vector',url:'pmtiles://'+D+'indy3d.pmtiles',attribution:'Buildings: IndyGIS, State of Indiana'},
+      fields:{type:'geojson',data:D+'park_fields.geojson'},
+      photo:{type:'raster',tileSize:256,maxzoom:20,tiles:['https://gis.indy.gov/server/rest/services/Imagery/IMAGE2026_SPRING_WebMercator/ImageServer/tile/{z}/{y}/{x}'],attribution:'Aerials: City of Indianapolis, spring 2026'}},
+    layers:[...base.filter(l=>!isLabel(l)),
+      {id:'field',type:'fill',source:'fields',minzoom:13.5,paint:{'fill-color':['match',['get','k'],'ball','#D8BF93','grass','#A3C184','court','#7F9DB5','pool','#8FD0E2','#DDB98C'],'fill-outline-color':'rgba(255,255,255,.8)'}},
+      {id:'photo',type:'raster',source:'photo',layout:{visibility:'none'},paint:{'raster-saturation':-.12,'raster-brightness-min':.08}},
+      ...base.filter(l=>isLabel(l)&&roads(l)),
+      {id:'blocks',type:'fill-extrusion',source:'city','source-layer':'b',minzoom:13,paint:{'fill-extrusion-color':'#D6D4CE',
+        'fill-extrusion-height':['case',['boolean',['feature-state','up'],false],0,['/',['get','h'],10]],'fill-extrusion-base':['case',['boolean',['feature-state','up'],false],0,['/',['coalesce',['get','b'],0],10]],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}},
+      ...base.filter(l=>isLabel(l)&&!roads(l)).map(l=>/locality/.test(l.id)?{...l,maxzoom:13.5}:l)]}});
+window.map=map;
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
+
+/* ---------- buildings and trees ---------- */
+let busyT; const city=window.city=new CityLayer(D+'indy3d.pmtiles',{max:phone?10:24,
+  onGroup:(g,up)=>map.setFeatureState({source:'city',sourceLayer:'b',id:g},{up}),
+  onBusy:n=>{ clearTimeout(busyT); busyT=setTimeout(()=>{ $('busy').hidden=!n; },n?350:0); }});
+city.still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+map.on('load',()=>{ const first=map.getStyle().layers.findIndex(l=>l.id==='blocks'); map.addLayer(city,map.getStyle().layers[first+1]?.id); loadProjects(); });
+
+/* ---------- what's proposed and being built ---------- */
+const TODAY=new Date().toISOString().slice(0,10), YEAR=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
+const nice=a=>String(a||'').toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/(\d)(St|Nd|Rd|Th)\b/g,(m,n,x)=>n+x.toLowerCase());
+const day=s=>s?new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+async function loadProjects(){
+  const [a,p]=await Promise.all(['filings.geojson','permits.geojson'].map(f=>fetch(D+f).then(r=>r.json()).catch(()=>({features:[]})))), out=[], by=new Map();
+  a.features.forEach(f=>{ const q=f.properties; if(!f.geometry||!q.case||(q.meeting_date||'')<YEAR) return; const c=by.get(q.case); if(!c||c.properties.meeting_date<q.meeting_date) by.set(q.case,f); });
+  by.forEach(f=>{ const q=f.properties; out.push({type:'Feature',geometry:f.geometry,properties:{k:q.type==='Tax incentive'?'incentive':'proposed',t:q.type,a:nice(q.address),w:(q.meeting_date>=TODAY?'Hearing ':'Heard ')+day(q.meeting_date),c:q.case}}); });
+  p.features.forEach(f=>{ const q=f.properties; if(!f.geometry||q.reads!=='new') return; out.push({type:'Feature',geometry:f.geometry,properties:{k:'new',t:{H:'New house or duplex',M:'New multifamily building',C:'New commercial building'}[q.type[0]]+(q.count>1?' ('+q.count+' permits)':''),a:nice(q.address),w:'Permit filed '+day(q.permits[0][0]),n:q.permits[0][1]}}); });
+  map.addSource('projects',{type:'geojson',data:{type:'FeatureCollection',features:out}});
+  map.addLayer({id:'pins',type:'circle',source:'projects',paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,3,15,6.5,18,10],'circle-color':['match',['get','k'],'new',CATS[0].c,'incentive',CATS[2].c,CATS[1].c],'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],11,.8,15,2]}});
+  const on=new Set(CATS.map(c=>c.k));
+  CATS.forEach(c=>{ const li=document.createElement('li'); li.innerHTML=`<label><input type="checkbox" checked><i style="background:${c.c}"></i>${c.name}<span class="n">${out.filter(f=>f.properties.k===c.k).length.toLocaleString('en-US')}</span></label>`;
+    li.querySelector('input').addEventListener('change',e=>{ e.target.checked?on.add(c.k):on.delete(c.k); map.setFilter('pins',['in',['get','k'],['literal',[...on]]]); }); $('key').appendChild(li); });
+}
+
+/* ---------- clicks ---------- */
+const popup=new maplibregl.Popup({maxWidth:'280px',closeOnClick:false}); popup.on('close',()=>city.select(0));
+const links=(lng,lat,label)=>{ const q='at='+lat.toFixed(5)+','+lng.toFixed(5)+(label?'&label='+encodeURIComponent(label):''); return `<a href="/build?${q}">What this lot allows</a><a href="/report?${q}">Report for this mile</a>`; };
+map.on('click',e=>{
+  const pin=map.getLayer('pins')&&map.queryRenderedFeatures([[e.point.x-4,e.point.y-4],[e.point.x+4,e.point.y+4]],{layers:['pins']})[0];
+  if(pin){ const p=pin.properties,[x,y]=pin.geometry.coordinates; popup.setLngLat([x,y]).setHTML(`<b>${esc(p.t)}</b>${esc(p.a)}<div class="soft">${esc(p.w)}</div>`+(p.c?`<a href="/?case=${encodeURIComponent(p.c)}">${esc(p.c)} on the 2D map</a>`:'')+links(x,y,p.a)).addTo(map); return; }
+  const b=city.pick(e.point.x,e.point.y); if(!b){ popup.remove(); return; }
+  const ft=Math.round(b.h*3.281), sq=Math.round(b.A*10.764/10)*10;
+  popup.setLngLat(map.unproject([e.point.x,e.point.y])).setHTML(`<b>${b.name?esc(b.name)+'<br>':''}${ft.toLocaleString('en-US')} feet tall</b><span class="soft">${b.fresh?'Published height. It opened after the 2025 survey.':b.pub?'Published height.':b.g?'Height is a guess: the survey couldn’t see this roof.':'Measured from the air in 2025.'}</span><br>Covers about ${sq.toLocaleString('en-US')} sq ft of ground.`+links(b.lng,b.lat)).addTo(map); city.select(b.id);
+});
+map.on('mousemove','pins',()=>map.getCanvas().style.cursor='pointer'); map.on('mouseleave','pins',()=>map.getCanvas().style.cursor='');
+
+/* ---------- getting around ---------- */
+const PLACES=[['Monument Circle',-86.1581,39.7685,16.3,-24,62],['Statehouse',-86.1625,39.7684,16.7,70,60],['Mass Ave',-86.1497,39.7741,16.5,40,60],['Lockerbie Square',-86.1495,39.7718,17,-30,58],['Fletcher Place',-86.1455,39.7592,16.9,-40,58],['Fountain Square',-86.1402,39.7521,16.7,-40,60],['Lucas Oil Stadium',-86.1639,39.7601,16.1,-30,58],['Old Northside',-86.1505,39.7842,16.8,-25,58]];
+PLACES.forEach((p,i)=>$('jump').add(new Option(p[0],i)));
+$('jump').addEventListener('change',e=>{ const p=PLACES[e.target.value]; if(p){ stop(); $('head').classList.remove('open'); map.flyTo({center:[p[1],p[2]],zoom:p[3],bearing:p[4],pitch:p[5],duration:3200}); } });
+let spinning=false; function stop(){ spinning=false; $('spin').setAttribute('aria-pressed',false); }
+$('spin').addEventListener('click',()=>{ spinning=!spinning; $('spin').setAttribute('aria-pressed',spinning); let last=performance.now(); const go=t=>{ if(!spinning) return; map.setBearing(map.getBearing()+Math.min(60,t-last)*.006); last=t; requestAnimationFrame(go); }; requestAnimationFrame(go); });
+['mousedown','touchstart','wheel'].forEach(ev=>map.getCanvas().addEventListener(ev,stop,{passive:true}));
+$('trees').addEventListener('click',()=>{ city.trees=!city.trees; $('trees').setAttribute('aria-pressed',city.trees); map.triggerRepaint(); });
+$('photo').addEventListener('click',()=>{ const on=$('photo').getAttribute('aria-pressed')!=='true'; $('photo').setAttribute('aria-pressed',on); map.setLayoutProperty('photo','visibility',on?'visible':'none'); });
+$('more').addEventListener('click',()=>{ const o=$('head').classList.toggle('open'); $('more').setAttribute('aria-expanded',o); });
+$('find').addEventListener('submit',async e=>{ e.preventDefault(); const q=$('q').value.trim(); if(!q) return; $('say').textContent='Looking…';
+  try{ const j=await (await fetch('https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer/findAddressCandidates?outSR=4326&maxLocations=6&outFields=Addr_type,StAddr&f=json&SingleLine='+encodeURIComponent(q))).json();
+    const k=(j.candidates||[]).filter(c=>c.score>=85).sort((a,b)=>b.score-a.score)[0];
+    if(!k){ $('say').textContent='Couldn’t find that address in Marion County.'; return; }
+    $('say').textContent=''; $('q').blur(); stop(); map.flyTo({center:[k.location.x,k.location.y],zoom:17.6,pitch:58,duration:2600}); popup.setLngLat([k.location.x,k.location.y]).setHTML(`<b>${esc(nice(k.attributes.StAddr||k.address))}</b>`+links(k.location.x,k.location.y,nice(k.attributes.StAddr||''))).addTo(map);
+  }catch(x){ $('say').textContent='The city’s address lookup isn’t answering. Try again in a minute.'; } });
+const sync=()=>{ const c=map.getCenter(), v=c.lat.toFixed(5)+'/'+c.lng.toFixed(5); try{ history.replaceState(null,'','#map='+map.getZoom().toFixed(2)+'/'+v+'/'+map.getBearing().toFixed(0)+'/'+map.getPitch().toFixed(0)); }catch(e){} $('to2d').href='/#map='+Math.min(19,map.getZoom()+1).toFixed(2)+'/'+v; };
+map.on('moveend',()=>{ if(!spinning) sync(); }); sync();
+$('tbBtn').addEventListener('click',()=>{ const o=$('topbar').classList.toggle('open'); $('tbBtn').setAttribute('aria-expanded',o); });
+</script>
+</body>
+</html>

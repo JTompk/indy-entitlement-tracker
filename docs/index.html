@@ -84,7 +84,11 @@
   .viewswitch{display:flex;margin-top:16px;border:1px solid var(--ink)}
   .viewswitch button{flex:1;min-height:38px;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;
     color:var(--ink);background:none;border:0;border-radius:0;cursor:pointer}
-  .viewswitch button+button{border-left:1px solid var(--ink)}
+  .viewswitch button+button,.viewswitch a{border-left:1px solid var(--ink)}
+  .viewswitch a{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none}
+  .viewswitch a span{background:var(--accent);font-size:12px;padding:0 5px}
+  .viewswitch a:hover{background:var(--accent-tint)}
+  .viewswitch a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .viewswitch button:hover{background:var(--accent-tint)}
   .viewswitch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
   .viewswitch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -266,6 +270,7 @@
   <div class="viewswitch" role="group" aria-label="Map view">
     <button type="button" id="viewDots" aria-pressed="true">Dots</button>
     <button type="button" id="viewHeat" aria-pressed="false">Heat map</button>
+    <a href="/3d" id="view3d">3D <span>beta</span></a>
   </div>
 
   <h2>What&rsquo;s in view</h2>
@@ -465,7 +470,7 @@ Promise.allSettled([
   if(!features.length){document.getElementById('empty').hidden=false;}
   // A few city records arrive with no coordinates; they can't be mapped.
   features = features.filter(f=>f.geometry && isFinite(f.geometry.coordinates[0]) && isFinite(f.geometry.coordinates[1]));
-  buildFilters(); render(); focusCase(); loadAreas(); ready=true;
+  buildFilters(); render(); focusCase(); loadAreas(); ready=true; link3d();
 });
 
 // Case mode: ?case=2026-ZON-076 zooms to one filing and opens its popup —
@@ -1154,8 +1159,14 @@ function viewURL(){
   u.hash='map='+(+map.getZoom().toFixed(2))+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5);
   return u.href.replace(/%2C/g,',');
 }
+function link3d(){
+  // the 3D page opens on the same spot; its zoom numbers run one lower
+  const c=map.getCenter(), z=map.getZoom();
+  document.getElementById('view3d').href='/3d'+(z>=13?'#map='+Math.max(15,Math.min(18.5,z-1)).toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5)+'/-24/58':'');
+}
 function syncURL(){
   if(!ready || window.__embed) return;
+  link3d();
   clearTimeout(syncURL.t);
   syncURL.t=setTimeout(()=>{ try{ history.replaceState(null,'',viewURL()); }catch(e){} },250);
 }
