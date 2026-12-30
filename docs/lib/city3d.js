@@ -186,6 +186,7 @@ export class CityLayer {
     return out.sort((a,b)=>a[0]-b[0]).slice(0,this.max);
   }
   update(){
+    this.map.triggerRepaint();
     const w=this.wanted(), keep=new Set(w.map(q=>q[1]+'/'+q[2])); this.want=keep;
     for(const [k,t] of this.tiles) if(!keep.has(k)){ this.drop(k,t); }
     w.forEach(([d,x,y])=>{ const k=x+'/'+y; if(!this.tiles.has(k)) this.load(k,x,y); });
@@ -239,6 +240,7 @@ export class CityLayer {
   }
   /* Shadows never move, so each tile's are drawn once, from above, into a picture that is laid on the ground after that. */
   prerender(gl){
+    if(this.map.isMoving()) return;               // this takes a moment, so never in the middle of a drag
     let next=null; for(const t of this.tiles.values()) if(t.vao&&t.dirty&&!t.off&&(!t.shade||!this.busy)&&(!next||!t.shade&&next.shade||!t.shade===!next.shade&&(t.d||0)<(next.d||0))) next=t;
     if(!next) return; const t=next, z=this.shade, M=t.meters; t.dirty=false;
     if(!this.bake) this.bake=gl.createFramebuffer(); const first=!t.shade; if(first) t.shade=gl.createTexture();
@@ -268,7 +270,7 @@ export class CityLayer {
     if(near) for(const o of Object.values(this.solids)) if(o.vao&&!o.hide){ const u=this.use(this.B,0,false); gl.uniformMatrix4fv(u.u_m,false,this.matrix(o));
       if(o.see){ gl.colorMask(false,false,false,false); solids(o); gl.colorMask(true,true,true,true); gl.enable(gl.BLEND); gl.uniform1f(u.u_alpha,.84); }
       solids(o); gl.disable(gl.BLEND); }
-    gl.bindVertexArray(null); let more=this.anim; for(const t of this.tiles.values()) if(t.dirty&&t.vao&&!t.off&&(!t.shade||!this.busy)) more=true; if(more) this.map.triggerRepaint();
+    gl.bindVertexArray(null); let more=this.anim; if(!this.map.isMoving()) for(const t of this.tiles.values()) if(t.dirty&&t.vao&&!t.off&&(!t.shade||!this.busy)) more=true; if(more) this.map.triggerRepaint();
   }
   pick(x,y){                                      // draw ids into one pixel and read it back
     const gl=this.gl; if(!this.main) return null; const c=gl.canvas, r=c.width/c.clientWidth;
