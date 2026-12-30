@@ -144,8 +144,9 @@ if(!document.createElement('canvas').getContext('webgl2')){
   ['tools','find','more'].forEach(id=>$(id).hidden=true); $('head').querySelector('.extra').hidden=true;
   throw new Error('WebGL2 is not available');
 }
-const SHARP=Math.min(devicePixelRatio||1,2), QUICK=Math.min(SHARP,1);
-const map=new maplibregl.Map({pixelRatio:SHARP,container:'map', center:h?[+h[3],+h[2]]:[-86.1581,39.7672], zoom:h?+h[1]:phone?15.2:15.7, bearing:h&&h[4]?+h[4]:-24, pitch:h&&h[5]?+h[5]:58,
+// asked each time: a page opened in the background, or moved to another screen, changes its answer
+const sharp=()=>Math.min(devicePixelRatio||1,2), quick=()=>Math.min(sharp(),1);
+const map=new maplibregl.Map({pixelRatio:sharp(),container:'map', center:h?[+h[3],+h[2]]:[-86.1581,39.7672], zoom:h?+h[1]:phone?15.2:15.7, bearing:h&&h[4]?+h[4]:-24, pitch:h&&h[5]?+h[5]:58,
   maxPitch:72, minZoom:11, maxZoom:19.4, maxBounds:[[-86.55,39.52],[-85.75,40.05]], attributionControl:false, canvasContextAttributes:{antialias:true},
   style:{version:8, glyphs:home+'/fonts/{fontstack}/{range}.pbf',
     sources:{streets:{type:'vector',url:'pmtiles://'+D+'indy.pmtiles',attribution:'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://protomaps.com">Protomaps</a>'},
@@ -218,7 +219,9 @@ const sync=()=>{ const c=map.getCenter(), v=c.lat.toFixed(5)+'/'+c.lng.toFixed(5
 map.on('moveend',()=>{ if(!spinning) sync(); }); sync();
 // Draw at plain resolution while the view is moving, and sharpen once it rests.
 let rest, own=false; const ratio=v=>{ if(map.getPixelRatio()!==v){ own=true; map.setPixelRatio(v); own=false; } };   // resizing fires its own move
-map.on('move',()=>{ if(own||SHARP===QUICK) return; clearTimeout(rest); ratio(QUICK); rest=setTimeout(()=>ratio(SHARP),260); });
+map.on('move',()=>{ if(own) return; clearTimeout(rest); ratio(quick()); rest=setTimeout(()=>ratio(sharp()),260); });
+addEventListener('resize',()=>{ clearTimeout(rest); rest=setTimeout(()=>ratio(sharp()),260); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) rest=setTimeout(()=>ratio(sharp()),260); });
 $('tbBtn').addEventListener('click',()=>{ const o=$('topbar').classList.toggle('open'); $('tbBtn').setAttribute('aria-expanded',o); });
 </script>
 </body>
