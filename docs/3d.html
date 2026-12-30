@@ -40,6 +40,10 @@
   button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
   :is(button,a,input,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   select{font:inherit;font-size:13.5px;width:100%;margin-top:8px;padding:8px 8px;border:1px solid var(--hairline);border-radius:0;background:var(--paper);color:var(--ink)}
+  .sorry{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(420px,86%);background:var(--paper);border:1px solid var(--ink);padding:20px 22px;font-size:15px;line-height:1.55}
+  .sorry b{display:block;font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:500;margin-bottom:4px}
+  .sorry a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  [hidden]{display:none!important}
   .say{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-top:6px}.say:empty{display:none}
   .key{list-style:none;padding:0;margin-top:12px;border-top:1px solid var(--hairline)}
   .key label{display:flex;align-items:center;gap:9px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--hairline);cursor:pointer}
@@ -134,7 +138,14 @@ fit(); new ResizeObserver(fit).observe($('head')); addEventListener('resize',fit
 const D=location.origin+'/data/';
 const CATS=[{k:'new',name:'New buildings',c:'#C2410C'},{k:'proposed',name:'Proposed projects',c:'#2378C3'},{k:'incentive',name:'Tax incentives',c:'#E5A000'}];
 const h=/^#map=([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)(?:\/(-?[\d.]+)\/([\d.]+))?/.exec(location.hash);
-const map=new maplibregl.Map({container:'map', center:h?[+h[3],+h[2]]:[-86.1581,39.7672], zoom:h?+h[1]:phone?15.2:15.7, bearing:h&&h[4]?+h[4]:-24, pitch:h&&h[5]?+h[5]:58,
+// No 3D graphics here? Say so, rather than leave an empty page.
+if(!document.createElement('canvas').getContext('webgl2')){
+  $('map').innerHTML='<p class="sorry"><b>This browser can’t draw the 3D map.</b>Try another browser, or turn on hardware acceleration in this one’s settings. The <a href="/">2D map</a> has the same projects.</p>';
+  ['tools','find','more'].forEach(id=>$(id).hidden=true); $('head').querySelector('.extra').hidden=true;
+  throw new Error('WebGL2 is not available');
+}
+const SHARP=Math.min(devicePixelRatio||1,2), QUICK=Math.min(SHARP,1);
+const map=new maplibregl.Map({pixelRatio:SHARP,container:'map', center:h?[+h[3],+h[2]]:[-86.1581,39.7672], zoom:h?+h[1]:phone?15.2:15.7, bearing:h&&h[4]?+h[4]:-24, pitch:h&&h[5]?+h[5]:58,
   maxPitch:72, minZoom:11, maxZoom:19.4, maxBounds:[[-86.55,39.52],[-85.75,40.05]], attributionControl:false, canvasContextAttributes:{antialias:true},
   style:{version:8, glyphs:home+'/fonts/{fontstack}/{range}.pbf',
     sources:{streets:{type:'vector',url:'pmtiles://'+D+'indy.pmtiles',attribution:'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://protomaps.com">Protomaps</a>'},
@@ -205,6 +216,9 @@ $('find').addEventListener('submit',async e=>{ e.preventDefault(); const q=$('q'
   }catch(x){ $('say').textContent='The city’s address lookup isn’t answering. Try again in a minute.'; } });
 const sync=()=>{ const c=map.getCenter(), v=c.lat.toFixed(5)+'/'+c.lng.toFixed(5); try{ history.replaceState(null,'','#map='+map.getZoom().toFixed(2)+'/'+v+'/'+map.getBearing().toFixed(0)+'/'+map.getPitch().toFixed(0)); }catch(e){} $('to2d').href='/#map='+Math.min(19,map.getZoom()+1).toFixed(2)+'/'+v; };
 map.on('moveend',()=>{ if(!spinning) sync(); }); sync();
+// Draw at plain resolution while the view is moving, and sharpen once it rests.
+let rest, own=false; const ratio=v=>{ if(map.getPixelRatio()!==v){ own=true; map.setPixelRatio(v); own=false; } };   // resizing fires its own move
+map.on('move',()=>{ if(own||SHARP===QUICK) return; clearTimeout(rest); ratio(QUICK); rest=setTimeout(()=>ratio(SHARP),260); });
 $('tbBtn').addEventListener('click',()=>{ const o=$('topbar').classList.toggle('open'); $('tbBtn').setAttribute('aria-expanded',o); });
 </script>
 </body>
