@@ -30,7 +30,8 @@ export async function lotAt(lng,lat,address){
   if(!hit&&address){ const want=String(address).toUpperCase().split(',')[0].trim(), far=f=>Math.min(...f.rings[0].map((p,i,r)=>{ const q=r[(i+1)%r.length], dx=q.x-p.x, dy=q.y-p.y, t=Math.max(0,Math.min(1,((px-p.x)*dx+(py-p.y)*dy)/(dx*dx+dy*dy||1))); return Math.hypot(p.x+t*dx-px,p.y+t*dy-py); }));
     const by=list.filter(f=>f.box[0]<px+400&&f.box[2]>px-400&&f.box[1]<py+400&&f.box[3]>py-400).map(f=>[far(f)-(f.a===want?300:0),f]).filter(q=>q[0]<130).sort((a,b)=>a[0]-b[0])[0]; hit=by&&by[1];
     if(hit) [lng,lat]=middle(hit,X,Y); }
-  return hit?{id:hit.i,address:nice(hit.a),sqft:hit.s,per:hit.r&&hit.r/10,ground:hit.q&&hit.q/10,exempt:!!hit.x,sold:hit.p?{price:hit.p,on:hit.d}:null,rings:hit.rings.map(r=>r.map(p=>toLngLat(X+p.x/4096,Y+p.y/4096))),lng,lat}:null;
+  return hit?{id:hit.i,address:nice(hit.a),sqft:hit.s,per:hit.r&&hit.r/10,ground:hit.q&&hit.q/10,exempt:!!hit.x,sold:hit.p?{price:hit.p,on:hit.d}:null,walk:hit.t?{score:hit.w,min:[...hit.t].map(c=>parseInt(c,36))}:null,
+    potential:hit.g!=null?{score:hit.g,parts:[...hit.h].map(c=>parseInt(c,36)),kind:hit.k,room:hit.y*100,use:hit.u,homes:hit.c}:null,skip:hit.z||'',rings:hit.rings.map(r=>r.map(p=>toLngLat(X+p.x/4096,Y+p.y/4096))),lng,lat}:null;
 }
 function middle(f,X,Y){                            // a point surely inside: halfway along the widest cut through the lot's center
   const y=(f.box[1]+f.box[3])/2+.37, xs=[]; f.rings.forEach(r=>{ for(let i=0,j=r.length-1;i<r.length;j=i++) if((r[i].y>y)!==(r[j].y>y)) xs.push((r[j].x-r[i].x)*(y-r[i].y)/(r[j].y-r[i].y)+r[i].x); });

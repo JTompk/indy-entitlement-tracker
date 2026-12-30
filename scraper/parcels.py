@@ -14,6 +14,7 @@ valid, they cover one parcel, and nothing on the form is marked confidential.
 
 The value layer has owner names, and the sale files have buyers and sellers. Neither is ever requested,
 read or stored. Run again every month or two; delete raw_* and the .zip files first to refresh them.
+If work_dir/indexes.json is there (scraper/indexes), its two indexes are attached to the lots and areas too.
 Needs: pmtiles, numpy, shapely.
 """
 import csv, gzip, io, json, math, os, re, statistics, sys, time, zipfile
@@ -186,7 +187,7 @@ def middle(r):
     return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 
 
-def areas(facts, sold, place):
+def areas(facts, sold, place, index):
     """Hexagons and neighborhoods."""
     from shapely import STRtree
     from shapely.geometry import Point, Polygon
@@ -209,13 +210,16 @@ def areas(facts, sold, place):
         return round(-86.158 + size * 1.5 * a / kx, 5), round(lat0 + size * math.sqrt(3) * (c + a / 2) / ky, 5)
     end = max(d for _, _, d, _ in sold)
     y, m = int(end[:4]), int(end[5:7])
+    lots_ix, blocks = index.get("lots", {}), index.get("blocks", [])
     one, two = f"{y - 1}-{m:02d}-31", f"{y - 2}-{m:02d}-31"    # the past 12 months, and the 12 before
     H = defaultdict(lambda: [0, 0, 0, 0, []])
     nb = [p for p in json.load(open(OUT.parent / "places.json")) if p["g"] == "Neighborhoods"]
     shapes = [Polygon([(q[1], q[0]) for q in r]).buffer(0) for p in nb for r in p["r"]]
     owner = [i for i, p in enumerate(nb) for _ in p["r"]]
     tree = STRtree(shapes)
-    N = [dict(land=0, total=0, sf=0, lots=0, av=[], now=[], was=[], ratio=[]) for _ in nb]
+    N = [dict(land=0, total=0, sf=0, lots=0, av=[], now=[], was=[], ratio=[], w=[], gs=0, ga=0, fit=0, open=0, people=0, near=0) for _ in nb]
+    HX = defaultdict(lambda: [[], 0, 0])                     # per hexagon: 15-minute scores, potential times acres, acres
+    counted = set()
 
     def home(x, y):
         pt = Point(x, y)
@@ -225,6 +229,22 @@ def areas(facts, sold, place):
         h, n = cell(x, y), home(x, y)
         where.setdefault(k, (h, n))
         av[k] = max(av.get(k, 0), own)
+        ix = lots_ix.get(f"{k}|{x:.6f}")
+        if ix and (x, y) not in counted:
+            counted.add((x, y))
+            ac = place[k][2] / 43560
+            HX[h][0].append(ix["w"])
+            for o in [HX[h]] + ([N[n]] if n is not None else []):
+                if "g" in ix:
+                    if o is HX[h]:
+                        o[1] += ix["g"] * ac; o[2] += ac
+                    else:
+                        o["gs"] += ix["g"] * ac; o["ga"] += ac
+                        if ix["k"] in "ep":
+                            o["open"] += ac
+                            o["fit"] += ix["c"] or 0
+            if n is not None:
+                N[n]["w"].append(ix["w"])
         if n is not None and own and cls in HOUSE:
             N[n]["av"].append(own)
         if total:
@@ -244,14 +264,24 @@ def areas(facts, sold, place):
             N[n]["now" if day > one else "was"].append(price)
             if day > one and av[k]:
                 N[n]["ratio"].append(price / av[k])
+    for x, y, people, score, full in blocks:
+        n = home(x, y)
+        if n is not None:
+            N[n]["people"] += people
+            N[n]["near"] += people * (full >= 8)
     med = lambda v, least=8: round(statistics.median(v)) if len(v) >= least else None
-    hexes = [[*corner(*h), round(t / sf, 1), round(l / sf, 2), med(p, 4), len(p), c] for h, (t, l, sf, c, p) in H.items() if sf > 60000]
+    ring = lambda h: [round(statistics.mean(HX[h][0])) if len(HX[h][0]) >= 3 else None, round(HX[h][1] / HX[h][2]) if HX[h][2] >= 2 else None]
+    hexes = [[*corner(*h), round(t / sf, 1), round(l / sf, 2), med(p, 4), len(p), c, *ring(h)] for h, (t, l, sf, c, p) in H.items() if sf > 60000]
     hoods = [{"n": p["n"], "r": round(o["total"] / o["sf"], 1), "q": round(o["land"] / o["sf"], 2), "p": med(o["now"]), "was": med(o["was"], 15) if len(o["now"]) >= 15 else None, "sold": len(o["now"]),
-              "av": med(o["av"]), "ratio": round(statistics.median(o["ratio"]), 2) if len(o["ratio"]) >= 15 else None, "total": round(o["total"]), "lots": o["lots"]}
+              "av": med(o["av"]), "ratio": round(statistics.median(o["ratio"]), 2) if len(o["ratio"]) >= 15 else None, "total": round(o["total"]), "lots": o["lots"],
+              "w": round(statistics.mean(o["w"])) if o["w"] else None, "g": round(o["gs"] / o["ga"]) if o["ga"] else None, "fit": o["fit"], "open": round(o["open"]),
+              "near": round(o["near"] / o["people"], 3) if o["people"] >= 200 else None}
              for p, o in zip(nb, N) if o["sf"]]
     county = [p for _, p, d, h in sold if h and d > one]
     before = [p for _, p, d, h in sold if h and two < d <= one]
-    json.dump({"through": end, "size": size, "hexes": hexes, "hoods": hoods, "county": {
+    people = sum(b[2] for b in blocks) or 1
+    json.dump({"walk": {"w": round(sum(b[2] * b[3] for b in blocks) / people), "near": round(sum(b[2] for b in blocks if b[4] >= 8) / people, 3), "all": round(sum(b[2] for b in blocks if b[4] == 10) / people, 3)},
+               "fit": sum(o["fit"] for o in N), "open": round(sum(o["open"] for o in N)), "through": end, "size": size, "hexes": hexes, "hoods": hoods, "county": {
         "p": med(county), "was": med(before), "sold": len(county), "total": sum(f[5] for f in facts),
         "r": round(sum(f[5] for f in facts) / sum(f[3] for f in facts if f[5]), 1), "q": round(sum(f[4] for f in facts) / sum(f[3] for f in facts if f[5]), 2)}},
         open(OUT.parent / "value_areas.json", "w"), separators=(",", ":"))
@@ -268,6 +298,7 @@ def main(work):
     for k, price, day, house in sold:
         if k not in last or day > last[k][1]:
             last[k] = (price, day)
+    index = json.load(open(f"{work}/indexes.json")) if os.path.exists(f"{work}/indexes.json") else {}
     lots, facts, place, rows, pile = [], [], {}, [], {}
     ground_at, spots, here = {}, defaultdict(list), defaultdict(list)
     for f in sorted(raw.glob("*.json"), key=lambda p: int(p.stem)):
@@ -285,7 +316,8 @@ def main(work):
                 props["p"], props["d"] = round(last[k][0]), int(last[k][1][:4]) * 100 + int(last[k][1][5:7])
             lots.append((polys, props))
             x, y = middle(polys[0][0])
-            place[k] = (x, y)
+            place[k] = (x, y, sf)
+            props.update({a: b for a, b in index.get("lots", {}).get(f"{k}|{x:.6f}", {}).items() if b is not None and a != "n"})
             spot = str(polys[0][0][:3]) + str(len(polys[0][0]))
             ground_at[spot] = sf
             if spot not in spots[k]:
@@ -317,7 +349,7 @@ def main(work):
         own = val.get(k, (0, 0, ""))
         facts.append((k, x, y, sf if first and total else 0, land if first else 0, total if first else 0, own[2], 0 if k in seen else own[1]))
         seen.add(k)
-    areas(facts, sold, place)
+    areas(facts, sold, place, index)
     n = 2 ** Z
     tiles = defaultdict(list)
     for polys, props in lots:
@@ -356,7 +388,7 @@ def main(work):
         w.finalize({"tile_type": TileType.MVT, "tile_compression": Compression.GZIP, "min_zoom": Z, "max_zoom": Z,
                     "min_lon_e7": lng(min(xs)), "max_lon_e7": lng(max(xs) + 1), "min_lat_e7": lat(max(ys) + 1), "max_lat_e7": lat(min(ys)),
                     "center_zoom": Z, "center_lon_e7": -861580000, "center_lat_e7": 397685000},
-                   {"attribution": "Lots: IndyGIS", "vector_layers": [{"id": "lots", "fields": {"i": "String", "a": "String", "s": "Number", "r": "Number", "q": "Number", "x": "Number", "p": "Number", "d": "Number"}}]})
+                   {"attribution": "Lots: IndyGIS", "vector_layers": [{"id": "lots", "fields": {"i": "String", "a": "String", "s": "Number", "r": "Number", "q": "Number", "x": "Number", "p": "Number", "d": "Number", "w": "Number", "t": "String", "g": "Number", "h": "String", "k": "String", "y": "Number", "u": "Number", "c": "Number", "z": "String"}}]})
     print(f"[lots] {len(lots):,} lots in {len(tiles):,} tiles, {OUT.stat().st_size / 1e6:.1f} MB")
 
 
