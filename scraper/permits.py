@@ -44,7 +44,7 @@ TYPES = [  # first match wins
 ]
 DROP = {"cancelled", "transferred", "void", "withdrawn", "denied"}
 STAGE = {"issued": "Issued", "permit amendment": "Issued", "closed": "Closed",
-         "ready to issue": "Ready to issue"}   # all else: In review
+         "ready to issue": "Ready to issue"}   # "Extension - 45" is an issued permit given more time; all else: In review
 WORDS = {"NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W", "STREET": "ST", "AVENUE": "AVE",
          "ROAD": "RD", "DRIVE": "DR", "LANE": "LN", "BOULEVARD": "BLVD", "COURT": "CT",
          "PLACE": "PL", "CIRCLE": "CIR", "PARKWAY": "PKWY", "TERRACE": "TER"}
@@ -262,13 +262,13 @@ def main():
         rows.sort(reverse=True)
         stages = defaultdict(int)
         for _, _, status, _ in rows:
-            stages[STAGE.get(status.lower(), "In review")] += 1
+            stages["Issued" if status.lower().startswith("extension") else STAGE.get(status.lower(), "In review")] += 1
         feats.append({"type": "Feature",
                       "geometry": {"type": "Point", "coordinates": [round(c[0], 6), round(c[1], 6)]},
                       "properties": {
                           "case": f"{key} // {kind}", "type": kind, "address": where[key].split(",")[0],
                           "year": int(rows[0][0][:4]), "meeting_date": rows[0][0], "board": None,
-                          "reads": reading(parcels.get(key), cases.get(key, {})),
+                          "reads": "demolition" if kind == "Demolition permits" else reading(parcels.get(key), cases.get(key, {})),
                           "lot": {"is": lot_words(parcels[key]), "building": int(parcels[key]["building"] or 0),
                                   "sqft": parcels[key]["sqft"] or None,
                                   **({"mapped": True} if parcels[key].get("footprint") else {})} if key in parcels else None,

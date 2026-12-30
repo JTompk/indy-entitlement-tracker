@@ -471,13 +471,13 @@ async function build(lat,lng,label){
     $('gPermits').textContent='n/a'; $('bLede').textContent='The permit records did not load just now. Try again in a moment.';
   }else{
     const since=permits.from&&permits.from>yearAgo?permits.from:yearAgo, sinceS=new Date(since+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
-    const n=places(built), issued=places(built.filter(b=>b.p.stages.Issued)), fresh=places(built.filter(b=>b.p.reads==='new')), old=places(built.filter(b=>b.p.reads==='existing')), linked=built.filter(b=>b.p.cases.length), rest=built.filter(b=>!b.p.cases.length);
+    const n=places(built), issued=places(built.filter(b=>b.p.stages.Issued)), fresh=places(built.filter(b=>b.p.reads==='new')), old=places(built.filter(b=>b.p.reads==='existing')), gone=places(built.filter(b=>b.p.reads==='demolition')), linked=built.filter(b=>b.p.cases.length), rest=built.filter(b=>!b.p.cases.length);
     const kinds=Object.keys(PERMIT_COLOR).map(t=>[t,built.filter(b=>b.p.type===t).length]).filter(k=>k[1]).sort((a,b)=>b[1]-a[1]).map(k=>k[1]+' '+kind(k[0]));
     $('gPermits').textContent=fmt(n); $('gPermitsL').textContent=(n===1?'address':'addresses')+' with building permits since '+sinceS;
     $('bLede').innerHTML=n
       ?'<b>'+fmt(n)+(n===1?' address':' addresses')+'</b> within a mile '+(n===1?'has':'have')+' a building permit on file since '+sinceS+': '+esc(kinds.join(', '))+'. '
         +(issued?'<b>'+fmt(issued)+'</b> '+(issued===1?'has':'have')+' at least one permit issued and still open. ':'')
-        +(fresh?'<b>'+fmt(fresh)+'</b> '+(fresh===1?'looks':'look')+' like new construction, on lots the city lists as vacant':'None look like new construction on a vacant lot')+(old?', and <b>'+fmt(old)+'</b> like work on existing buildings':'')+'. City records don\u2019t settle the rest.'
+        +(fresh?'<b>'+fmt(fresh)+'</b> '+(fresh===1?'looks':'look')+' like new construction, on lots the city lists as vacant':'None look like new construction on a vacant lot')+(old?', and <b>'+fmt(old)+'</b> like work on existing buildings':'')+(gone?', and <b>'+fmt(gone)+'</b> '+(gone===1?'is a demolition':'are demolitions'):'')+'. City records don\u2019t settle the rest.'
       :'No building permits are on file within a mile since '+sinceS+' among the types we track.';
     const SHOWP=10;
     $('bLinkedH').hidden=!linked.length; $('bLinked').innerHTML=linked.slice(0,SHOWP).map(permitItem).join('');

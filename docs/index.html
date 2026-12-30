@@ -347,7 +347,7 @@
   </div></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/protomaps-leaflet@5.1.0/dist/protomaps-leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const AGENDA_TYPES = ["Tax incentive","DMD contract","MDC Resolution","Historic (IHPC)","Rezoning","Variance / Special Exception",
   "Plat / Subdivision","Development Plan","Modification","Commitment / Covenant","Approval / Appeal","Other"];
@@ -375,14 +375,23 @@ function colorFor(p){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 const map = L.map('map').setView([39.7838,-86.1520],11);
-const streets = protomapsL.leafletLayer({
-  url: 'https://map.indyimby.com/data/indy.pmtiles',
-  flavor: 'light',
-  lang: 'en',
-  maxDataZoom: 15,
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://protomaps.com">Protomaps</a>'
-}).addTo(map);
+/* Streets are drawn by the graphics card (lib/flat.js). Browsers that can't do that get the older, slower drawing. */
+const CREDIT='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> // <a href="https://protomaps.com">Protomaps</a> // Lots: IndyGIS';
+map.attributionControl.addAttribution(CREDIT);
+let flat=null, slow=null, aerialOn=false;
+const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
+  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/protomaps-leaflet@5.1.0/dist/protomaps-leaflet.js'; document.head.appendChild(sc);
+  sc.onload=()=>{
+    const url='https://map.indyimby.com/data/indy.pmtiles';
+    slow={streets:protomapsL.leafletLayer({url,flavor:'light',lang:'en',maxDataZoom:15,maxZoom:19,attribution:''}),
+      photo:L.tileLayer('https://gis.indy.gov/server/rest/services/Imagery/IMAGE2026_SPRING_WebMercator/ImageServer/tile/{z}/{y}/{x}',{maxZoom:20,zIndex:0}),
+      names:protomapsL.leafletLayer({url,maxDataZoom:15,maxZoom:20,zIndex:2,paintRules:[],labelRules:protomapsL.labelRules(new Proxy({},{get:(o,k)=>/halo/.test(String(k))?'#232320':'#FBFBF8'}),'en'),attribution:''})};
+    drawGround(); done(); };
+}));
+function drawGround(){
+  if(flat) flat.photo(aerialOn);
+  else if(slow){ map[aerialOn?'removeLayer':'addLayer'](slow.streets); ['photo','names'].forEach(k=>map[aerialOn?'addLayer':'removeLayer'](slow[k])); }
+}
 
 let features = [], layerGroup = L.layerGroup().addTo(map);
 const state = { cats:new Set(), agendaTypes:new Set(), cityTypes:new Set(), permitTypes:new Set(), area:null, board:'', yearFrom:'12m', yearTo:'', q:'', view:'dots' };
@@ -786,7 +795,7 @@ const heat = (function(){
   });
   map.on('mouseout',()=>{ const el=box.querySelector('.here'); if(el) el.textContent=HINT; });
   map.on('click',e=>{
-    if(!pts||!cur) return;
+    if(!pts||!cur||map.getZoom()>=16) return;   // up close, a tap picks the lot
     const seen=near(e.latlng,cur.r), by=new Map();
     seen.forEach(p=>{ const k=p.group==='permit'?CAT[catOf(p)].name:p.type, t=by.get(k)||{n:0,p}; t.n++; by.set(k,t); });
     const rows=[...by].sort((a,b)=>b[1].n-a[1].n).map(([t,o])=>
@@ -864,8 +873,10 @@ map.on('popupopen', async e=>{
 // New building or work on an old one? The permit list doesn't say, so this reads
 // it from the lot (scraper/permits.py): a reading, and worded as one.
 const READS = {new:'Likely a new building', existing:'Likely work on an existing building', unclear:'New or existing: not clear from city records'};
+const demoStage = p => p.stages['In review'] ? 'Demolition under review' : p.stages.Issued||p.stages['Ready to issue'] ? 'Demolition permitted' : 'Demolition permit closed out';
 function lotLine(p){
   const l=p.lot; if(!l) return '';
+  if(p.reads==='demolition') return l.is ? 'City records list '+l.is+' on this lot'+(l.building?', the building assessed at $'+l.building.toLocaleString('en-US'):'')+'.' : '';
   if(p.reads==='new') return 'The city lists this as '+(l.is||'vacant land')+' and maps no building here.';
   const worth = l.building ? 'assessed at $'+l.building.toLocaleString('en-US') : '';
   if(p.reads==='existing') return 'City records show '+(l.is||'a building')+' here'+(worth?', the building '+worth:'')+'.';
@@ -883,11 +894,11 @@ function permitPopup(p, ll){
   return `<div class="pop permit">
     <span class="badge" style="background:${colorFor(p)};margin-left:0">${esc(p.type.replace(' permits',''))} permit${p.count===1?'':'s'}</span>
     <div class="addr">${esc(addr)}</div>
-    <div class="reads">${READS[p.reads]||READS.unclear}</div>
+    <div class="reads">${p.reads==='demolition'?demoStage(p):READS[p.reads]||READS.unclear}</div>
     <div class="summary">${esc(lotLine(p))}</div>
     <table>
       ${p.count>1?`<tr><td>${p.count} permits</td><td>${stages}</td></tr>`:''}
-      ${p.permits.slice(0,3).map(([d,n,s])=>`<tr><td>${esc(s)}<br><span class="filed">filed ${day(d)}</span></td><td>${esc(n)}</td></tr>`).join('')}
+      ${p.permits.slice(0,3).map(([d,n,s])=>`<tr><td>${/^extension/i.test(s)?'Issued, time extended':esc(s)}<br><span class="filed">filed ${day(d)}</span></td><td>${esc(n)}</td></tr>`).join('')}
       ${p.count>3?`<tr><td colspan="2" style="text-align:left">and ${p.count-3} earlier</td></tr>`:''}
       ${lotSize(p.lot)?`<tr><td>Lot size</td><td>${lotSize(p.lot)}</td></tr>`:''}
     </table>
@@ -1054,13 +1065,10 @@ function drawLabels(list){
 }
 
 /* ---------- aerial photos: the city's own, spring 2026 ---------- */
-const aerial = L.tileLayer('https://gis.indy.gov/server/rest/services/Imagery/IMAGE2026_SPRING_WebMercator/ImageServer/tile/{z}/{y}/{x}',
-  {maxZoom:20, zIndex:0, attribution:'Aerials: City of Indianapolis, spring 2026'});
-const names = protomapsL.leafletLayer({url:'https://map.indyimby.com/data/indy.pmtiles', maxDataZoom:15, maxZoom:20, zIndex:2,
-  paintRules:[], labelRules:protomapsL.labelRules(new Proxy({},{get:(o,k)=>/halo/.test(String(k))?'#232320':'#FBFBF8'}),'en'), attribution:''});
+const PHOTO='Aerials: City of Indianapolis, spring 2026';
 function setAerial(on){
   state.aerial=on;
-  if(on){ map.removeLayer(streets); aerial.addTo(map); names.addTo(map); } else { map.removeLayer(aerial); map.removeLayer(names); streets.addTo(map); }
+  aerialOn=on; drawGround(); map.attributionControl[on?'addAttribution':'removeAttribution'](PHOTO);
   btnAerial.setAttribute('aria-pressed',on); syncURL();
 }
 let btnAerial, btnNames;
@@ -1069,6 +1077,9 @@ btns.onAdd = ()=>{
   const d=L.DomUtil.create('div','mapbtns'); L.DomEvent.disableClickPropagation(d);
   btnAerial=L.DomUtil.create('button','',d); btnAerial.type='button'; btnAerial.textContent='Aerial photo'; btnAerial.setAttribute('aria-pressed',false);
   btnNames=L.DomUtil.create('button','',d); btnNames.type='button'; btnNames.textContent='Names'; btnNames.title='Show project names when zoomed in'; btnNames.setAttribute('aria-pressed',labelsOn);
+  const btnLots=L.DomUtil.create('button','',d); btnLots.type='button'; btnLots.textContent='Lots'; btnLots.title='Show lot lines when zoomed in'; btnLots.setAttribute('aria-pressed',true);
+  btnLots.addEventListener('click',()=>{ const on=btnLots.getAttribute('aria-pressed')!=='true'; btnLots.setAttribute('aria-pressed',on); if(flat) flat.lines(on); if(on&&map.getZoom()<LOT_ZOOM) map.setZoom(17); });
+  ground.then(()=>{ btnLots.hidden=!flat; });
   btnAerial.addEventListener('click',()=>setAerial(!state.aerial));
   btnNames.addEventListener('click',()=>{
     labelsOn=!labelsOn; btnNames.setAttribute('aria-pressed',labelsOn);
@@ -1078,6 +1089,31 @@ btns.onAdd = ()=>{
   return d;
 };
 if(!window.__embed) btns.addTo(map);
+
+/* ---------- select a lot: tap the ground when zoomed in, or arrive with ?lot=lat,lng ---------- */
+const LOT_ZOOM=16; let lotShape=null, lotTurn=0, lotKey='';
+map.createPane('lot').style.zIndex=395;
+async function selectLot(la, ln, address){
+  const me=++lotTurn, m=await import('/lib/lots.js'), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
+  clearLot(); if(!lot) return;
+  const shape=r=>{ if(lotShape) map.removeLayer(lotShape); lotShape=L.polygon(r.map(q=>q.map(([x,y])=>[y,x])),{pane:'lot',color:'#232320',weight:2.6,fillColor:'#FAD980',fillOpacity:.45,interactive:false}).addTo(map); };
+  shape(lot.rings); lotKey=lot.lat.toFixed(6)+','+lot.lng.toFixed(6);
+  const here=()=>features.filter(f=>f.properties.group!=='city').filter(f=>{ const [x,y]=f.geometry.coordinates; return Math.hypot((x-lot.lng)*280600,(y-lot.lat)*364600)<Math.max(60,Math.sqrt(lot.sqft||4000)*.62); });
+  const html=f=>{ const cell=(k,v)=>v?'<tr><td>'+k+'</td><td>'+v+'</td></tr>':'', usd=v=>v?'$'+v.toLocaleString('en-US'):'', q='at='+lot.lat.toFixed(5)+','+lot.lng.toFixed(5)+(lot.address?'&label='+encodeURIComponent(lot.address):''), seen=new Set(), list=f?here().sort((a,b)=>dayOf(a.properties)<dayOf(b.properties)?1:-1).filter(x=>{ const k=x.properties.case; return !seen.has(k)&&seen.add(k); }).slice(0,4):[];
+    return '<div class="pop"><div class="addr" style="margin-top:0">'+esc(lot.address||'No street address')+'</div><div class="summary">'+(f?esc(f.use||''):'Looking up the city’s record…')+'</div><table>'+cell('Lot size',m.size(lot.sqft))+(f?cell('Zoning',esc(f.zoning))+cell('Land, assessed',usd(f.land))+cell('Building, assessed',usd(f.building)):'')+cell('Parcel number',esc(lot.id))+'</table>'
+      +(f&&f.failed?'<div class="summary">The city’s records aren’t answering. Try again in a minute.</div>':'')
+      +(list.length?'<div class="summary">Filed here: '+list.map(x=>{ const p=x.properties; return p.group==='permit'?esc(projectTitle(p)):'<a href="?case='+encodeURIComponent(p.case)+'">'+esc(p.case)+'</a>'; }).join(', ')+'</div>':'')
+      +'<div class="acts"><a href="/build?'+q+'">What this lot allows</a><a href="/report?'+q+'">Report for this mile</a><a href="/3d#map='+Math.max(16.6,Math.min(18,map.getZoom()-1)).toFixed(2)+'/'+lot.lat.toFixed(5)+'/'+lot.lng.toFixed(5)+'/-24/56">See it in 3D</a></div></div>'; };
+  const pop=lotPopup=L.popup({...POPUP}).setLatLng([Math.max(...lot.rings[0].map(p=>p[1])),lot.lng]).setContent(html(null)).openOn(map);
+  pop.on('remove',()=>{ if(lotPopup===pop) clearLot(); });
+  const f=await m.lotFacts(lot); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
+}
+let lotPopup=null;
+function clearLot(){ lotPopup=null; lotKey=''; if(lotShape){ map.removeLayer(lotShape); lotShape=null; } }
+if(!window.__embed){
+  map.on('click',e=>{ if(state.view==='heat'&&map.getZoom()<LOT_ZOOM||map.getZoom()<LOT_ZOOM) return; selectLot(e.latlng.lat,e.latlng.lng); });
+  const at=(urlq.get('lot')||'').split(',').map(Number); if(at.length===2&&at.every(isFinite)&&at[0]){ if(!hasView) map.setView(at,18,{animate:false}); selectLot(at[0],at[1]); }
+}
 
 /* ---------- focus on one neighborhood, council district or township ---------- */
 let areaLayer=null;
@@ -1147,7 +1183,7 @@ function viewURL(){
   const u=new URL(location.origin+location.pathname), set=(k,v)=>{ if(v) u.searchParams.set(k,v); };
   if(state.week) set('week',urlq.get('week'));
   if(showAt.q) new URLSearchParams(showAt.q).forEach((v,k)=>set(k,v));
-  set('case',openCase);
+  set('case',openCase); set('lot',lotKey);
   const cats=CATS.map(c=>c.k).filter(k=>state.cats.has(k)).join(','), usual=CATS.filter(c=>c.on).map(c=>c.k).join(',');
   if(cats!==usual) u.searchParams.set('show',cats);
   set('view',state.view==='heat'&&'heat'); set('base',state.aerial&&'aerial'); set('area',state.area&&state.area.name);

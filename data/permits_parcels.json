@@ -35350,5 +35350,62 @@
   "land": 5602900.0,
   "building": 8148000.0,
   "sqft": 1224297
+ },
+ "2949 GRINNELL LN": {
+  "parcel": "6009175",
+  "use": "CONDO PLATTED-550",
+  "land": 14300.0,
+  "building": 128700.0,
+  "sqft": 1200
+ },
+ "434 N OAKLAND AVE": {
+  "parcel": "1073497",
+  "use": "RES TWO FAMILY PLATTED LOT-520",
+  "land": 6900.0,
+  "building": 36500.0,
+  "sqft": 4453
+ },
+ "546 E 38TH ST": {
+  "parcel": "8017292",
+  "use": "COMM - APT 4 - 19 UNITS-401",
+  "land": 26100.0,
+  "building": 377500.0,
+  "sqft": 10513
+ },
+ "8140 SHOREWALK DR": {
+  "parcel": "4024602",
+  "use": "CONDO PLATTED-550",
+  "land": 15000.0,
+  "building": 143000.0,
+  "sqft": 327
+ },
+ "8150 SHOREWALK DR": {
+  "parcel": "4024620",
+  "use": "CONDO PLATTED-550",
+  "land": 15000.0,
+  "building": 143000.0,
+  "sqft": 277
+ },
+ "2209 GREENTREE ST": {
+  "parcel": "5024065",
+  "use": "COM VAC SUPPORT LAND FOR ANOTHER PARCEL-409",
+  "land": 98900.0,
+  "building": 0.0,
+  "sqft": 73370,
+  "footprint": true
+ },
+ "7716 CARLTON ARMS RD": {
+  "parcel": "4001845",
+  "use": "COM - APT 40 OR MORE UNITS-403",
+  "land": 7812700.0,
+  "building": 65156400.0,
+  "sqft": 3596310
+ },
+ "7728 CARLTON ARMS DR": {
+  "parcel": "4001845",
+  "use": "COM - APT 40 OR MORE UNITS-403",
+  "land": 7812700.0,
+  "building": 65156400.0,
+  "sqft": 3596310
  }
 }
