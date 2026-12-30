@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """
-Lot outlines for both maps -> docs/data/lots.pmtiles
+Lots and property values for both maps:
 
-Downloads every parcel outline from the city's open data (OpenData Boundaries,
-layer 3), keeping the parcel number, address and lot size only: the layer has no
-owner names. Zoom 15 only; the maps enlarge it.
+  docs/data/lots.pmtiles       every lot's outline, address, size, assessed value and last sale
+  docs/data/value_areas.json   the same, summed by hexagon (a third of a mile across) and by neighborhood
 
     python3 scraper/parcels.py work_dir
 
-Run again when the lots look out of date, once or twice a year. Needs: pmtiles, numpy.
+Outlines: city open data (OpenData Boundaries, layer 3). Assessed values: the city's parcel layer
+(MapIndyProperty, layer 10). Sale prices: Indiana's sales disclosure forms, published by STATS Indiana
+(stats.indiana.edu/topic/sdf.asp, refreshed every Friday). Sales count only if the assessor marked them
+valid, they cover one parcel, and nothing on the form is marked confidential.
+
+The value layer has owner names, and the sale files have buyers and sellers. Neither is ever requested,
+read or stored. Run again every month or two; delete raw_* and the .zip files first to refresh them.
+Needs: pmtiles, numpy, shapely.
 """
-import gzip, json, math, os, sys, time
+import csv, gzip, io, json, math, os, re, statistics, sys, time, zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -44,6 +50,87 @@ def download(raw):
                 time.sleep(5 * (t + 1))
     with ThreadPoolExecutor(3) as pool:
         list(pool.map(part, range(0, len(ids), 1000)))
+
+
+VAL = "https://gis.indy.gov/server/rest/services/MapIndy/MapIndyProperty/MapServer/10/query"
+SDF = "https://www.stats.indiana.edu/sdfdata/SDF_%d.zip"
+HOUSE = {"510", "511"}
+digits = lambda v: re.sub(r"\D", "", v or "")
+
+
+def values(raw):
+    """parcel number -> land, total, class; and state parcel number -> parcel number"""
+    os.makedirs(raw, exist_ok=True)
+    ids = sorted(requests.get(VAL, params={"where": "1=1", "returnIdsOnly": "true", "f": "json"}, timeout=120).json()["objectIds"])
+
+    def part(i):
+        f = f"{raw}/{i}.json"
+        if os.path.exists(f):
+            return
+        for t in range(6):
+            try:
+                r = requests.post(VAL, timeout=120, data={
+                    "where": f"OBJECTID>={ids[i]} AND OBJECTID<={ids[min(i + 999, len(ids) - 1)]}", "returnGeometry": "false", "f": "json",
+                    "outFields": "PARCEL_C,STATEPARCELNUMBER,PROPERTY_SUB_CLASS,ASSESSORYEAR_LANDTOTAL,ASSESSORYEAR_TOTALAV"})
+                json.dump([q["attributes"] for q in r.json()["features"]], open(f, "w"))
+                return
+            except (requests.RequestException, KeyError, ValueError):
+                time.sleep(5 * (t + 1))
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(part, range(0, len(ids), 1000)))
+    val, state = {}, {}
+    for f in Path(raw).glob("*.json"):
+        for a in json.load(open(f)):
+            k = a["PARCEL_C"]
+            if k not in val or (a["ASSESSORYEAR_TOTALAV"] or 0) > val[k][1]:
+                val[k] = (a["ASSESSORYEAR_LANDTOTAL"] or 0, a["ASSESSORYEAR_TOTALAV"] or 0, str(a["PROPERTY_SUB_CLASS"] or ""))
+            state[digits(a["STATEPARCELNUMBER"])] = k
+    return val, state
+
+
+def sales(work, val, state, years):
+    """[(parcel, price, date, is a house)] from the state's files. Reads named columns only, never the people."""
+    csv.field_size_limit(10 ** 9)
+    out = []
+    for y in years:
+        z = Path(work) / f"SDF_{y}.zip"
+        if not z.exists():
+            r = requests.get(SDF % y, timeout=600)
+            if r.status_code != 200:
+                continue
+            z.write_bytes(r.content)
+        with zipfile.ZipFile(z) as zf:
+            def rows(name):
+                raw = zf.open(name)
+                head = raw.read(4)
+                raw.close()
+                enc = "utf-16" if head[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-16-le" if head[1:2] == b"\0" else "utf-8-sig"
+                return csv.DictReader(io.TextIOWrapper(zf.open(name), encoding=enc, errors="replace", newline=""), delimiter="\t")
+            good = {}
+            for r in rows("SALEDISC.txt"):
+                if (r["County_ID"] or "").strip() != "49" or r["P2_16_Valid_Trending"] != "Y" or (r["C9_Num_Parcels"] or "1").strip() not in ("1", ""):
+                    continue
+                if "Y" in (r["D_Confidential_Use"], r["F_Confidential_Use"], r["G_Confidential_Finance"], r["B6_Partial_Interest"], r["G4_Portfolio_Sale"], r["C1_Sheriff_Sale"]):
+                    continue
+                cents = int(digits(r["E1_Sales_Price"]) or 0) or int(digits(r["G1_Sales_Price"]) or 0)
+                day = (r["C7_Conveyance_Date"] or "")[:10]
+                if cents >= 500000 and "2020" < day[:4] <= str(max(years)):
+                    good[r["SDF_ID"]] = (cents / 100, day)
+            lots = defaultdict(list)
+            for r in rows("SALEPARCEL.txt"):
+                if r["SDF_ID"] in good:
+                    lots[r["SDF_ID"]].append((digits(r["P2_1_Parcel_Num_Verified"] or r["A1_Parcel_Number"]), (r["P2_6_Prop_Class_Code"] or "").strip()))
+            for i, p in lots.items():
+                if len(p) != 1:
+                    continue
+                k = state.get(p[0][0]) or (p[0][0] if p[0][0] in val else None)
+                if not k or k not in val:
+                    continue
+                price, av = good[i][0], val[k][1]
+                if av > 20000 and price > av * 8:            # several properties written on one form, or a slip of the pen
+                    continue
+                out.append((k, price, good[i][1], p[0][1] in HOUSE))
+    return out
 
 
 def vi(n):
@@ -87,10 +174,102 @@ def clip(pts, lo, hi, ax):
     return pts
 
 
+def ground(r):
+    """square feet inside a ring of longitude, latitude"""
+    ky = 111132.0 * 3.28084
+    kx = 111320.0 * math.cos(math.radians(r[0][1])) * 3.28084
+    return abs(sum((a[0] - r[0][0]) * (b[1] - r[0][1]) - (b[0] - r[0][0]) * (a[1] - r[0][1]) for a, b in zip(r, r[1:] + r[:1])) / 2) * kx * ky
+
+
+def middle(r):
+    xs, ys = [p[0] for p in r], [p[1] for p in r]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+
+def areas(facts, sold, place):
+    """Hexagons and neighborhoods."""
+    from shapely import STRtree
+    from shapely.geometry import Point, Polygon
+    lat0, size = 39.77, 320.0                                # metres, center to corner
+    kx, ky = 111320.0 * math.cos(math.radians(lat0)), 111132.0
+
+    def cell(x, y):
+        X, Y = (x + 86.158) * kx, (y - lat0) * ky
+        q, r = 2 / 3 * X / size, (-X / 3 + math.sqrt(3) / 3 * Y) / size
+        a, c = round(q), round(r)
+        b = round(-q - r)
+        da, dc, db = abs(a - q), abs(c - r), abs(b + q + r)
+        if da > dc and da > db:
+            a = -b - c
+        elif dc > db:
+            c = -a - b
+        return a, c
+
+    def corner(a, c):
+        return round(-86.158 + size * 1.5 * a / kx, 5), round(lat0 + size * math.sqrt(3) * (c + a / 2) / ky, 5)
+    end = max(d for _, _, d, _ in sold)
+    y, m = int(end[:4]), int(end[5:7])
+    one, two = f"{y - 1}-{m:02d}-31", f"{y - 2}-{m:02d}-31"    # the past 12 months, and the 12 before
+    H = defaultdict(lambda: [0, 0, 0, 0, []])
+    nb = [p for p in json.load(open(OUT.parent / "places.json")) if p["g"] == "Neighborhoods"]
+    shapes = [Polygon([(q[1], q[0]) for q in r]).buffer(0) for p in nb for r in p["r"]]
+    owner = [i for i, p in enumerate(nb) for _ in p["r"]]
+    tree = STRtree(shapes)
+    N = [dict(land=0, total=0, sf=0, lots=0, av=[], now=[], was=[], ratio=[]) for _ in nb]
+
+    def home(x, y):
+        pt = Point(x, y)
+        return next((owner[i] for i in tree.query(pt) if shapes[i].contains(pt)), None)
+    where, av = {}, {}
+    for k, x, y, sf, land, total, cls, own in facts:
+        h, n = cell(x, y), home(x, y)
+        where.setdefault(k, (h, n))
+        av[k] = max(av.get(k, 0), own)
+        if n is not None and own and cls in HOUSE:
+            N[n]["av"].append(own)
+        if total:
+            q = H[h]
+            q[0] += total; q[1] += land; q[2] += sf; q[3] += 1
+            if n is not None:
+                o = N[n]
+                o["total"] += total; o["land"] += land; o["sf"] += sf; o["lots"] += 1
+    for k, price, day, house in sold:
+        if not house or k not in where:
+            continue
+        h, n = where[k]
+        H[h][4].append(price)                                # a hexagon has few sales, so it uses every year we have
+        if day <= two:
+            continue
+        if n is not None:
+            N[n]["now" if day > one else "was"].append(price)
+            if day > one and av[k]:
+                N[n]["ratio"].append(price / av[k])
+    med = lambda v, least=8: round(statistics.median(v)) if len(v) >= least else None
+    hexes = [[*corner(*h), round(t / sf, 1), round(l / sf, 2), med(p, 4), len(p), c] for h, (t, l, sf, c, p) in H.items() if sf > 60000]
+    hoods = [{"n": p["n"], "r": round(o["total"] / o["sf"], 1), "q": round(o["land"] / o["sf"], 2), "p": med(o["now"]), "was": med(o["was"], 15) if len(o["now"]) >= 15 else None, "sold": len(o["now"]),
+              "av": med(o["av"]), "ratio": round(statistics.median(o["ratio"]), 2) if len(o["ratio"]) >= 15 else None, "total": round(o["total"]), "lots": o["lots"]}
+             for p, o in zip(nb, N) if o["sf"]]
+    county = [p for _, p, d, h in sold if h and d > one]
+    before = [p for _, p, d, h in sold if h and two < d <= one]
+    json.dump({"through": end, "size": size, "hexes": hexes, "hoods": hoods, "county": {
+        "p": med(county), "was": med(before), "sold": len(county), "total": sum(f[5] for f in facts),
+        "r": round(sum(f[5] for f in facts) / sum(f[3] for f in facts if f[5]), 1), "q": round(sum(f[4] for f in facts) / sum(f[3] for f in facts if f[5]), 2)}},
+        open(OUT.parent / "value_areas.json", "w"), separators=(",", ":"))
+    print(f"[values] {len(sold):,} sales through {end}; {len(hexes):,} hexagons, {len(hoods)} neighborhoods")
+
+
 def main(work):
     raw = Path(work) / "raw"
     download(raw)
-    lots = []
+    val, state = values(f"{work}/raw_values")
+    year = time.localtime().tm_year
+    sold = sales(work, val, state, range(year - 2, year + 1))
+    last = {}
+    for k, price, day, house in sold:
+        if k not in last or day > last[k][1]:
+            last[k] = (price, day)
+    lots, facts, place, rows, pile = [], [], {}, [], {}
+    ground_at, spots, here = {}, defaultdict(list), defaultdict(list)
     for f in sorted(raw.glob("*.json"), key=lambda p: int(p.stem)):
         for q in json.load(open(f)):
             g, a = q.get("geometry"), q["properties"]
@@ -98,7 +277,47 @@ def main(work):
                 continue
             polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
             addr = " ".join(str(v).strip() for v in (a["STNUMBER"], a["PRE_DIR"], a["FULL_STNAME"]) if v and str(v).strip() not in ("", "0"))
-            lots.append((polys, {"i": str(a["PARCEL_C"]), "a": addr, "s": int(a["ESTSQFT"] or 0)}))
+            k = str(a["PARCEL_C"])
+            props = {"i": k, "a": addr, "s": int(a["ESTSQFT"] or 0)}
+            sf = sum(ground(r) * (1 if j == 0 else -1) for p in polys for j, r in enumerate(p))
+            land, total, cls = val.get(k, (0, 0, ""))
+            if k in last:
+                props["p"], props["d"] = round(last[k][0]), int(last[k][1][:4]) * 100 + int(last[k][1][5:7])
+            lots.append((polys, props))
+            x, y = middle(polys[0][0])
+            place[k] = (x, y)
+            spot = str(polys[0][0][:3]) + str(len(polys[0][0]))
+            ground_at[spot] = sf
+            if spot not in spots[k]:
+                spots[k].append(spot)
+                here[spot].append(k)
+            rows.append((k, spot, x, y))
+    # Condos are filed on top of each other: one piece of ground, many parcels. Some parcels have several pieces.
+    # So each parcel's value is spread over its pieces, and each piece adds up its parcels. Public, school and
+    # church property (classes 600 to 699) isn't taxed, and its assessments are rough, so it is left out.
+    free = lambda k: val.get(k, (0, 0, ""))[2].startswith("6")
+    pile = {}
+    for spot, ks in here.items():
+        land = total = 0
+        for k in ks:
+            if not free(k):
+                share = ground_at[spot] / (sum(ground_at[q] for q in spots[k]) or 1)
+                land += val.get(k, (0, 0, ""))[0] * share
+                total += val.get(k, (0, 0, ""))[1] * share
+        pile[spot] = (land, total)
+    done, seen = set(), set()
+    for (k, spot, x, y), (_, props) in zip(rows, lots):
+        sf, (land, total) = ground_at[spot], pile[spot]
+        if free(k):
+            props["x"] = 1
+        elif total and sf > 50:                              # tenths of a dollar per square foot of ground
+            props["r"], props["q"] = round(total / sf * 10), round(land / sf * 10)
+        first = spot not in done
+        done.add(spot)
+        own = val.get(k, (0, 0, ""))
+        facts.append((k, x, y, sf if first and total else 0, land if first else 0, total if first else 0, own[2], 0 if k in seen else own[1]))
+        seen.add(k)
+    areas(facts, sold, place)
     n = 2 ** Z
     tiles = defaultdict(list)
     for polys, props in lots:
@@ -137,7 +356,7 @@ def main(work):
         w.finalize({"tile_type": TileType.MVT, "tile_compression": Compression.GZIP, "min_zoom": Z, "max_zoom": Z,
                     "min_lon_e7": lng(min(xs)), "max_lon_e7": lng(max(xs) + 1), "min_lat_e7": lat(max(ys) + 1), "max_lat_e7": lat(min(ys)),
                     "center_zoom": Z, "center_lon_e7": -861580000, "center_lat_e7": 397685000},
-                   {"attribution": "Lots: IndyGIS", "vector_layers": [{"id": "lots", "fields": {"i": "String", "a": "String", "s": "Number"}}]})
+                   {"attribution": "Lots: IndyGIS", "vector_layers": [{"id": "lots", "fields": {"i": "String", "a": "String", "s": "Number", "r": "Number", "q": "Number", "x": "Number", "p": "Number", "d": "Number"}}]})
     print(f"[lots] {len(lots):,} lots in {len(tiles):,} tiles, {OUT.stat().st_size / 1e6:.1f} MB")
 
 

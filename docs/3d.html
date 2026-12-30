@@ -78,18 +78,48 @@
   #nav .wide{grid-column:1/-1;font-size:13.5px}
   #busy{position:absolute;z-index:5;left:calc(50% + 192px);bottom:16px;transform:translateX(-50%);font-size:13.5px;padding:7px 13px;background:var(--paper);border:1px solid var(--ink)}
   #grab{display:none}
+  .pair{display:flex;gap:14px;align-items:center;margin-top:8px}.pair .seg{flex:1;margin:0}
+  #legend{position:absolute;z-index:5;left:398px;bottom:44px;width:214px;background:var(--paper);border:1px solid var(--ink);padding:8px 0;font-size:14px}
+  #legend button{display:grid;grid-template-columns:20px 1fr auto;gap:9px;align-items:center;width:100%;min-height:32px;padding:3px 13px;border:0;background:none;color:var(--ink);text-align:left;font-weight:400}
+  #legend button:hover{background:var(--accent-tint)}
+  #legend button em{font-style:normal;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  #legend button[aria-pressed=false]{color:var(--ink-soft);text-decoration:line-through}#legend button[aria-pressed=false] :is(svg,i){opacity:.28}
+  #legend i{width:13px;height:13px;border-radius:50%;margin-left:3px}
+  #legend svg{width:19px;height:19px;display:block}
+  #ramp{padding:5px 13px 4px;line-height:1.4}#legend button+#ramp,#keys:not(:empty)+#ramp{border-top:1px solid var(--hairline);margin-top:6px;padding-top:10px}
+  #ramp b{display:block;font-weight:600}#ramp .cells{display:flex;margin-top:7px}#ramp .cells i{flex:1;height:12px;border-radius:0;margin:0}
+  #ramp .cuts{display:flex;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:2px}#ramp .cuts span{flex:1;text-align:right;transform:translateX(50%)}#ramp .cuts span:last-child{visibility:hidden}
+  #ramp .note{font-size:12.5px;color:var(--ink-soft);margin-top:5px}#ramp .under{margin-top:5px;min-height:20px;font-weight:500}
+  .act{border:0;min-height:0;padding:0;background:none;font:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}.act:hover{background:var(--accent)}
+  .fits{list-style:none;padding:0;margin-top:8px!important;border-top:1px solid var(--hairline)}.fits li{padding:0!important}
+  .fits button{display:grid;grid-template-columns:15px 1fr;gap:0 10px;width:100%;min-height:0;padding:8px 6px;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;font-weight:400;font-size:14.5px;line-height:1.4;color:var(--ink)}
+  .fits button::before{content:'';width:13px;height:13px;border:1.5px solid var(--ink);border-radius:50%;margin-top:3px}
+  .fits button[aria-pressed=true]{background:var(--accent-tint);color:var(--ink)}.fits button[aria-pressed=true]::before{background:var(--ink);box-shadow:inset 0 0 0 2.5px var(--accent-tint)}
+  .fits span{grid-column:2;color:var(--ink-soft);font-size:13.5px}
+  .d dl{margin-top:4px;font-size:14.5px;line-height:1.45}.d dt{font-weight:600;font-size:13.5px;margin-top:9px}.d dd{margin:0}
+  .d details{border-top:1px solid var(--hairline);margin-top:12px}.d details+details{margin-top:0}.d details:last-of-type{border-bottom:1px solid var(--hairline)}
+  .d summary{padding:9px 0;font-weight:600;font-size:14.5px;cursor:pointer}.d details>:not(summary){margin:0 0 11px}
+  .shot{margin:14px 0 0}.shot img{display:block;width:100%;height:auto;max-height:400px;object-fit:cover;object-position:50% 30%;background:var(--hairline)}.shot figcaption{font-size:12.5px;color:var(--ink-soft);line-height:1.4;margin-top:5px}
+  #pop{border:1px solid var(--ink);padding:0;margin:auto;width:min(1080px,94vw);height:min(860px,90vh);max-width:none;max-height:none;background:var(--paper);color:var(--ink)}
+  #pop[open]{display:flex;flex-direction:column}#pop::backdrop{background:rgba(35,35,32,.42)}
+  #pop header{display:flex;align-items:center;gap:16px;padding:9px 10px 9px 20px;border-bottom:1px solid var(--ink)}#pop h2{font-size:16px;font-weight:600;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #pop header a{color:var(--ink);font-size:14px;white-space:nowrap;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
+  #pop iframe{flex:1;border:0;width:100%;background:var(--paper)}
   .sorry{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(420px,86%);background:var(--paper);border:1px solid var(--ink);padding:20px 22px;font-size:15px;line-height:1.55}
   .sorry b{display:block;font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:500;margin-bottom:4px}
   .sorry a{color:var(--ink)}
+  #legendBtn{display:none}
   @media(max-width:760px){
+    #legendBtn{display:block}
     #map{inset:var(--tb) 0 118px 0}
     #side{inset:auto 0 0 0;width:auto;height:118px;border:0;border-top:1px solid var(--ink)}
-    #side.half{height:56vh} body.half #map{bottom:56vh} body.half :is(#nav,#busy){display:none}
+    #side.half{height:56vh} body.half #map{bottom:56vh} body.half :is(#nav,#busy,#legend){display:none}
     #link{margin-right:96px} #nav .wide{display:none}
     #grab{display:block;position:absolute;right:12px;top:14px;z-index:2;min-height:36px}
     .top{padding:16px 16px 12px}.top h1{font-size:21px}.count,.foot,.bar,.list button{padding-left:16px;padding-right:16px}.d{padding:14px 16px 24px}
     #side:not(.half) .top :is(.find,.row,.say){display:none}
     input[type=search],select{font-size:16px}
+    #legend{left:10px;bottom:158px;width:196px} #legend:not(.up){display:none} #pop{width:100vw;height:100dvh;border:0} #pop header{padding-left:14px}
     #bar{left:10px;top:calc(var(--tb) + 10px)} #nav{right:10px;bottom:158px} #busy{left:50%;bottom:130px}
   }
 
@@ -125,10 +155,11 @@
   <div class="view" id="vList" style="display:contents">
     <div class="top">
       <h1>Indy in 3D <span class="beta">Beta</span></h1>
-      <div class="seg" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true">Major projects</button><button type="button" role="tab" id="tabF" aria-selected="false">Filings and permits</button></div>
+      <div class="seg" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true">Projects</button><button type="button" role="tab" id="tabF" aria-selected="false">Filings</button><button type="button" role="tab" id="tabV" aria-selected="false">Property value</button></div>
       <form class="find" id="find" role="search"><input type="search" id="q" placeholder="Search a project or address" aria-label="Search a project or address"><button>Go</button></form>
       <div class="say" id="say" role="status"></div>
       <div class="row"><select id="stage" aria-label="Stage"></select><select id="sort" aria-label="Sort by"></select></div>
+      <div class="pair" id="valueBar" hidden><div class="seg" role="group" aria-label="Show values by"><button type="button" id="byLot">By lot</button><button type="button" id="byArea">By area</button></div><label class="tick"><input type="checkbox" id="raise">Raise by value</label></div>
     </div>
     <div class="count"><span id="count"></span><button type="button" id="csv">Download</button><label class="tick"><input type="checkbox" id="inview">In view</label></div>
     <div class="scroll" id="scroll"><ul class="list" id="list"></ul></div>
@@ -143,6 +174,7 @@
   <div id="layers"><button type="button" id="layersBtn" aria-expanded="false" aria-controls="layersBox">Layers</button><div id="layersBox" hidden></div></div>
   <div class="seg"><button type="button" id="goCounty">County</button><button type="button" id="goDown">Downtown</button></div>
   <div class="seg"><button type="button" id="to2d">2D map</button><button type="button" aria-pressed="true">3D</button></div>
+  <button type="button" id="legendBtn" aria-expanded="false" aria-controls="legend">Legend</button>
 </div>
 <div id="nav" role="group" aria-label="Move the map">
   <button type="button" data-m="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button><button type="button" data-m="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
@@ -150,13 +182,16 @@
   <button type="button" data-m="up" aria-label="Tilt up" title="Tilt toward the skyline"><svg viewBox="0 0 20 20"><path d="M3 15l3-7h8l3 7zM10 5V1M8 3l2-2 2 2"/></svg></button><button type="button" data-m="down" aria-label="Tilt down" title="Tilt toward the ground"><svg viewBox="0 0 20 20"><path d="M5 11h10V3H5zM10 14v4M8 16l2 2 2-2"/></svg></button>
   <button type="button" class="wide" data-m="reset" title="Straight down, north up">Top, north up</button>
 </div>
+<div id="legend" role="group" aria-label="Legend. Click a line to hide or show it."><div id="keys"></div><div id="ramp" hidden></div></div>
+<dialog id="pop" aria-labelledby="popT"><header><h2 id="popT"></h2><a id="popA" target="_blank" rel="noopener">Open in a new tab</a><button type="button" id="popX">Close</button></header><iframe id="popF" title="Report"></iframe></dialog>
 <div id="busy" role="status" hidden>Raising buildings…</div>
 
 <script type="module">
 import * as maplibregl from '/lib/maplibre-gl.mjs';
 import {Protocol, layers, namedFlavor} from '/lib/map3d-deps.js';
 import {CityLayer} from '/lib/city3d.js';
-import {lotAt, lotFacts, size} from '/lib/lots.js';
+import {lotAt, lotFacts, size, tile} from '/lib/lots.js';
+import {zoningAt} from '/lib/zoning.js';
 maplibregl.setWorkerUrl(new URL('/lib/maplibre-gl-worker.mjs',location.href).href);
 const $=id=>document.getElementById(id), phone=matchMedia('(max-width:760px)').matches, home=location.origin;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -188,14 +223,14 @@ const KINDS=[{k:'new',name:'New buildings',c:'#C2410C'},{k:'proposed',name:'Hear
 const KIND=Object.fromEntries(KINDS.map(c=>[c.k,c]));
 const LINES={red:{name:'Red Line',c:'#C8102E'},purple:{name:'Purple Line',c:'#7A3FA0'},blue:{name:'Blue Line',c:'#1666B0'}};
 
-const hash=()=>{ const m=/map=([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)(?:\/(-?[\d.]+)\/([\d.]+))?/.exec(location.hash), p=/[#&]p=([\w-]+)/.exec(location.hash); return {m,p:p&&p[1]}; };
+const hash=()=>{ const m=/map=([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)(?:\/(-?[\d.]+)\/([\d.]+))?/.exec(location.hash), p=/[#&]p=([\w-]+)/.exec(location.hash); return {m,p:p&&p[1],v:location.hash}; };
 const start=hash(), h=start.m;
 let P=[], SH={}, F=[], T={stations:[],lines:{}}, tab='P', open=null, map=null, city=null, hop=0;
 
 /* ---------- the map ---------- */
 // asked each time: a page opened in the background, or moved to another screen, changes its answer
 const sharp=()=>Math.min(devicePixelRatio||1,2), quick=()=>Math.min(sharp(),1);
-if(!GL) $('map').innerHTML='<p class="sorry"><b>This browser can’t draw the 3D map.</b>The project list still works. To see the map, try another browser, or turn on hardware acceleration in this one’s settings.</p>', ['nav','layers'].forEach(id=>$(id).hidden=true);
+if(!GL) $('map').innerHTML='<p class="sorry"><b>This browser can’t draw the 3D map.</b>The project list still works. To see the map, try another browser, or turn on hardware acceleration in this one’s settings.</p>', ['nav','layers','legend','legendBtn'].forEach(id=>$(id).hidden=true);
 else{
 map=window.map=new maplibregl.Map({pixelRatio:sharp(),container:'map', center:h?[+h[3],+h[2]]:[-86.1590,39.7668], zoom:h?+h[1]:phone?14.9:15.5, bearing:h&&h[4]?+h[4]:-24, pitch:h&&h[5]?+h[5]:56,
   maxPitch:68, minZoom:9.5, maxZoom:19.4, maxBounds:[[-86.75,39.42],[-85.55,40.15]], attributionControl:false, canvasContextAttributes:{antialias:true}, fadeDuration:120,
@@ -231,7 +266,10 @@ const main=Promise.all([J('projects.json'),J('project_shapes.json')]).then(([a,b
     city.marks={clear,tint}; city.clear=[...clear]; }
 });
 if(city) city.ready=main.catch(()=>{});
-const shown=()=>{ const q=$('q').value.trim().toLowerCase(), s=$('stage').value; return P.filter(p=>(!s||p.stage===s)&&(!q||(p.name+' '+p.area+' '+p.kind+' '+(p.who||'')+' '+p.what).toLowerCase().includes(q))); };
+const picked={P:new Set(STAGES.map(s=>s.k)),F:new Set(KINDS.map(k=>k.k))};      // the legend's lines that are switched on
+const ask=()=>$('q').value.trim().toLowerCase();
+const fits=f=>{ const q=ask(); return picked.F.has(f.k)&&(!q||(f.a+' '+f.t+' '+(f.c||f.n||'')).toLowerCase().includes(q)); };
+const shown=()=>{ const q=ask(); return P.filter(p=>picked.P.has(p.stage)&&(!q||(p.name+' '+p.area+' '+p.kind+' '+(p.who||'')+' '+p.what).toLowerCase().includes(q))); };
 const SORT={stage:['By stage',(a,b)=>ORDER.indexOf(a.stage)-ORDER.indexOf(b.stage)||(b.cost||0)-(a.cost||0)],cost:['Highest cost',(a,b)=>(b.cost||0)-(a.cost||0)],homes:['Most homes',(a,b)=>(b.homes||0)-(a.homes||0)],tall:['Most floors',(a,b)=>(b.stories||0)-(a.stories||0)],name:['Name, A to Z',(a,b)=>a.name.localeCompare(b.name)]};
 const ORDER=['construction','approved','planned','stalled','done'];
 const FSORT={new:['Newest first',(a,b)=>a.d<b.d?1:-1],near:['Nearest the middle',(a,b)=>away(a)-away(b)]};
@@ -246,33 +284,81 @@ function draw(){
     rows=shown().sort(SORT[$('sort').value][1]); if(near) rows=rows.filter(inView);
     $('count').innerHTML=`<b>${rows.length}</b> project${rows.length===1?'':'s'}`;
     list.innerHTML=rows.map((p,i)=>`<li><button type="button" data-i="${i}">${icon(ST[p.stage])}<b>${esc(p.name)}</b><em>${tail(p)}</em><span>${ST[p.stage].name}, ${esc(p.kind[0].toLowerCase()+p.kind.slice(1))}<br>${esc(p.area)}</span></button></li>`).join('')||'<li class="none">No major project matches. Try the Filings and permits tab, or press Go to look for an address.</li>';
-  }else{
-    const q=$('q').value.trim().toLowerCase(), k=$('stage').value;
-    rows=F.filter(f=>(!k||f.k===k)&&(!q||(f.a+' '+f.t+' '+(f.c||f.n||'')).toLowerCase().includes(q))); if(near) rows=rows.filter(inView); rows.sort(FSORT[$('sort').value][1]);
+  }else if(tab==='V') drawValues(near,list);
+  else{
+    rows=F.filter(fits); if(near) rows=rows.filter(inView); rows.sort(FSORT[$('sort').value][1]);
     $('count').innerHTML=`<b>${n0(rows.length)}</b> in the past year`;
     list.innerHTML=rows.slice(0,80).map((f,i)=>`<li><button type="button" data-i="${i}"><i style="background:${KIND[f.k].c}"></i><b>${esc(f.a||f.c)}</b><em></em><span>${esc(f.t)}<br>${esc(f.w)}</span></button></li>`).join('')+(rows.length>80?`<li class="none">The first 80 of ${n0(rows.length)}. Tick In view, or search, to narrow it down.</li>`:'')||'<li class="none">Nothing matches here.</li>';
   }
 }
-$('list').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) show(tab==='P'?'project':'filing',rows[b.dataset.i],true); });
-function pick(t){ tab=t; $('tabP').setAttribute('aria-selected',t==='P'); $('tabF').setAttribute('aria-selected',t==='F');
-  filled($('stage'),t==='P'?[['','All stages'],...ORDER.map(k=>[k,ST[k].name])]:[['','All kinds'],...KINDS.map(k=>[k.k,k.name])]); $('stage').value='';
-  filled($('sort'),Object.entries(t==='P'?SORT:FSORT).map(([k,v])=>[k,v[0]])); $('sort').selectedIndex=0; $('scroll').scrollTop=0;
-  if(t==='F'){ on.dots=true; if(map&&map.getLayer('dots')) apply('dots'); const c=$('l-dots'); if(c) c.checked=true; } refilter(); draw(); }
-$('tabP').addEventListener('click',()=>pick('P')); $('tabF').addEventListener('click',()=>pick('F'));
-['stage','sort','inview'].forEach(id=>$(id).addEventListener('change',()=>{ refilter(); draw(); }));
+$('list').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) show(TABS[tab],rows[b.dataset.i],true); });
+const TABS={P:'project',F:'filing',V:'hood'};
+function pick(t){ tab=t; ['P','F','V'].forEach(k=>$('tab'+k).setAttribute('aria-selected',t===k)); $('valueBar').hidden=t!=='V'||!map; $('stage').setAttribute('aria-label',t==='V'?'Measure':'Stage'); $('q').placeholder=t==='V'?'Search a neighborhood or address':'Search a project or address';
+  options(); filled($('sort'),Object.entries({P:SORT,F:FSORT,V:VSORT}[t]).map(([k,v])=>[k,v[0]])); $('sort').selectedIndex=0; $('scroll').scrollTop=0;
+  if(t==='F'&&!on.dots) flip('dots',true); if(t==='P'&&on.dots) flip('dots',false); if(on.value!==(t==='V')) flip('value',t==='V'); legend(); refilter(); draw(); if(t==='V') values.then(()=>{ legend(); if(tab==='V') draw(); }); }
+function options(){ const s=$('stage'); if(tab==='V'){ filled(s,Object.entries(VAL).map(([k,v])=>[k,v.name])); s.value=val.m; return; }
+  const all=tab==='P'?ORDER.map(k=>[k,ST[k].name]):KINDS.map(k=>[k.k,k.name]), on=picked[tab]; filled(s,[['',tab==='P'?'All stages':'All kinds'],...all,...(on.size>1&&on.size<all.length||!on.size?[['some',on.size?'Some '+(tab==='P'?'stages':'kinds'):'None']]:[])]); s.value=on.size===all.length?'':on.size===1?[...on][0]:'some'; }
+function legend(){                                // what the colors mean, and a switch for each
+  const t=tab==='V'?null:tab, n={}; if(t==='P') P.forEach(p=>n[p.stage]=(n[p.stage]||0)+1); if(t==='F') F.forEach(f=>n[f.k]=(n[f.k]||0)+1);
+  $('keys').innerHTML=!t?'':(t==='P'?ORDER.map(k=>ST[k]):KINDS).map(s=>`<button type="button" data-k="${s.k}" aria-pressed="${picked[t].has(s.k)}" title="${picked[t].has(s.k)?'Hide':'Show'}">${t==='P'?icon(s,19):`<i style="background:${s.c}"></i>`}<span>${s.name}</span><em>${n0(n[s.k]||0)}</em></button>`).join('');
+  $('ramp').hidden=!on.value; if(!on.value) return; const v=VAL[val.m], area=byArea();
+  $('ramp').innerHTML=`<b>${area&&v.area||v.name}</b>${area&&v.areaUnit||v.unit}<div class="cells">${RAMP.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="cuts">${v.cuts.map((c,i)=>`<span>${v.cut(c,i)}</span>`).join('')}<span>0</span></div><div class="note">${area?v.blankArea:v.blank}${val.by==='lot'&&area?' Zoom in to see single lots.':''}</div><div class="under" id="under"></div>`; }
+$('keys').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const s=picked[tab], k=b.dataset.k; s.has(k)?s.delete(k):s.add(k); options(); legend(); refilter(); draw(); $('keys').querySelector(`[data-k="${k}"]`).focus(); });
+$('legendBtn').addEventListener('click',()=>{ const o=$('legend').classList.toggle('up'); $('legendBtn').setAttribute('aria-expanded',o); });
+['P','F','V'].forEach(k=>$('tab'+k).addEventListener('click',()=>pick(k)));
+$('stage').addEventListener('change',()=>{ const v=$('stage').value; if(tab==='V'){ val.m=v; $('sort').value='value'; paintValues(); legend(); draw(); sync(); return; }
+  const all=tab==='P'?ORDER:KINDS.map(k=>k.k); if(v!=='some') picked[tab]=new Set(v?[v]:all); options(); legend(); refilter(); draw(); });
+['sort','inview'].forEach(id=>$(id).addEventListener('change',draw));
+
+/* ---------- property value: every lot, hexagons, and neighborhoods (built by scraper/parcels.py) ---------- */
+const RAMP=['#E3EFD9','#B4DABD','#70BDAF','#3292A0','#1F6488','#1D3766'], short=v=>'$'+(v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1000?Math.round(v/1000)+'K':v), per=v=>'$'+(v<10?v.toFixed(2):n0(Math.round(v)));
+const VAL={
+  r:{name:'Assessed value',unit:'per sq ft of lot, land and building',cuts:[5,15,30,75,300],cut:(c,i)=>(i?'':'$')+c,say:v=>per(v)+' / sq ft',up:[.35,1500],upArea:[14,400],blank:'Gray: not taxed, or no value on file.',blankArea:'Taxed property only.'},
+  q:{name:'Land value',unit:'per sq ft of lot, building left out',cuts:[1,2,4,8,20],cut:(c,i)=>(i?'':'$')+c,say:v=>per(v)+' / sq ft',up:[2,300],upArea:[95,50],blank:'Gray: not taxed, or no value on file.',blankArea:'Taxed property only.'},
+  p:{name:'Sale price',area:'House sale price',unit:'last sale since January 2024',areaUnit:'median since January 2024',cuts:[125e3,200e3,275e3,375e3,55e4],cut:(c,i)=>i?c/1000:'$'+c/1000+'K',say:short,up:[1/8000,4e6],upArea:[1/260,2e6],blank:'Gray: no single-lot sale on record.',blankArea:'Blank: fewer than 4 sales.'}};
+const val={m:'r',by:'lot',up:false}, change=o=>o.was&&o.p?Math.round((o.p/o.was-1)*100):null, moved=c=>c==null?'':c===0?'no change':(c>0?'up ':'down ')+Math.abs(c)+'%';
+const VSORT={value:['Highest first',(a,b)=>(b[val.m]||0)-(a[val.m]||0)],low:['Lowest first',(a,b)=>(a[val.m]||1e12)-(b[val.m]||1e12)],rise:['Biggest rise in sale price',(a,b)=>(change(b)??-1e3)-(change(a)??-1e3)],sold:['Most house sales',(a,b)=>b.sold-a.sold],name:['Name, A to Z',(a,b)=>a.n.localeCompare(b.n)]};
+let V=null; const byArea=()=>val.by==='area'||!map||map.getZoom()<15;
+let asked=false, gotValues; const values=new Promise(f=>gotValues=f);
+function needValues(){ if(asked) return; asked=true; Promise.all([J('value_areas.json'),J('places.json').catch(()=>[])]).then(([v,pl])=>{ V=v; const by={}; pl.forEach(p=>{ if(p.g==='Neighborhoods') by[p.n]=p.r.map(r=>r.map(q=>[q[1],q[0]])); }); V.hoods.forEach(o=>{ o.rings=by[o.n]||[]; const all=o.rings.flat(), xs=all.map(q=>q[0]), ys=all.map(q=>q[1]); o.box=[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]; o.at=[(o.box[0][0]+o.box[1][0])/2,(o.box[0][1]+o.box[1][1])/2]; }); gotValues(); }).catch(()=>{ asked=false; if(tab==='V') $('count').textContent='The value figures didn’t load. Try again in a minute.'; }); }
+function drawValues(near,list){
+  if(!V){ rows=[]; list.innerHTML=''; $('count').textContent='Loading…'; return; } const q=ask(), v=VAL[val.m], c=V.county;
+  rows=V.hoods.filter(o=>!q||o.n.toLowerCase().includes(q)); if(near&&map){ const b=map.getBounds(); rows=rows.filter(o=>o.box[0][0]<b.getEast()&&o.box[1][0]>b.getWest()&&o.box[0][1]<b.getNorth()&&o.box[1][1]>b.getSouth()); } rows.sort(VSORT[$('sort').value][1]);
+  $('count').innerHTML=`<b>${rows.length}</b> neighborhoods`;
+  list.innerHTML=(q||near?'':`<li class="none" style="padding-bottom:14px;border-bottom:1px solid var(--hairline)">Countywide, the median house sold for <b style="font-size:inherit;color:var(--ink)">$${n0(c.p)}</b> in the past year, ${moved(change(c))}. Taxed property is assessed at ${per(c.r)} per square foot of lot, ${per(c.q)} of it land.</li>`)
+    +rows.map((o,i)=>`<li><button type="button" data-i="${i}"><i style="background:${o[val.m]?shade(o[val.m]):'#D3D6D6'};border-radius:0;outline:1px solid rgba(35,35,32,.3);outline-offset:-1px"></i><b>${esc(o.n)}</b><em>${o[val.m]?v.say(o[val.m]):''}</em><span>${o.p?(val.m==='p'?'':'Median house '+short(o.p)+', ')+(change(o)!=null?moved(change(o))+', ':'')+n0(o.sold)+' sales':'Too few house sales to say'}</span></button></li>`).join('')||'<li class="none">No neighborhood by that name. Press Go to look it up as an address.</li>'; }
+const shade=v=>{ const c=VAL[val.m].cuts; let k=0; while(k<5&&v>=c[k]) k++; return RAMP[k]; };
+async function dyed(x,y){                         // one square of the city and a quarter more on each side, each lot filled with its value's color
+  const z=phone?640:1280, c=document.createElement('canvas'), g=c.getContext('2d'), k=z/1.5/4096, m=val.m; c.width=c.height=z; g.lineWidth=3.5; g.lineJoin='round';
+  const nine=await Promise.all([-1,0,1].flatMap(i=>[-1,0,1].map(async j=>[i,j,await tile(x+i,y+j)])));
+  nine.forEach(([i,j,lots])=>{ const X=(i+.25)*4096, Y=(j+.25)*4096, lo=-1024, hi=5120; lots.forEach(f=>{ const v=m==='p'?f.p:f[m]/10; if(!v||f.box[0]+i*4096>hi||f.box[2]+i*4096<lo||f.box[1]+j*4096>hi||f.box[3]+j*4096<lo) return;
+    g.fillStyle=g.strokeStyle=shade(v); g.beginPath(); f.rings.forEach(r=>{ r.forEach((q,n)=>n?g.lineTo((q.x+X)*k,(q.y+Y)*k):g.moveTo((q.x+X)*k,(q.y+Y)*k)); g.closePath(); }); g.fill('evenodd'); g.stroke(); }); });
+  g.clearRect(0,0,z,2); g.clearRect(0,z-2,z,2); g.clearRect(0,0,2,z); g.clearRect(z-2,0,2,z); return c; }
+function paintValues(){                           // colors, heights and which of the four value layers shows
+  if(!map||!map.getLayer('val-lots')) return; const v=VAL[val.m], x=on.value, area=val.by==='area', up=x&&val.up;
+  const get=k=>k==='lots'&&val.m!=='p'?['/',['get',val.m],10]:['get',val.m], step=k=>['step',get(k),RAMP[0],...v.cuts.flatMap((c,i)=>[c,RAMP[i+1]])];
+  [['lots',!area],['hex',true]].forEach(([k,use])=>{ const [f,cap]=k==='lots'?v.up:v.upArea;
+    [['val-'+k,!up],['val-'+k+'-up',up]].forEach(([id,w])=>{ map.setLayoutProperty(id,'visibility',x&&use&&w?'visible':'none'); map.setFilter(id,['has',val.m]); map.setLayerZoomRange(id,k==='lots'?15:0,k==='hex'&&!area?15:24); });
+    map.setPaintProperty('val-'+k,'fill-color',step(k)); map.setPaintProperty('val-'+k+'-up','fill-extrusion-color',step(k)); map.setPaintProperty('val-'+k+'-up','fill-extrusion-height',['*',f,['min',cap,get(k)]]); });
+  const both=x&&tab==='V'; city.off=up; map.setLayoutProperty('blocks','visibility',up?'none':'visible'); ['pins','pin-ring','site-fill','site-line'].forEach(id=>map.setLayoutProperty(id,'visibility',both?'none':'visible')); if(city.solids.projects) city.solids.projects.hide=both; city.paint(both?[]:(refilter.list||[]).filter(p=>p.k).map(p=>[p.k,pale(rgb(ST[p.stage].c),.34)]));
+  city.color(x&&!area&&!up?dyed:null); $('byLot').setAttribute('aria-pressed',!area); $('byArea').setAttribute('aria-pressed',area); $('raise').checked=val.up; }
+[['byLot','lot'],['byArea','area']].forEach(([id,k])=>$(id).addEventListener('click',()=>{ val.by=k; paintValues(); legend(); sync(); }));
+$('raise').addEventListener('change',()=>{ val.up=$('raise').checked; paintValues(); if(map&&val.up&&map.getPitch()<35) map.easeTo({pitch:52}); sync(); });
 $('q').addEventListener('input',()=>{ $('say').textContent=''; refilter(); draw(); });
 
 /* ---------- one thing at a time in the panel ---------- */
 const at2=(lng,lat,label)=>'at='+lat.toFixed(5)+','+lng.toFixed(5)+(label?'&label='+encodeURIComponent(label):'');
-const more=(lng,lat,label)=>`<h3>For this spot</h3><ul><li><a href="/build?${at2(lng,lat,label)}">What the zoning allows</a></li><li><a href="/report?${at2(lng,lat,label)}">Everything filed within a mile</a></li></ul>`;
+const more=(lng,lat,label,zoned)=>`<h3>For this spot</h3><ul>${zoned||!GL?`<li><a href="/build?${at2(lng,lat,label)}">${zoned?'The full lot study':'What the zoning allows'}</a></li>`:`<li><button type="button" class="act" data-zone="${lng},${lat}" data-label="${esc(label||'')}">What the zoning allows</button></li>`}<li><a href="/report?${at2(lng,lat,label)}">Everything filed within a mile</a></li></ul>`;
+const month=d=>new Date(Math.floor(d/100),d%100-1,15).toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const table=r=>{ const t=r.filter(q=>q[1]); return t.length?'<table>'+t.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')+'</table>':''; };
 const near=(lng,lat,ft)=>F.filter(f=>Math.hypot((f.at[0]-lng)*280600,(f.at[1]-lat)*364600)<ft);
 const filed=list=>list.length?'<h3>Filed here</h3><ul>'+list.slice(0,8).map(f=>`<li>${f.c?`<a href="/?case=${encodeURIComponent(f.c)}">${esc(f.c)}</a>`:esc(f.n)}: ${esc(f.t)}<br><span class="soft">${esc(f.w)}</span></li>`).join('')+'</ul>':'';
+const VALUE_NOTE='<p class="soft">Assessments are the county’s own, as of January 1, and leave out public, school and church property. Sales are single-lot sales the assessor marked valid, reported to the state. A median moves with which houses happen to sell.</p>', district=z=>String(z||'').trim().replace(/^D(?=[APS\d])/,'D-').replace(/^C(?=[S\d])/,'C-').replace(/^(I|MU|SU|HD|CBD|PK|UQ|SZ)(?=\d)/,'$1-');
 const PAGE={
   project(p){ const s=SH[p.shape]||{}, sketch=s.build&&p.stage!=='done';
-    return `<div class="d"><div class="st">${icon(ST[p.stage])}${ST[p.stage].name}</div><h2>${esc(p.name)}</h2><div class="where">${esc(p.area)}</div><p>${esc(p.what)}</p><p class="now">${esc(p.now)}</p>`
+    return `<div class="d"><div class="st">${icon(ST[p.stage])}${ST[p.stage].name}</div><h2>${esc(p.name)}</h2><div class="where">${esc(p.area)}</div>${p.img?`<figure class="shot"><img src="/img/projects/${esc(p.img.f)}" alt="${esc(p.img.alt)}"><figcaption>${esc(p.img.alt)}. ${p.img.url?`<a href="${esc(p.img.url)}" target="_blank" rel="noopener">${esc(p.img.by)}</a>`:esc(p.img.by)}</figcaption></figure>`:''}<p>${esc(p.what)}</p><p class="now">${esc(p.now)}</p>`
       +table([['Cost',money(p.cost,p.upto)],['Homes',p.homes&&n0(p.homes)],['Hotel rooms',p.rooms&&n0(p.rooms)],['Floors',p.stories],['Height',p.feet&&p.feet+' feet'],[p.stage==='done'?'Opened':'Opening',p.open&&esc(p.open)],['Led by',p.who&&esc(p.who)]])
-      +(sketch?`<p class="soft">${p.guess?'The form on the map is traced from a 2026 aerial photo. Its height is our estimate.':p.shape==='bridge'?'The deck on the map is traced from a 2026 aerial photo.':'The form on the map is our sketch: the lot and the published number of floors, not the design.'}</p>`:'')
+      +(sketch?`<p class="soft">${p.measured?'The form on the map was measured from the air in 2025, when the frame was up. It’s simplified.':p.over?'The form on the map is our sketch of two added floors over the garage, from the developer’s earlier plan. No height is published.':p.guess?'The form on the map is traced from a 2026 aerial photo. Its height is our estimate.':p.shape==='bridge'?'The deck on the map is traced from a 2026 aerial photo.':'The form on the map is our sketch: the lot and the published number of floors, not the design.'}</p>`:'')
       +(p.src.length?'<h3>Sources</h3><ul>'+p.src.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')+'</ul>':'')
       +(p.case?`<h3>City filing</h3><ul><li><a href="/?case=${encodeURIComponent(p.case)}">${esc(p.case)} on the 2D map</a></li></ul>`:'')+more(p.at[0],p.at[1],p.name)+'</div>'; },
   filing(f){ return `<div class="d"><div class="st"><i style="width:14px;height:14px;border-radius:50%;background:${KIND[f.k].c}"></i>${KIND[f.k].name}</div><h2>${esc(f.a||f.c)}</h2><p>${esc(f.t)}</p><p class="now">${esc(f.w)}</p>`+table([['Number',f.c?`<a href="/?case=${encodeURIComponent(f.c)}">${esc(f.c)}</a>`:esc(f.n)]])+more(f.at[0],f.at[1],f.a)+'</div>'; },
@@ -280,28 +366,65 @@ const PAGE={
       +`<p>${blue?(s.p[0][5]==='mark'?'IndyGo hasn’t published a drawing of this end of the line, so only its place is marked.':s.p[0][5]==='curb'?'Two platforms, one for each direction, at the curb.':'One platform in the middle of the street, with buses on both sides.')+(s.p[0][5]==='mark'?'':' Its place and length are measured from IndyGo’s February 2026 plans.'):s.p[0][5]==='mark'?'The downtown hub, where the lines and most local routes meet.':(s.p[0][5]==='curb'?'Platforms at the curb.':'One platform in the middle of the street.')+' Its place comes from the city’s stop map.'}</p>`
       +(s.p[0][5]==='mark'?'':'<p class="soft">The station is a mock-up: real platform size, simplified shelter and canopy.</p>')+`<h3>Sources</h3><ul><li>${blue?'<a href="https://www.indygo.net/blue-line/" target="_blank" rel="noopener">IndyGo, Blue Line plans</a>':'<a href="https://www.indygo.net/bus-rapid-transit/" target="_blank" rel="noopener">IndyGo, bus rapid transit</a>'}</li></ul>`+more(s.p[0][0],s.p[0][1],s.n+' station')+'</div>'; },
   lot(l){ const f=l.facts, b=l.b; return `<div class="d"><div class="st"><i style="width:16px;height:16px;background:var(--accent);border:1.5px solid var(--ink)"></i>Lot</div><h2>${esc(l.address||'No street address')}</h2><div class="where">${f&&f.use?esc(f.use):f?'':'Looking up the city’s record…'}</div>${l.asked?`<p class="soft">The closest lot to ${esc(l.asked)}. The assessor may list a building under another street or number.</p>`:''}`
-      +table([['Lot size',size(l.sqft)],['Zoning',f&&esc(f.zoning)],['Land, assessed',f&&f.land&&'$'+n0(f.land)],['Building, assessed',f&&(f.building?'$'+n0(f.building):f.failed?'':f.use?'None on file':'')],['Building height',b&&n0(Math.round(b.h*3.281))+' feet'],['Parcels stacked here',f&&f.shared&&n0(f.shared)],['Parcel number',esc(l.id)]])
+      +table([['Lot size',size(l.sqft)],['Zoning',f&&esc(f.zoning)],['Last sale',l.sold&&'$'+n0(l.sold.price)+'<br><span class="soft">'+month(l.sold.on)+'</span>'],['Land, assessed',f&&f.land&&'$'+n0(f.land)],['Building, assessed',f&&(f.building?'$'+n0(f.building):f.failed?'':f.use?'None on file':'')],['Per sq ft of lot',l.per&&per(l.per)+(l.ground?', of which land '+per(l.ground):'')],['Building height',b&&n0(Math.round(b.h*3.281))+' feet'],['Parcels stacked here',f&&f.shared&&n0(f.shared)],['Parcel number',esc(l.id)]])
       +(b?`<p class="soft">${b.fresh?'Published height. The building opened after the 2025 survey.':b.pub?'Published height.':b.g?'The height is a guess: the survey couldn’t see this roof.':'Height measured from the air in 2025.'}</p>`:'')+(f&&f.failed?'<p class="soft">The city’s records aren’t answering. Try again in a minute.</p>':'')+filed(l.filed)+more(l.lng,l.lat,l.address)+'</div>'; },
+  hood(o){ const c=change(o), gap=o.ratio&&Math.round((o.ratio-1)*100); return `<div class="d"><div class="st"><i style="width:15px;height:15px;background:${o[val.m]?shade(o[val.m]):'#D3D6D6'};border:1px solid var(--ink)"></i>Property value</div><h2>${esc(o.n)}</h2>${o.p?`<p class="now">The median house sold for $${n0(o.p)} in the past year${c==null?'':', '+moved(c)+' from the year before'}.</p>`:''}`
+      +table([['House sales, past year',n0(o.sold)],['Median house, assessed',o.av&&'$'+n0(o.av)],['Sales against assessments',o.ratio&&(gap?Math.abs(gap)+'% '+(gap>0?'above':'below'):'About even')],['All property',per(o.r)+' per sq ft of lot'],['Land alone',per(o.q)+' per sq ft of lot'],['Total assessed',money(Math.round(o.total/1e6))],['Lots counted',n0(o.lots)]])+VALUE_NOTE+'</div>'; },
+  area(a){ return `<div class="d"><div class="st"><i style="width:15px;height:15px;background:${a[val.m]?shade(a[val.m]):'#D3D6D6'};border:1px solid var(--ink)"></i>Property value</div><h2>This area</h2><div class="where">A hexagon about a third of a mile across${a.hood?', in '+esc(a.hood):''}</div>`+table([['All property',a.r&&per(a.r)+' per sq ft of lot'],['Land alone',a.q&&per(a.q)+' per sq ft of lot'],['Median house sale',a.p&&'$'+n0(a.p)],['House sales since 2024',n0(a.sold)],['Lots counted',n0(a.lots)]])+VALUE_NOTE+more(a.at[0],a.at[1])+'</div>'; },
+  zone(x){ const z=x.z, name=esc(x.label||'This lot'); if(!z) return `<div class="d"><h2>${name}</h2><p>${x.failed?'The city’s zoning map isn’t answering. Try again in a minute.':'Reading the lot, its neighbors and the zoning…'}</p></div>`;
+    if(z.none) return `<div class="d"><h2>${name}</h2><p>There’s no lot at this spot. It may be street or river. Click inside a lot and try again.</p></div>`;
+    const cap=z.feet&&!z.open, f=z.floors, pct=z.area&&Math.round(z.ground/z.area*100), n=v=>v===2.5?'2½':v, groups=l=>{ const g={}; l.forEach(u=>(g[u.group]=g[u.group]||[]).push(u.label)); return '<dl>'+Object.entries(g).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v.map(esc).join(', ')}</dd>`).join('')+'</dl>'; }, fold=(t,l)=>l.length?`<details><summary>${t} (${l.length})</summary>${groups(l)}</details>`:'';
+    return `<div class="d"><div class="st"><i style="width:16px;height:16px;background:#2378C3;opacity:.75"></i>What the zoning allows</div><h2>${name}</h2><div class="where">Zoned ${esc(district(z.district))}${z.name?', '+esc(z.name):''}</div>`
+      +(z.special?`<p class="now">${esc(z.special.replace(/ — /g,': ').replace(/\.$/,''))}.</p><p class="soft">Districts like this follow their own approved plan, so there’s no standard shape to draw.</p>`
+      :`<p class="now">${cap?`A new building can be up to <b>${Math.round(z.feet)} feet</b> tall, about ${n(f.max)} ${f.max===1?'floor':'floors'}`:`There’s <b>no height limit</b> in feet. The shape is drawn at ${Math.round(z.feet)} feet`}, and can cover up to <b>${pct}%</b> of the lot.</p><p class="soft">The blue shape on the map is the space a new building has to stay inside.${z.historic?' This is a historic district, so the city’s preservation commission also has to approve new buildings and can set its own limits.':''}</p>
+        ${z.fits.length?`<h3>See what fits</h3><ul class="fits"><li><button type="button" data-fit="-1" aria-pressed="${x.fit<0}">Just the limits</button></li>${z.fits.map((m,i)=>`<li><button type="button" data-fit="${i}" aria-pressed="${x.fit===i}">${esc(m.label)}<span>${m.homes!=null?n0(m.homes)+' '+(m.homes===1?m.word.replace(/s$/,''):m.word)+', ':n0(Math.round(m.sf/100)*100)+' sq ft, '}${n(m.floors)} ${m.floors===1?'floor':'floors'}${m.stalls?', '+n0(m.stalls)+' parking '+(m.stalls===1?'space':'spaces'):m.stalls===0?', no parking required':''}</span></button></li>`).join('')}</ul>`:''}`)
+      +(z.uses?`<h3>Uses allowed</h3>${z.uses.P.some(u=>u.group==='Housing')?'':'<p style="margin-top:6px">No kind of housing is allowed here by right.</p>'}${z.uses.P.length?groups(z.uses.P):'<p class="soft">None in the standard table.</p>'}${fold('Needs a public hearing first',z.uses.S)}${fold('Only in a building empty 5 years or more',z.uses.V)}${fold('Only beside a main use',z.uses.A)}${fold('Not allowed',z.uses.N)}`:'')
+      +(z.rules?`<details><summary>The rules behind the shape</summary><table style="margin-top:0">${z.rules.map(q=>`<tr><td>${esc(q.label)}</td><td>${esc(q.value)}</td></tr>`).join('')}</table>${z.flags.length?z.flags.map(t=>`<p class="soft" style="margin-top:8px">${esc(t)}</p>`).join(''):''}</details>`:'')
+      +more(x.lng,x.lat,x.label,true)+`<p class="soft">A first look, not a zoning ruling. Rules are from the ordinance in effect since March 2, 2026. Homes average 800 square feet, and parking is laid out on the surface. Past variances, commitments, flood rules and downtown design review aren’t checked.</p></div>`; },
   building(b){ return `<div class="d"><h2>${b.name?esc(b.name):n0(Math.round(b.h*3.281))+' feet tall'}</h2>`+table([['Height',n0(Math.round(b.h*3.281))+' feet'],['Covers',n0(Math.round(b.A*10.764/10)*10)+' sq ft']])+more(b.lng,b.lat)+'</div>'; },
-  about(){ return `<div class="d"><h2>About this map</h2><p>Major projects are picked by hand: big hotels, towers, campuses, civic buildings, transit, data centers, and housing of roughly 200 homes or more. Each one links to the reports or filings behind it. If you know of one that’s missing or out of date, <a href="https://indyimby.com/about/">tell us</a>.</p>
+  about(){ return `<div class="d"><h2>About this map</h2><p>Major projects are picked by hand: big hotels, towers, campuses, civic buildings, transit, data centers, larger housing, and smaller projects that matter to a neighborhood. Each one links to the reports or filings behind it. If you know of one that’s missing or out of date, <a href="https://indyimby.com/about/">tell us</a>.</p>
     <h3>Stages</h3><ul>${ORDER.map(k=>`<li style="display:flex;gap:9px;align-items:center">${icon(ST[k],20)}${ST[k].name}</li>`).join('')}</ul>
     <h3>Forms</h3><p style="margin-top:4px">Colored forms are sketches from the lot and the published number of floors. Where no height is published, only the lot is colored. Buildings that would come down are hidden while the sketch shows.</p>
     <h3>The gray city</h3><p style="margin-top:4px">Outlines are from IndyGIS. Heights and trees were measured by Indiana’s 2025 survey from the air. The big downtown buildings are modeled one by one. Smaller buildings finished since the survey are missing, and about 1 in 7 has a guessed height; click one to see.</p>
+    <h3>Property value</h3><p style="margin-top:4px">Assessed values are the Marion County Assessor’s, from the city’s parcel map. Sale prices are from the sales forms Indiana collects, published by <a href="https://www.stats.indiana.edu/topic/sdf.asp" target="_blank" rel="noopener">STATS Indiana</a>${V?', through '+day(V.through):''}. We never load the names of owners, buyers or sellers.</p>
+    <h3>Zoning</h3><p style="margin-top:4px">The blue shape comes from the height, yard and open-space rules in the city’s zoning ordinance, the same math as the <a href="/build">Build page</a>.</p>
+    <h3>Pictures</h3><p style="margin-top:4px">Photos are freely licensed, with credit under each. Where there’s none, the picture is the city’s aerial photo from spring 2026. For drawings of finished buildings, follow the sources.</p>
     <h3>Transit</h3><p style="margin-top:4px">Red and Purple Line platforms are placed from the city’s stop map. Blue Line platforms are measured from IndyGo’s February 2026 plans; the line is due to open in 2028.</p>
     <h3>Moving around</h3><p style="margin-top:4px">Drag to move. Right-drag, or two fingers, to turn and tilt. The arrow keys work too, and Shift with an arrow turns and tilts.</p></div>`; }
 };
-function show(kind,x,fly){
-  open={kind,x}; $('vList').hidden=true; $('vOne').hidden=false; $('one').innerHTML=PAGE[kind](x); $('one').scrollTop=0; $('back').innerHTML='&larr; '+(tab==='P'?'All projects':'Back to the list'); $('link').hidden=kind==='about'; $('link').textContent='Copy link';
+function show(kind,x,fly,from){
+  open={kind,x,from}; $('vList').hidden=true; $('vOne').hidden=false; $('one').innerHTML=PAGE[kind](x); $('one').scrollTop=0; $('back').innerHTML='&larr; '+(from?'Back':tab==='P'?'All projects':tab==='V'?'All neighborhoods':'Back to the list'); $('link').hidden=kind==='about'||kind==='zone'; $('link').textContent='Copy link';
   sheet(true); mark(); if(fly&&x.at) goTo(x,kind); sync();
 }
-function back(){ open=null; hop++; $('vOne').hidden=true; $('vList').hidden=false; mark(); draw(); sync(); }
+function back(){ if(open&&open.from){ const f=open.from; hop++; return show(f.kind,f.x,false,f.from); } open=null; hop++; $('vOne').hidden=true; $('vList').hidden=false; mark(); draw(); sync(); }
 $('back').addEventListener('click',back); $('about').addEventListener('click',()=>show('about',{}));
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&open) back(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&open&&!$('pop').open) back(); });
+/* other pages of the site open over the map, so it stays where it was */
+function pop(href,title){ $('popT').textContent=title; $('popA').href=href; $('popF').src=href; $('pop').showModal(); $('popX').focus(); }
+$('popX').addEventListener('click',()=>$('pop').close()); $('pop').addEventListener('close',()=>{ $('popF').src='about:blank'; }); $('pop').addEventListener('click',e=>{ if(e.target===$('pop')) $('pop').close(); });
+$('one').addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="/"]'), z=e.target.closest('[data-zone]'), f=e.target.closest('[data-fit]');
+  if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){ e.preventDefault(); pop(a.getAttribute('href'),a.textContent); }
+  if(z){ const [x,y]=z.dataset.zone.split(',').map(Number); zonePage(x,y,z.dataset.label); }
+  if(f&&open.kind==='zone'){ open.x.fit=+f.dataset.fit; $('one').querySelectorAll('[data-fit]').forEach(b=>b.setAttribute('aria-pressed',b===f)); envelope(open.x); } });
+async function zonePage(lng,lat,label){
+  const from=open, me=++hop, x={lng,lat,label,fit:-1,at:[lng,lat]}, lot=from&&from.kind==='lot'?from.x:null; show('zone',x,!lot,from);
+  try{ const l=lot||await lotAt(lng,lat); if(me!==hop) return; if(l) Object.assign(x,{lng:l.lng,lat:l.lat}); const st=/^\s*\d+[A-Z]?\s+(?:[NSEW]\s+)?(.+)/i.exec(l&&l.address||''); x.z=await zoningAt(x.lng,x.lat,st&&st[1]); }catch(e){ console.warn(e); x.failed=true; }
+  if(me!==hop||!open||open.x!==x) return; $('one').innerHTML=PAGE.zone(x); mark(); if(map&&x.z&&x.z.rings) map.easeTo({center:middleOf(x.z.rings[0]),zoom:Math.max(map.getZoom(),x.z.area>60000?17.2:18.1),pitch:Math.max(52,map.getPitch()),duration:city.still?0:900}); }
+const middleOf=r=>{ const xs=r.map(q=>q[0]), ys=r.map(q=>q[1]); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; };
+const turn=(at,rs)=>rs.map((r,j)=>{ let q=r.map(at), a=0; q.forEach((u,i)=>{ const v=q[(i+1)%q.length]; a+=u[0]*v[1]-v[0]*u[1]; }); return (a>0)===(j===0)?q:q.reverse(); });
+let glass=false;
+function envelope(x){                             // the limits as blue glass, and inside them the use you picked
+  const z=x&&x.z, has=!!(z&&z.shells); if(!has&&!glass) return; glass=has; const fit=has&&z.fits[x.fit];
+  city.set('fit',(m,at,{massing})=>fit&&fit.slabs.forEach(s=>massing(m,turn(at,[s.r]),s.b,s.h,[250,206,92],16700001)),0,false);
+  city.set('envelope',(m,at,{massing})=>has&&z.shells.forEach(s=>massing(m,turn(at,[s.r]),s.b,s.h,[70,146,214],16700001,126)),fit?.10:.36,false);
+  city.hideIds(!has?[]:[...P.filter(p=>SH[p.shape]&&SH[p.shape].build&&inRing(p.at,z.rings[0])).map(p=>16000000+p.i),...(fit?city.idsIn(z.rings[0]):[])]); }
+const inRing=(p,r)=>{ let c=false; for(let i=0,j=r.length-1;i<r.length;j=i++) if((r[i][1]>p[1])!==(r[j][1]>p[1])&&p[0]<(r[j][0]-r[i][0])*(p[1]-r[i][1])/(r[j][1]-r[i][1])+r[i][0]) c=!c; return c; };
 $('link').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(location.href); $('link').textContent='Copied'; }catch(e){ $('link').textContent='Copy it from the address bar'; } });
 const sheet=o=>{ $('side').classList.toggle('half',o); document.body.classList.toggle('half',o); if(map&&SMALL.matches) map.resize(); $('grab').textContent=o?'Show map':'Open list'; $('grab').setAttribute('aria-expanded',o); };
 $('grab').addEventListener('click',()=>sheet(!$('side').classList.contains('half')));
 
-function goTo(x,kind){ if(!map) return; stop(); const big=kind==='project'&&SH[x.shape]&&SH[x.shape].build, tall=big?Math.max(...SH[x.shape].build.map(b=>b.h)):0;
+function goTo(x,kind){ if(!map) return; stop(); if(kind==='hood') return map.fitBounds(x.box,{padding:SMALL.matches?20:70,maxZoom:15.4,pitch:map.getPitch(),bearing:map.getBearing(),duration:city.still?0:1700}); const big=kind==='project'&&SH[x.shape]&&SH[x.shape].build, tall=big?Math.max(...SH[x.shape].build.map(b=>b.h)):0;
   map.flyTo({center:x.at,zoom:x.line?13.2:Math.max(16.3,Math.min(map.getZoom(),17.2))-(tall>50?.2:0),pitch:Math.max(52,map.getPitch()),bearing:map.getBearing(),duration:city.still?0:1900}); }
 function stop(){ map&&map.stop(); }
 
@@ -314,17 +437,18 @@ const filings=Promise.all(['filings.geojson','permits.geojson'].map(f=>J(f).catc
     F.push({at:f.geometry.coordinates,k:gone?'demo':'new',t:gone?'Demolition of multifamily housing':{H:'New house or duplex',M:'New multifamily building',C:'New commercial building'}[q.type[0]]+(q.count>1?' ('+q.count+' permits)':''),a:nice(q.address),d:q.permits[0][0],w:'Permit filed '+day(q.permits[0][0]),n:q.permits[0][1]}); });
   F.forEach((f,i)=>f.i=i); if(tab==='F') draw();
 });
-main.then(()=>{ pick('P'); const p=P.find(q=>q.id===start.p); if(p) loaded.then(()=>show('project',p,!h)); });
+main.then(()=>{ const v=/value=([rqp])-(lot|area)(-raised)?/.exec(start.v); if(v&&map){ val.m=v[1]; val.by=v[2]; val.up=!!v[3]; } pick(v&&map?'V':'P'); const p=P.find(q=>q.id===start.p); if(p) loaded.then(()=>show('project',p,!h)); });
 
 /* ---------- layers ---------- */
-const on={lots:true,transit:true,trees:false,photo:false,dots:false};
-const LAYERS=[['lots','Lot lines'],['transit','Rapid transit'],['dots','Filings and permits'],['trees','Trees'],['photo','Aerial photo']];
+const on={lots:true,transit:true,trees:false,photo:false,dots:false,value:false};
+const LAYERS=[['lots','Lot lines'],['transit','Rapid transit'],['value','Property value'],['dots','Filings and permits'],['trees','Trees'],['photo','Aerial photo']];
 $('layersBox').innerHTML=LAYERS.map(([k,n])=>`<label class="tick"><input type="checkbox" id="l-${k}" ${on[k]?'checked':''}>${n}${k==='transit'?'<span class="key">'+Object.values(LINES).map(l=>`<i style="background:${l.c}"></i>`).join('')+'</span>':''}</label>`).join('');
 $('layersBtn').addEventListener('click',()=>{ const o=$('layersBox').hidden; $('layersBox').hidden=!o; $('layersBtn').setAttribute('aria-expanded',o); });
 document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#layers')){ $('layersBox').hidden=true; $('layersBtn').setAttribute('aria-expanded',false); } });
-LAYERS.forEach(([k])=>$('l-'+k).addEventListener('change',e=>{ on[k]=e.target.checked; apply(k); }));
+LAYERS.forEach(([k])=>$('l-'+k).addEventListener('change',e=>{ flip(k,e.target.checked); if(k==='value'){ legend(); sync(); } }));
+function flip(k,v){ on[k]=v; const c=$('l-'+k); if(c) c.checked=v; if(k==='value'&&v) needValues(); if(map&&map.getLayer('dots')) apply(k); }
 function apply(k){ if(!map) return; const v=on[k]?'visible':'none', set=ids=>ids.forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',v));
-  if(k==='lots') set(['lots']); if(k==='photo') set(['photo']); if(k==='dots') set(['dots']);
+  if(k==='lots') set(['lots']); if(k==='photo') set(['photo']); if(k==='dots') set(['dots']); if(k==='value') paintValues();
   if(k==='transit'){ set(['line-casing','line-red','line-purple','line-blue','stops','stop-names']); if(city.solids.stations) city.solids.stations.hide=!on.transit; city.tiles.forEach(t=>t.dirty=true); }
   if(k==='trees'){ city.trees=on.trees; city.tiles.forEach(t=>t.dirty=true); } map.triggerRepaint(); }
 const LOTS=['interpolate',['linear'],['zoom'],15,.0,15.6,.28,17,.5];
@@ -334,6 +458,12 @@ if(map) Promise.all([loaded,main,J('transit.json').then(t=>{ T=t; }).catch(()=>{
   const ls=map.getStyle().layers, above=ls[ls.findIndex(l=>l.id==='blocks')+1]?.id, below='blocks', W=(a,b,c)=>['interpolate',['linear'],['zoom'],10,a,15,b,18,c];
   await Promise.all(STAGES.map(s=>new Promise(f=>{ const im=new Image(60,60); im.onload=()=>{ map.addImage('s-'+s.k,im,{pixelRatio:2}); f(); }; im.onerror=f; im.src='data:image/svg+xml,'+encodeURIComponent(icon({...s,d:s.d+'<circle cx="12" cy="12" r="11.4" fill="none" stroke="#fff" stroke-width="1.2"/>'},60)); })));
   map.addSource('lots',{type:'vector',url:'pmtiles://'+D+'lots.pmtiles',attribution:'Lots: IndyGIS'});
+  const names=base.find(l=>isLabel(l)&&roads(l)).id, none={visibility:'none'}, up={'fill-extrusion-opacity':.94,'fill-extrusion-vertical-gradient':true};
+  map.addSource('hexes',{type:'geojson',data:fc([]),attribution:'Values: Marion County Assessor, STATS Indiana'}); map.addSource('hood',{type:'geojson',data:fc([])});
+  map.addLayer({id:'val-hex',type:'fill',source:'hexes',layout:none,paint:{'fill-opacity':['interpolate',['linear'],['zoom'],11,.86,15,.62]}},names);
+  map.addLayer({id:'val-lots',type:'fill',source:'lots','source-layer':'lots',layout:none,paint:{'fill-opacity':.9}},names);
+  map.addLayer({id:'hood-line',type:'line',source:'hood',layout:{'line-join':'round'},paint:{'line-color':'#232320','line-width':2.6}},below);
+  values.then(()=>{ const k=320/111320, a=Math.cos(39.77*Math.PI/180); map.getSource('hexes').setData(fc(V.hexes.map(([x,y,r,q,p,n,c])=>{ const o={r,q,sold:n,lots:c,x,y}; if(p) o.p=p; const g=[0,1,2,3,4,5,0].map(i=>[x+k/a*Math.cos(i*Math.PI/3),y+k*Math.sin(i*Math.PI/3)]); return box('Polygon',[g],o); }))); });
   map.addLayer({id:'lots',type:'line',source:'lots','source-layer':'lots',minzoom:15,paint:{'line-color':'#3A3A36','line-opacity':LOTS,'line-width':['interpolate',['linear'],['zoom'],15,.5,18,1.2]}},below);
   map.addSource('sites',{type:'geojson',data:fc([])}); map.addSource('lot',{type:'geojson',data:fc([])});
   map.addLayer({id:'site-fill',type:'fill',source:'sites',paint:{'fill-color':['get','c'],'fill-opacity':['case',['get','on'],.42,.26]}},below);
@@ -346,6 +476,7 @@ if(map) Promise.all([loaded,main,J('transit.json').then(t=>{ T=t; }).catch(()=>{
   map.addSource('stops',{type:'geojson',data:fc(T.stations.map((s,i)=>box('Point',[s.p.reduce((a,q)=>a+q[0],0)/s.p.length,s.p.reduce((a,q)=>a+q[1],0)/s.p.length],{i,n:s.n,c:LINES[s.l[s.l.length>2?0:s.l.length-1]].c})))});
   city.set('stations',(m,at,{station})=>T.stations.forEach((s,i)=>s.p.forEach(q=>station(m,...at(q),q,s.l.map(k=>pale(rgb(LINES[k].c),.18)),16100000+i))));
   if(city.clear.length) map.setFilter('blocks',['!',['in',['coalesce',['get','n'],0],['literal',city.clear]]]);
+  map.addLayer({id:'val-hex-up',type:'fill-extrusion',source:'hexes',layout:none,paint:up},below); map.addLayer({id:'val-lots-up',type:'fill-extrusion',source:'lots','source-layer':'lots',layout:none,paint:up},below);
   map.addLayer(city,above);
   map.addLayer({id:'stops',type:'circle',source:'stops',minzoom:11.5,maxzoom:17,paint:{'circle-radius':['interpolate',['linear'],['zoom'],11.5,2.4,15,5,17,6.5],'circle-color':'#fff','circle-stroke-color':['get','c'],'circle-stroke-width':['interpolate',['linear'],['zoom'],11.5,1.4,15,2.8]}});
   map.addSource('dots',{type:'geojson',data:fc([])});
@@ -356,24 +487,26 @@ if(map) Promise.all([loaded,main,J('transit.json').then(t=>{ T=t; }).catch(()=>{
   map.addLayer({id:'pins',type:'symbol',source:'projects',layout:{'icon-image':['concat','s-',['get','s']],'icon-allow-overlap':true,'icon-size':['interpolate',['linear'],['zoom'],10,['*',.42,['get','z']],15,['*',.72,['get','z']],17,['*',.86,['get','z']]],
     'symbol-sort-key':['-',0,['get','w']],'text-field':['step',['zoom'],['case',['>',['get','w'],390],['get','n'],''],12.6,['get','n']],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],11,12,16,14],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':1.15,'text-justify':'auto','text-max-width':10,'text-line-height':1.12,'text-optional':true},
     paint:{'text-color':'#1E2226','text-halo-color':'#fff','text-halo-width':1.9}});
-  refilter(); mark(); filings.then(()=>{ map.getSource('dots').setData(fc(F.map(f=>box('Point',f.at,{i:f.i,k:f.k})))); refilter(); apply('dots'); });
+  refilter(); mark(); if(on.value) paintValues(); filings.then(()=>{ map.getSource('dots').setData(fc(F.map(f=>box('Point',f.at,{i:f.i,k:f.k})))); refilter(); apply('dots'); if(tab==='F') legend(); });
   window.ready=true;
 });
 let vis='';
 function refilter(){
   if(!map||!map.getSource('projects')) return;
-  const list=tab==='P'?shown():P, key=list.map(p=>p.i).join();
-  if(tab==='F'&&map.getLayer('dots')){ const q=$('q').value.trim().toLowerCase(), k=$('stage').value; map.setFilter('dots',k||q?['in',['get','i'],['literal',F.filter(f=>(!k||f.k===k)&&(!q||(f.a+' '+f.t+' '+(f.c||f.n||'')).toLowerCase().includes(q))).map(f=>f.i)]]:null); }
+  const list=tab==='P'?shown():P.filter(p=>picked.P.has(p.stage)), key=list.map(p=>p.i).join();
+  if(tab==='F'&&map.getLayer('dots')) map.setFilter('dots',ask()||picked.F.size<KINDS.length?['in',['get','i'],['literal',F.filter(fits).map(f=>f.i)]]:null);
   if(key===vis) return; vis=key; refilter.list=list; mark();
   city.set('projects',(m,at,{massing})=>list.forEach(p=>{ const s=SH[p.shape]; if(!s||!s.build) return; const c=pale(rgb(ST[p.stage].c),.30);
     s.build.forEach(b=>{ const rings=b.r.map((r,j)=>{ let q=r.map(at), a=0; q.forEach((u,i)=>{ const v=q[(i+1)%q.length]; a+=u[0]*v[1]-v[0]*u[1]; }); return (a>0)===(j===0)?q:q.reverse(); }); massing(m,rings,b.b,b.h,c,16000000+p.i); }); }),true);
-  city.paint(list.filter(p=>p.k).map(p=>[p.k,pale(rgb(ST[p.stage].c),.34)]));
+  if(city.solids.projects) city.solids.projects.hide=on.value&&tab==='V';
+  city.paint(on.value&&tab==='V'?[]:list.filter(p=>p.k).map(p=>[p.k,pale(rgb(ST[p.stage].c),.34)]));
 }
 function mark(){                                  // sites, pins and the outlined lot, with the open one brought forward
   if(!map||!map.getSource('projects')) return; const list=refilter.list||P, cur=open&&open.kind==='project'?open.x:null;
   map.getSource('projects').setData(fc(list.map(p=>box('Point',p.at,{i:p.i,n:p.name,s:p.stage,on:p===cur,w:(p===cur?1e5:0)+(p.cost||0)+(p.homes||0)/5,z:(p.cost||0)>390?1.12:(p.cost||0)>70||p.homes>250?.92:.76}))));
   map.getSource('sites').setData(fc(list.flatMap(p=>((SH[p.shape]||{}).site||[]).map(r=>box('Polygon',r.map(q=>[...q,q[0]]),{i:p.i,c:ST[p.stage].c,on:p===cur})))));
-  const l=open&&open.kind==='lot'?open.x:null, r=l&&(l.facts&&l.facts.rings||l.rings); map.getSource('lot').setData(fc(r?[box('Polygon',r)]:[]));
+  const zn=open&&open.kind==='zone'?open.x:null, l=open&&open.kind==='lot'?open.x:null, r=zn?zn.z&&zn.z.rings:l&&(l.facts&&l.facts.rings||l.rings); envelope(zn);
+  const hd=open&&open.kind==='hood'?open.x.rings:open&&open.kind==='area'?[open.x.ring]:[]; map.getSource('hood').setData(fc(hd.map(q=>box('Polygon',[q])))); map.getSource('lot').setData(fc(r?[box('Polygon',r)]:[]));
   city.select(cur?(cur.k?0:16000000+cur.i):l&&l.b?l.b.id:open&&open.kind==='building'?open.x.id:0);
 }
 
@@ -387,34 +520,38 @@ if(map){
   map.on('click',e=>{
     const p=[e.point.x,e.point.y], b=[[p[0]-5,p[1]-5],[p[0]+5,p[1]+5]], hit=map.queryRenderedFeatures(b,{layers:['pins','dots','stops'].filter(id=>map.getLayer(id))})[0]; hop++;
     if(hit){ const i=hit.properties.i; return hit.layer.id==='pins'?show('project',P[i]):hit.layer.id==='dots'?show('filing',F[i]):show('station',T.stations[i]); }
+    if(on.value&&(byArea()||val.up)){ const v=map.queryRenderedFeatures(p,{layers:['val-lots-up','val-hex-up','val-hex']})[0]; if(v&&v.layer.id!=='val-lots-up'){ const o=v.properties, at=[o.x,o.y], k=320/111320, h=V.hoods.find(q=>q.rings.some(r=>inRing(at,r))); return show('area',{...o,at,hood:h&&h.n,ring:[0,1,2,3,4,5,0].map(i=>[o.x+k/Math.cos(39.77*Math.PI/180)*Math.cos(i*Math.PI/3),o.y+k*Math.sin(i*Math.PI/3)])}); }
+      if(v){ const r=[v.geometry.coordinates].flat(v.geometry.type==='Polygon'?1:2)[0], n=r.length; return lotPage(r.reduce((s,q)=>s+q[0],0)/n,r.reduce((s,q)=>s+q[1],0)/n); } }
     const g=city.pick(...p); if(g&&g.extra!=null) return g.extra>=100000?show('station',T.stations[g.extra-100000]):show('project',P[g.extra]);
     if(g&&extra.has(g.id)) return show('project',extra.get(g.id));
     if(g) return lotPage(g.lng,g.lat,g);
     const s=map.getLayer('site-fill')&&map.queryRenderedFeatures(p,{layers:['site-fill']})[0]; if(s) return show('project',P[s.properties.i]);
     lotPage(e.lngLat.lng,e.lngLat.lat);
   });
-  let hov=0; map.on('mousemove',e=>{ const n=performance.now(); if(n-hov<90||map.isMoving()) return; hov=n; map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:['pins','dots','stops'].filter(id=>map.getLayer(id))}).length?'pointer':''; });
+  let hov=0; map.on('mousemove',e=>{ const n=performance.now(); if(n-hov<90||map.isMoving()) return; hov=n; map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:['pins','dots','stops'].filter(id=>map.getLayer(id))}).length?'pointer':'';
+    if(on.value&&$('under')){ const f=map.queryRenderedFeatures(e.point,{layers:['val-lots-up','val-hex-up','val-lots','val-hex']})[0], v=f&&f.properties[val.m]; $('under').textContent=v?VAL[val.m].say(/lots/.test(f.layer.id)&&val.m!=='p'?v/10:v)+' under the pointer':''; } });
 }
 
 /* ---------- getting around ---------- */
 const go={in:()=>map.zoomIn(),out:()=>map.zoomOut(),left:()=>map.easeTo({bearing:map.getBearing()+30}),right:()=>map.easeTo({bearing:map.getBearing()-30}),up:()=>map.easeTo({pitch:Math.min(68,map.getPitch()+14)}),down:()=>map.easeTo({pitch:Math.max(0,map.getPitch()-14)}),reset:()=>map.easeTo({pitch:0,bearing:0})};
 if(map) $('nav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) go[b.dataset.m](); });
 $('goDown').addEventListener('click',()=>map&&map.flyTo({center:[-86.1590,39.7668],zoom:SMALL.matches?14.9:15.5,bearing:-24,pitch:56,duration:city.still?0:1800}));
-$('goCounty').addEventListener('click',()=>map&&map.flyTo({center:[-86.1500,39.7750],zoom:SMALL.matches?9.8:10.7,bearing:0,pitch:0,duration:city.still?0:1800}));
+$('goCounty').addEventListener('click',()=>map&&map.flyTo({center:[-86.1500,39.7750],zoom:SMALL.matches?9.8:10.7,bearing:0,pitch:on.value&&val.up?50:0,duration:city.still?0:1800}));
 $('find').addEventListener('submit',async e=>{ e.preventDefault(); const q=$('q').value.trim(); if(!q) return;
-  if(!/^\d+\s/.test(q)&&rows.length){ show(tab==='P'?'project':'filing',rows[0],true); return; } $('say').textContent='Looking…';
+  if(!/^\d+\s/.test(q)&&rows.length){ show(TABS[tab],rows[0],true); return; } $('say').textContent='Looking…';
   try{ const j=await (await fetch('https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer/findAddressCandidates?outSR=4326&maxLocations=6&outFields=Addr_type,StAddr&f=json&SingleLine='+encodeURIComponent(q))).json();
     const k=(j.candidates||[]).filter(c=>c.score>=85).sort((a,b)=>b.score-a.score)[0];
     if(!k){ $('say').textContent='Couldn’t find that address in Marion County.'; return; }
     $('say').textContent=''; $('q').value=''; $('q').blur(); refilter(); draw(); if(map) map.flyTo({center:[k.location.x,k.location.y],zoom:17.4,pitch:52,duration:city.still?0:2000}); lotPage(k.location.x,k.location.y,null,k.attributes.StAddr||k.address);
   }catch(x){ $('say').textContent='The city’s address lookup isn’t answering. Try again in a minute.'; } });
-$('csv').addEventListener('click',()=>{ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"', out=tab==='P'?[['Project','Stage','Type','Location','Cost ($ million)','Homes','Hotel rooms','Floors','Opening','Led by','Status','Source','Latitude','Longitude'],...rows.map(p=>[p.name,ST[p.stage].name,p.kind,p.area,p.cost,p.homes,p.rooms,p.stories,p.open,p.who,p.now,(p.src[0]||[])[1]||p.case,p.at[1],p.at[0]])]:[['Address','Kind','What','When','Number','Latitude','Longitude'],...rows.map(f=>[f.a,KIND[f.k].name,f.t,f.d,f.c||f.n,f.at[1],f.at[0]])];
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'})); a.download=tab==='P'?'indy-major-projects.csv':'indy-filings-and-permits.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
+$('csv').addEventListener('click',()=>{ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"', out=tab==='P'?[['Project','Stage','Type','Location','Cost ($ million)','Homes','Hotel rooms','Floors','Opening','Led by','Status','Source','Latitude','Longitude'],...rows.map(p=>[p.name,ST[p.stage].name,p.kind,p.area,p.cost,p.homes,p.rooms,p.stories,p.open,p.who,p.now,(p.src[0]||[])[1]||p.case,p.at[1],p.at[0]])]:tab==='V'?[['Neighborhood','Median house sale, past 12 months','Median house sale, year before','House sales, past 12 months','Median house, assessed','Sale price / assessment, median','Assessed value per sq ft of lot','Land value per sq ft of lot','Total assessed, taxed property','Lots'],...rows.map(o=>[o.n,o.p,o.was,o.sold,o.av,o.ratio,o.r,o.q,o.total,o.lots])]:[['Address','Kind','What','When','Number','Latitude','Longitude'],...rows.map(f=>[f.a,KIND[f.k].name,f.t,f.d,f.c||f.n,f.at[1],f.at[0]])];
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'})); a.download={P:'indy-major-projects.csv',F:'indy-filings-and-permits.csv',V:'indy-property-value-by-neighborhood.csv'}[tab]; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
 const here=()=>{ const c=map.getCenter(); return map.getZoom().toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5); };
-function sync(){ try{ history.replaceState(null,'','#'+[map?'map='+here()+'/'+map.getBearing().toFixed(0)+'/'+map.getPitch().toFixed(0):'',open&&open.kind==='project'?'p='+open.x.id:''].filter(Boolean).join('&')); }catch(e){} }
+function sync(){ try{ history.replaceState(null,'','#'+[map?'map='+here()+'/'+map.getBearing().toFixed(0)+'/'+map.getPitch().toFixed(0):'',open&&open.kind==='project'?'p='+open.x.id:'',tab==='V'?'value='+val.m+'-'+val.by+(val.up?'-raised':''):''].filter(Boolean).join('&')); }catch(e){} }
 $('to2d').addEventListener('click',()=>{ const l=open&&open.kind==='lot'?'?lot='+open.x.lat.toFixed(6)+','+open.x.lng.toFixed(6):''; const c=map&&map.getCenter(); location.href='/'+l+(map?'#map='+Math.min(19,map.getZoom()+1).toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5):''); });
 addEventListener('hashchange',()=>{ const n=hash(); if(n.p){ const p=P.find(q=>q.id===n.p); if(p&&(!open||open.x!==p)) show('project',p,!n.m); } });
 if(map){
+  let wide=null; map.on('zoomend',()=>{ const w=byArea(); if(w!==wide){ wide=w; if(on.value) legend(); } });
   map.on('moveend',()=>{ sync(); if($('inview').checked&&!open||tab==='F'&&$('sort').value==='near'&&!open) draw(); });
   // Draw at plain resolution while the view is moving, and sharpen once it rests.
   let rest, own=false; const ratio=v=>{ if(map.getPixelRatio()!==v){ own=true; map.setPixelRatio(v); own=false; } };   // resizing fires its own move

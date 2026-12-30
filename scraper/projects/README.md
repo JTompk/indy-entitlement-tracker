@@ -22,6 +22,19 @@ no published height gets a lot and no form. The arena and STEM lab heights are e
 Transportation, layers 4 and 11). Blue Line platforms (`blue_bars.json`) are measured off IndyGo's February 2026
 plan drawings; the airport and Cumberland ends come from IndyGo's 2018 station layer and are marked, not drawn.
 
-## Lots: docs/data/lots.pmtiles
+## Pictures: docs/img/projects
 
-`scraper/parcels.py`, from the city's parcel outlines. No owner names.
+`pictures.py` adds one to each project: a photo where `pictures.json` lists one, otherwise the city's spring 2026
+aerial of the site. Only list photos that are freely licensed or that we have permission to show, and credit them.
+Run it after changing the project list, since it writes the `img` part of each line.
+
+## Lots and property values: docs/data/lots.pmtiles, docs/data/value_areas.json
+
+`scraper/parcels.py`, by hand, every month or two. Outlines and assessed values come from the city, sale prices
+from the sales forms Indiana publishes (STATS Indiana). On each lot: `r` and `q` are assessed value and land value
+per square foot of ground, in tenths of a dollar; `p` and `d` are the last sale and its month; `x` marks property
+that isn't taxed. No names of owners, buyers or sellers are requested, read or stored.
+
+## What the zoning allows
+
+`docs/lib/zoning.js` runs the Build page's own math (`docs/lot-yield.js`) for the lot picked on the 3D map.

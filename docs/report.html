@@ -808,6 +808,7 @@ $('askForm').addEventListener('submit',async e=>{
 <script>
 (function(){
   if(window.self!==window.top){
+    document.documentElement.classList.add('embedded');
     /* embedded: tell the page around us how tall we are, so its frame fits and never scrolls inside */
     var post=function(){try{parent.postMessage({type:'indyimby-parking-height',h:Math.ceil(document.documentElement.getBoundingClientRect().height)},'*')}catch(e){}};
     if(window.ResizeObserver) new ResizeObserver(post).observe(document.body);

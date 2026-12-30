@@ -58,11 +58,11 @@ function lathe(m,x,y,line,sides,id){
 }
 
 /* a proposed building: plain walls that know their own size, so the shader can draw floors and edges */
-function massing(m,rings,b,h,c,id){
+function massing(m,rings,b,h,c,id,mat=127){            // mat 126: glass, with edges but no floors
   rings.forEach(r=>{ for(let j=0;j<r.length;j++){ const p=r[j], q=r[(j+1)%r.length], L=Math.hypot(q[0]-p[0],q[1]-p[1]), H=h-b; if(L<.05) continue;
-    const nx=(q[1]-p[1])/L, ny=-(q[0]-p[0])/L, s=m.n; [[p,0],[q,L]].forEach(([k,u])=>[[b,0],[h,H]].forEach(([z,v])=>m.v(k[0],k[1],z,u,v,L,H,nx,ny,0,c,127,id))); m.tri(s,s+2,s+3); m.tri(s,s+3,s+1); } });
+    const nx=(q[1]-p[1])/L, ny=-(q[0]-p[0])/L, s=m.n; [[p,0],[q,L]].forEach(([k,u])=>[[b,0],[h,H]].forEach(([z,v])=>m.v(k[0],k[1],z,u,v,L,H,nx,ny,0,c,mat,id))); m.tri(s,s+2,s+3); m.tri(s,s+3,s+1); } });
   const pts=[], holes=[]; rings.forEach((r,k)=>{ if(k) holes.push(pts.length/2); r.forEach(p=>pts.push(p[0],p[1])); });
-  const s=m.n, f=earcut(pts,holes); for(let k=0;k<pts.length;k+=2) m.v(pts[k],pts[k+1],h,9,9,99,99,0,0,1,c,127,id); for(let k=0;k<f.length;k+=3) m.tri(s+f[k],s+f[k+1],s+f[k+2]);
+  const s=m.n, f=earcut(pts,holes); for(let k=0;k<pts.length;k+=2) m.v(pts[k],pts[k+1],h,9,9,99,99,0,0,1,c,mat,id); for(let k=0;k<f.length;k+=3) m.tri(s+f[k],s+f[k+1],s+f[k+2]);
 }
 /* a rapid bus station, sized like IndyGo's: a 75-foot platform 14 inches high, ramps, a canopy, shelters and a sign */
 const PAVE=[232,230,224], WOOD=[176,116,66], LANE=[178,74,66], DARK=[96,98,102];
@@ -105,7 +105,8 @@ export function buildTile(vt, meters, tx, ty, towers=[], {clear=new Set(),tint=n
   if(tl) for(let k=0;k<tl.length;k++){ const f=tl.feature(k), h=f.properties.h; f.loadGeometry().forEach(q=>q.forEach(p=>tr.push(p.x*s,-p.y*s,h,(seed=(seed*16807)%2147483647)/2147483647))); }
   // shuffled, so that drawing only the first part of the list thins a far-off wood evenly
   for(let k=tr.length/4-1;k>0;k--){ const j=((seed=(seed*16807)%2147483647)%(k+1)); for(let q=0;q<4;q++){ const v=tr[k*4+q]; tr[k*4+q]=tr[j*4+q]; tr[j*4+q]=v; } }
-  let top=6; info.forEach(o=>{ if(o.h>top) top=o.h; }); return {...m.buffers(), trees:new Float32Array(tr), info, top:Math.max(top,tr.length?30:0)};
+  let top=6; info.forEach(o=>{ if(o.h>top) top=o.h; }); const box=[0,-meters,meters,0]; for(let k=0;k<m.f.length;k+=7){ const x=m.f[k], y=m.f[k+1]; if(x<box[0]) box[0]=x; if(x>box[2]) box[2]=x; if(y<box[1]) box[1]=y; if(y>box[3]) box[3]=y; }   // big buildings reach past their square
+  return {...m.buffers(), trees:new Float32Array(tr), info, box, top:Math.max(top,tr.length?30:0)};
 }
 
 /* a lumpy crown on a trunk, one unit tall and one unit in radius */
@@ -124,24 +125,26 @@ function treeMesh(detail){
 /* ---------- shaders ---------- */
 const BV=`#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec4 q; layout(location=2) in vec4 n; layout(location=3) in vec4 c; layout(location=4) in vec4 id;
-uniform mat4 u_m; uniform vec3 u_sun; uniform float u_shadow, u_grow; uniform vec4 u_tint[48];
+uniform mat4 u_m; uniform vec3 u_sun; uniform float u_shadow, u_grow; uniform vec4 u_tint[48]; uniform vec3 u_gone[8]; uniform int u_goners;
 flat out float v_band; out vec4 v_q; out vec3 v_n; out vec3 v_c; flat out float v_mat; flat out vec3 v_id; out float v_z; out vec2 v_xy;
 void main(){ vec3 w=p; w.z*=u_grow; if(u_shadow>.5) w=vec3(w.xy-u_sun.xy/u_sun.z*w.z,.12);
-  v_q=q; v_n=n.xyz; v_c=c.rgb; v_mat=floor(n.w*127.+.5); v_band=v_mat>126.?1.:0.; int k=int(v_mat); if(k>0&&k<48){ v_c=mix(v_c,u_tint[k].rgb,u_tint[k].a); v_band=u_tint[k].a>0.?1.:0.; } v_id=id.rgb; v_z=p.z; v_xy=p.xy; gl_Position=u_m*vec4(w,1.); }`;
+  v_q=q; v_n=n.xyz; v_c=c.rgb; v_mat=floor(n.w*127.+.5); v_band=v_mat>125.?1.:0.; int k=int(v_mat); if(k>0&&k<48){ v_c=mix(v_c,u_tint[k].rgb,u_tint[k].a); v_band=u_tint[k].a>0.?1.:0.; } v_id=id.rgb; v_z=p.z; v_xy=p.xy; gl_Position=u_m*vec4(w,1.);
+  for(int g=0;g<u_goners;g++) if(distance(id.rgb,u_gone[g])<.001) gl_Position=vec4(2.,2.,2.,1.); }`;
 const BF=`#version 300 es
 precision highp float;
 flat in float v_band; in vec4 v_q; in vec3 v_n; in vec3 v_c; flat in float v_mat; flat in vec3 v_id; in float v_z; in vec2 v_xy;
-uniform vec3 u_sun, u_sel; uniform float u_mode, u_alpha; out vec4 o;
+uniform vec3 u_sun, u_sel; uniform float u_mode, u_alpha, u_size; uniform sampler2D u_val; out vec4 o;
 void main(){
   if(u_mode>2.5){ o=vec4(1.); return; }
   if(u_mode>1.5){ o=vec4(v_id,1.); return; }
   if(u_mode>.5){ o=vec4(.10,.12,.18,.20); return; }
   vec3 n=normalize(v_n); float d=max(dot(n,u_sun),0.), wall=1.-smoothstep(.1,.5,n.z);
   float slope=(1.-smoothstep(.80,.985,n.z))*(1.-wall);      // tilted roofs, a step darker than level ones
-  vec3 c=v_c*(.53+.05*n.x+.62*d)*(1.-.12*slope)*mix(1.,mix(.86,1.,smoothstep(0.,6.,v_z)),wall);
+  vec3 base=v_c; if(u_size>0.&&v_mat<48.&&v_band<.5){ vec4 t=texture(u_val,(vec2(v_xy.x,-v_xy.y)/u_size+.25)/1.5); base=mix(base,t.rgb*(.86+.14*n.z),step(.5,t.a)); }
+  vec3 c=base*(.53+.05*n.x+.62*d)*(1.-.12*slope)*mix(1.,mix(.86,1.,smoothstep(0.,6.,v_z)),wall);
   if(v_band>.5){                                               // floors, and the edges of a sketched form
-    float f=v_z/3.6, w=fwidth(f); c*=1.-.20*wall*(1.-smoothstep(.10,.10+w*1.5,abs(fract(f)-.5)*2.-.0))*clamp(1.6-w*3.,0.,1.);
-    if(v_mat>126.){ vec2 e=min(v_q.xy,v_q.zw-v_q.xy); float g=fwidth(v_q.x)+fwidth(v_q.y); c*=1.-.45*(1.-smoothstep(.0,max(.35,g*1.3),min(e.x,e.y))); } }
+    float f=v_z/3.6, w=fwidth(f); if(v_mat>126.||v_mat<125.) c*=1.-.20*wall*(1.-smoothstep(.10,.10+w*1.5,abs(fract(f)-.5)*2.-.0))*clamp(1.6-w*3.,0.,1.);
+    if(v_mat>125.){ vec2 e=min(v_q.xy,v_q.zw-v_q.xy); float g=fwidth(v_q.x)+fwidth(v_q.y); c*=1.-.45*(1.-smoothstep(.0,max(.35,g*1.3),min(e.x,e.y))); } }
   if(distance(v_id,u_sel)<.001) c=mix(c,vec3(.98,.85,.5),v_band>.5?.3:.55);
   o=vec4(c,u_alpha); }`;
 const TV=`#version 300 es
@@ -169,7 +172,7 @@ function mul(a,b){ const o=new Float64Array(16); for(let c=0;c<4;c++) for(let r=
 
 /* ---------- the map layer ---------- */
 export class CityLayer {
-  constructor(url,{max=22,shade=1536,onGroup=()=>{},onBusy=()=>{}}={}){ Object.assign(this,{id:'city',type:'custom',renderingMode:'3d',max,shade,onGroup,onBusy}); this.src=new PMTiles(url); this.towers=fetch(url.replace(/[^/]+$/,'towers.json')).then(r=>r.json()).catch(()=>[]); this.tiles=new Map(); this.sel=[0,0,0]; this.busy=0; this.trees=true; this.solids={}; this.tint=new Float32Array(48*4); this.marks={}; this.ready=Promise.resolve(); }
+  constructor(url,{max=22,shade=1536,onGroup=()=>{},onBusy=()=>{}}={}){ Object.assign(this,{id:'city',type:'custom',renderingMode:'3d',max,shade,onGroup,onBusy}); this.src=new PMTiles(url); this.towers=fetch(url.replace(/[^/]+$/,'towers.json')).then(r=>r.json()).catch(()=>[]); this.tiles=new Map(); this.sel=[0,0,0]; this.busy=0; this.trees=true; this.solids={}; this.tint=new Float32Array(48*4); this.marks={}; this.gone=new Float32Array(24); this.goners=0; this.ready=Promise.resolve(); }
   onAdd(map,gl){
     this.map=map; this.gl=gl; this.B=program(gl,BV,BF); this.T=program(gl,TV,TF); this.G=program(gl,GV,GF);
     this.quad=gl.createVertexArray(); gl.bindVertexArray(this.quad); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0); gl.bindVertexArray(null);
@@ -191,7 +194,7 @@ export class CityLayer {
     for(const [k,t] of this.tiles) if(!keep.has(k)){ this.drop(k,t); }
     w.forEach(([d,x,y])=>{ const k=x+'/'+y; if(!this.tiles.has(k)) this.load(k,x,y); });
   }
-  drop(k,t){ const gl=this.gl; this.tiles.delete(k); if(t.shade) gl.deleteTexture(t.shade); if(t.vao){ [t.vb,t.ib,t.xb].forEach(b=>b&&gl.deleteBuffer(b)); gl.deleteVertexArray(t.vao); (t.tv||[]).forEach(v=>gl.deleteVertexArray(v)); this.onGroup(t.g,false); } }
+  drop(k,t){ const gl=this.gl; this.tiles.delete(k); if(t.shade) gl.deleteTexture(t.shade); if(t.vt) gl.deleteTexture(t.vt); if(t.vao){ [t.vb,t.ib,t.xb].forEach(b=>b&&gl.deleteBuffer(b)); gl.deleteVertexArray(t.vao); (t.tv||[]).forEach(v=>gl.deleteVertexArray(v)); this.onGroup(t.g,false); } }
   async load(k,x,y){
     const t={x,y,g:tileGroup(x,y)}; this.tiles.set(k,t); this.onBusy(++this.busy);
     try{
@@ -199,7 +202,7 @@ export class CityLayer {
       await (this.queue=(this.queue||Promise.resolve()).then(()=>new Promise(f=>setTimeout(f,0))));   // one tile per frame
       if(this.tiles.get(k)!==t) return;
       const lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/N))); t.scale=1/(EARTH*Math.cos(lat)); t.meters=1/N/t.scale;
-      const d=buildTile(new VectorTile(new Pbf(new Uint8Array(r.data))),t.meters,x,y,await this.towers,this.marks); t.info=d.info; t.top=d.top; this.upload(t,d); this.onGroup(t.g,true); this.stale(x,y); this.map.triggerRepaint();
+      const d=buildTile(new VectorTile(new Pbf(new Uint8Array(r.data))),t.meters,x,y,await this.towers,this.marks); t.info=d.info; t.top=d.top; t.box=d.box; this.upload(t,d); this.onGroup(t.g,true); this.dye(t); this.stale(x,y); this.map.triggerRepaint();
     }catch(e){ console.warn('3D tile',k,e); this.tiles.delete(k); }
     finally{ this.onBusy(--this.busy); }
   }
@@ -217,29 +220,41 @@ export class CityLayer {
     [[0,3,gl.FLOAT,0,0],[1,4,gl.FLOAT,0,12],[2,4,gl.BYTE,1,28],[3,4,gl.UNSIGNED_BYTE,1,32],[4,4,gl.UNSIGNED_BYTE,1,36]].forEach(([l,s,ty,nm,o])=>{ gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,s,ty,!!nm,40,o); });
   }
   /* what goes on top of the surveyed city: proposed buildings and transit stations */
-  set(name,build,see=false){                        // one mesh, in metres around the middle of downtown
+  set(name,build,see=0,cast=true){  // see: how solid, if you can see through it                        // one mesh, in metres around the middle of downtown
     const lat=39.7685, x=8543, y=12427, scale=1/(EARTH*Math.cos(lat*Math.PI/180)), meters=1/N/scale, m=new Mesh();
     const at=([lng,la])=>[((lng+180)/360*N-x)*meters, -((1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*N-y)*meters];
-    build(m,at,{massing,station}); const d=m.buffers(), o={x,y,scale,meters,see,d,born:0}, old=this.solids[name];
+    build(m,at,{massing,station}); const d=m.buffers(), o={x,y,scale,meters,see:see===true?.84:see,cast,d,born:0}, old=this.solids[name];
     if(old&&old.vao&&this.gl){ this.gl.deleteVertexArray(old.vao); this.gl.deleteBuffer(old.vb); this.gl.deleteBuffer(old.ib); }
-    this.solids[name]=o; if(this.gl){ this.send(o); this.tiles.forEach(t=>t.dirty=true); this.map.triggerRepaint(); }
+    this.solids[name]=o; if(this.gl){ this.send(o); if(cast) this.tiles.forEach(t=>t.dirty=true); this.map.triggerRepaint(); }
   }
   send(o){ if(o.d.idx.length) this.buffers(o,o.d); this.gl.bindVertexArray(null); }
   paint(list){ this.tint.fill(0); list.forEach(([k,c])=>this.tint.set([c[0]/255,c[1]/255,c[2]/255,.72],k*4)); this.map&&this.map.triggerRepaint(); }
+  // leave out these buildings, to show what could stand in their place
+  hideIds(ids){ this.gone.fill(9); this.goners=Math.min(8,ids.length); ids.slice(0,8).forEach((id,k)=>this.gone.set([(id&255)/255,(id>>8&255)/255,(id>>16&255)/255],k*3)); this.map.triggerRepaint(); }
+  idsIn(ring){ const out=[]; this.tiles.forEach(t=>t.info&&t.info.forEach((o,id)=>{ const x=(t.x+o.at[0]/t.meters)/N*360-180, y=Math.atan(Math.sinh(Math.PI*(1-2*(t.y-o.at[1]/t.meters)/N)))*180/Math.PI; let c=false; for(let i=0,j=ring.length-1;i<ring.length;j=i++) if((ring[i][1]>y)!==(ring[j][1]>y)&&x<(ring[j][0]-ring[i][0])*(y-ring[i][1])/(ring[j][1]-ring[i][1])+ring[i][0]) c=!c; if(c) out.push([o.A,id]); })); return out.sort((a,b)=>b[0]-a[0]).map(q=>q[1]); }
+  /* color the buildings by something about their lot: paint(x,y) gives a picture of one square, colored lot by lot */
+  color(paint){ this.lotPaint=paint; this.tiles.forEach(t=>{ t.vals=null; if(paint) this.dye(t); }); this.map.triggerRepaint(); }
+  dye(t){ const p=this.lotPaint; if(!p) return; p(t.x,t.y).then(c=>{ if(this.lotPaint===p&&this.tiles.get(t.x+'/'+t.y)===t){ t.vals=c; t.wet=true; this.map.triggerRepaint(); } }).catch(()=>{}); }
+  soak(gl){
+    for(const t of this.tiles.values()) if(t.wet&&t.vals){ t.wet=false; if(!t.vt) t.vt=gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,t.vt); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB5_A1,gl.RGBA,gl.UNSIGNED_SHORT_5_5_5_1,t.vals); [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,...q)); gl.bindTexture(gl.TEXTURE_2D,null); gl.activeTexture(gl.TEXTURE0); t.vals=true; }
+  }
   stale(x,y){ for(const t of this.tiles.values()) if(Math.abs(t.x-x)<2&&Math.abs(t.y-y)<2) t.dirty=true; }
   matrix(t,main=this.main){ const s=t.scale; return new Float32Array(mul(main,[s,0,0,0, 0,-s,0,0, 0,0,s,0, t.x/N,t.y/N,0,1])); }
   out(t){                                         // wholly off screen?
-    const m=t.mat, M=t.meters, h=t.top||30; let l=0,r=0,b=0,u=0,n=0;
-    for(let k=0;k<8;k++){ const x=k&1?M:0, y=k&2?-M:0, z=k&4?h:0, X=m[0]*x+m[4]*y+m[8]*z+m[12], Y=m[1]*x+m[5]*y+m[9]*z+m[13], W=m[3]*x+m[7]*y+m[11]*z+m[15]; l+=X<-W; r+=X>W; b+=Y<-W; u+=Y>W; n+=W<=0; }
+    const m=t.mat, M=t.meters, [x0,y0,x1,y1]=t.box||[0,-M,M,0], h=t.top||30; let l=0,r=0,b=0,u=0,n=0;
+    for(let k=0;k<8;k++){ const x=k&1?x1:x0, y=k&2?y1:y0, z=k&4?h:0, X=m[0]*x+m[4]*y+m[8]*z+m[12], Y=m[1]*x+m[5]*y+m[9]*z+m[13], W=m[3]*x+m[7]*y+m[11]*z+m[15]; l+=X<-W; r+=X>W; b+=Y<-W; u+=Y>W; n+=W<=0; }
     return l===8||r===8||b===8||u===8||n===8;
   }
-  use(prog,mode,shadow,grow=1){ const gl=this.gl,{p,u}=prog; gl.useProgram(p); gl.uniform3fv(u.u_sun,SUN); gl.uniform1f(u.u_mode,mode); gl.uniform1f(u.u_shadow,shadow?1:0); gl.uniform1f(u.u_grow,grow); if(u.u_sel) gl.uniform3fv(u.u_sel,this.sel); if(u.u_alpha) gl.uniform1f(u.u_alpha,1); if(u['u_tint[0]']) gl.uniform4fv(u['u_tint[0]'],this.tint); return u; }
+  use(prog,mode,shadow,grow=1){ const gl=this.gl,{p,u}=prog; gl.useProgram(p); gl.uniform3fv(u.u_sun,SUN); gl.uniform1f(u.u_mode,mode); gl.uniform1f(u.u_shadow,shadow?1:0); gl.uniform1f(u.u_grow,grow); if(u.u_sel) gl.uniform3fv(u.u_sel,this.sel); if(u.u_alpha) gl.uniform1f(u.u_alpha,1); if(u.u_goners){ gl.uniform1i(u.u_goners,this.goners); gl.uniform3fv(u['u_gone[0]'],this.gone); } if(u.u_size&&u.u_val){ gl.uniform1f(u.u_size,0); gl.uniform1i(u.u_val,1); } if(u['u_tint[0]']) gl.uniform4fv(u['u_tint[0]'],this.tint); return u; }
   each(prog,mode,shadow,fn){
     const gl=this.gl, u=this.use(prog,mode,shadow), now=performance.now();
     for(const t of this.tiles.values()) if(t.vao&&!t.off){ const g=Math.min(1,(now-t.born)/650); if(g<1) this.anim=true; gl.uniformMatrix4fv(u.u_m,false,t.mat); gl.uniform1f(u.u_grow,this.still?1:1-(1-g)**3); fn(t); }
   }
   /* Shadows never move, so each tile's are drawn once, from above, into a picture that is laid on the ground after that. */
   prerender(gl){
+    if(this.lotPaint) this.soak(gl);
+    if(this.off) return;
     if(this.map.isMoving()) return;               // this takes a moment, so never in the middle of a drag
     let next=null; for(const t of this.tiles.values()) if(t.vao&&t.dirty&&!t.off&&(!t.shade||!this.busy)&&(!next||!t.shade&&next.shade||!t.shade===!next.shade&&(t.d||0)<(next.d||0))) next=t;
     if(!next) return; const t=next, z=this.shade, M=t.meters; t.dirty=false;
@@ -251,14 +266,14 @@ export class CityLayer {
     gl.viewport(0,0,z,z); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST); gl.colorMask(true,true,true,true); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
     const flat=(x,y)=>new Float32Array([2/M,0,0,0, 0,2/M,0,0, 0,0,0,0, 2*x/M-1,2*y/M+1,0,1]), near=[...this.tiles.values()].filter(q=>q.vao&&Math.abs(q.x-t.x)<2&&Math.abs(q.y-t.y)<2);
     let u=this.use(this.B,3,true); near.forEach(q=>{ gl.uniformMatrix4fv(u.u_m,false,flat((q.x-t.x)*M,(t.y-q.y)*M)); gl.bindVertexArray(q.vao); gl.drawElements(gl.TRIANGLES,q.n,gl.UNSIGNED_INT,0); });
-    Object.values(this.solids).forEach(o=>{ if(!o.vao||o.hide) return; const f=o.meters/M, m=flat((o.x-t.x)*M,(t.y-o.y)*M); m[0]/=f; m[5]/=f; gl.uniformMatrix4fv(u.u_m,false,m); gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_INT,0); });
+    Object.values(this.solids).forEach(o=>{ if(!o.vao||o.hide||!o.cast) return; const f=o.meters/M, m=flat((o.x-t.x)*M,(t.y-o.y)*M); m[0]/=f; m[5]/=f; gl.uniformMatrix4fv(u.u_m,false,m); gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_INT,0); });
     if(this.trees){ u=this.use(this.T,3,true); near.forEach(q=>{ if(!q.trees) return; gl.uniformMatrix4fv(u.u_m,false,flat((q.x-t.x)*M,(t.y-q.y)*M)); gl.bindVertexArray(q.tv[1]); gl.drawElementsInstanced(gl.TRIANGLES,this.tm[1].n,gl.UNSIGNED_SHORT,0,q.trees); }); }
     gl.bindVertexArray(null); gl.generateMipmap(gl.TEXTURE_2D); gl.bindTexture(gl.TEXTURE_2D,null); gl.bindFramebuffer(gl.FRAMEBUFFER,null); this.map.triggerRepaint();
   }
   render(gl,args){
-    this.main=args.defaultProjectionData.mainMatrix; this.anim=false; const close=this.map.getZoom()>16.2, c=this.map.getCenter(), cx=(c.lng+180)/360*N, cy=(1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)/2*N;
+    this.main=args.defaultProjectionData.mainMatrix; if(this.off) return; this.anim=false; const close=this.map.getZoom()>16.2, c=this.map.getCenter(), cx=(c.lng+180)/360*N, cy=(1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)/2*N;
     for(const t of this.tiles.values()) if(t.vao){ t.mat=this.matrix(t); t.off=this.out(t); t.d=Math.hypot(Math.max(t.x-cx,cx-t.x-1,0),Math.max(t.y-cy,cy-t.y-1,0)); }
-    const solids=t=>{ gl.bindVertexArray(t.vao); gl.drawElements(gl.TRIANGLES,t.n,gl.UNSIGNED_INT,0); };
+    const solids=t=>{ if(this.lotPaint&&t.vt&&t.vals){ gl.uniform1f(this.B.u.u_size,t.meters); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,t.vt); gl.activeTexture(gl.TEXTURE0); } else gl.uniform1f(this.B.u.u_size,0); gl.bindVertexArray(t.vao); gl.drawElements(gl.TRIANGLES,t.n,gl.UNSIGNED_INT,0); };
     const woods=t=>{ if(!t.trees) return; const k=t.d<.12&&close?0:t.d<.7?1:2; gl.bindVertexArray(t.tv[k]); gl.drawElementsInstanced(gl.TRIANGLES,this.tm[k].n,gl.UNSIGNED_SHORT,0,Math.ceil(t.trees*(t.d>1.4?.45:t.d>.7?.7:1))); };
     gl.disable(gl.CULL_FACE); gl.disable(gl.STENCIL_TEST); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -268,16 +283,16 @@ export class CityLayer {
     this.each(this.B,0,false,solids); if(this.trees) this.each(this.T,0,false,woods);
     const near=this.map.getZoom()>13;
     if(near) for(const o of Object.values(this.solids)) if(o.vao&&!o.hide){ const u=this.use(this.B,0,false); gl.uniformMatrix4fv(u.u_m,false,this.matrix(o));
-      if(o.see){ gl.colorMask(false,false,false,false); solids(o); gl.colorMask(true,true,true,true); gl.enable(gl.BLEND); gl.uniform1f(u.u_alpha,.84); }
+      if(o.see){ gl.colorMask(false,false,false,false); solids(o); gl.colorMask(true,true,true,true); gl.enable(gl.BLEND); gl.uniform1f(u.u_alpha,o.see); }
       solids(o); gl.disable(gl.BLEND); }
     gl.bindVertexArray(null); let more=this.anim; if(!this.map.isMoving()) for(const t of this.tiles.values()) if(t.dirty&&t.vao&&!t.off&&(!t.shade||!this.busy)) more=true; if(more) this.map.triggerRepaint();
   }
   pick(x,y){                                      // draw ids into one pixel and read it back
-    const gl=this.gl; if(!this.main) return null; const c=gl.canvas, r=c.width/c.clientWidth;
+    const gl=this.gl; if(!this.main||this.off) return null; const c=gl.canvas, r=c.width/c.clientWidth;
     if(!this.fb){ this.fb=gl.createFramebuffer(); const q=gl.createTexture(), d=gl.createRenderbuffer(); gl.bindTexture(gl.TEXTURE_2D,q); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.bindRenderbuffer(gl.RENDERBUFFER,d); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,1,1); gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,q,0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d); }
     gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb); gl.viewport(-Math.round(x*r),-Math.round(c.height-y*r),c.width,c.height); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.depthRange(0,1); gl.colorMask(true,true,true,true); gl.clearColor(0,0,0,0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     this.each(this.B,2,false,t=>{ gl.bindVertexArray(t.vao); gl.drawElements(gl.TRIANGLES,t.n,gl.UNSIGNED_INT,0); });
-    for(const o of Object.values(this.solids)) if(o.vao&&!o.hide){ const u=this.use(this.B,2,false); gl.uniformMatrix4fv(u.u_m,false,this.matrix(o)); gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_INT,0); }
+    for(const o of Object.values(this.solids)) if(o.vao&&!o.hide&&o.cast){ const u=this.use(this.B,2,false); gl.uniformMatrix4fv(u.u_m,false,this.matrix(o)); gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_INT,0); }
     const o=new Uint8Array(4); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,o); gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER,null); this.map.painter&&this.map.painter.context.setDirty(); this.map.triggerRepaint();
     if(!o[3]) return null; const id=o[0]|o[1]<<8|o[2]<<16; if(id>=16000000&&id<16700000) return {extra:id-16000000};
     for(const t of this.tiles.values()){ const i=t.info&&t.info.get(id); if(i) return {id,...i,lng:(t.x+i.at[0]/t.meters)/N*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*(t.y-i.at[1]/t.meters)/N)))*180/Math.PI}; }

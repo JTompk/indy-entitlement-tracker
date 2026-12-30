@@ -11,12 +11,12 @@ export const size=s=>!s?'':s>=43560?(s/43560).toFixed(s>=435600?0:1)+' acres':s.
 
 const district=z=>String(z||'').trim().replace(/^D(?=[APS\d])/,'D-').replace(/^C(?=[S\d])/,'C-').replace(/^(I|MU|SU|HD|CBD|PK|UQ|SZ)(?=\d)/,'$1-');
 
-function tile(x,y){                                // every lot in one square: its number, address, size and rings in tile units
+export function tile(x,y){                                // every lot in one square: its number, address, size and rings in tile units
   const k=x+'/'+y; if(cache.has(k)){ const v=cache.get(k); cache.delete(k); cache.set(k,v); return v; }
   const job=src.getZxy(Z,x,y).then(r=>{ if(!r) return []; const l=new VectorTile(new Pbf(new Uint8Array(r.data))).layers.lots, out=[]; if(!l) return out;
     for(let i=0;i<l.length;i++){ const f=l.feature(i), rings=f.loadGeometry(); let a=1e9,b=1e9,c=-1e9,d=-1e9; rings.forEach(r=>r.forEach(p=>{ if(p.x<a)a=p.x; if(p.x>c)c=p.x; if(p.y<b)b=p.y; if(p.y>d)d=p.y; })); out.push({...f.properties,rings,box:[a,b,c,d]}); }
     return out; }).catch(()=>{ cache.delete(k); return []; });
-  cache.set(k,job); if(cache.size>80) cache.delete(cache.keys().next().value); return job;
+  cache.set(k,job); if(cache.size>120) cache.delete(cache.keys().next().value); return job;
 }
 const toTile=(lng,lat)=>[(lng+180)/360*N,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*N];
 const toLngLat=(x,y)=>[x/N*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y/N)))*180/Math.PI];
@@ -30,7 +30,7 @@ export async function lotAt(lng,lat,address){
   if(!hit&&address){ const want=String(address).toUpperCase().split(',')[0].trim(), far=f=>Math.min(...f.rings[0].map((p,i,r)=>{ const q=r[(i+1)%r.length], dx=q.x-p.x, dy=q.y-p.y, t=Math.max(0,Math.min(1,((px-p.x)*dx+(py-p.y)*dy)/(dx*dx+dy*dy||1))); return Math.hypot(p.x+t*dx-px,p.y+t*dy-py); }));
     const by=list.filter(f=>f.box[0]<px+400&&f.box[2]>px-400&&f.box[1]<py+400&&f.box[3]>py-400).map(f=>[far(f)-(f.a===want?300:0),f]).filter(q=>q[0]<130).sort((a,b)=>a[0]-b[0])[0]; hit=by&&by[1];
     if(hit) [lng,lat]=middle(hit,X,Y); }
-  return hit?{id:hit.i,address:nice(hit.a),sqft:hit.s,rings:hit.rings.map(r=>r.map(p=>toLngLat(X+p.x/4096,Y+p.y/4096))),lng,lat}:null;
+  return hit?{id:hit.i,address:nice(hit.a),sqft:hit.s,per:hit.r&&hit.r/10,ground:hit.q&&hit.q/10,exempt:!!hit.x,sold:hit.p?{price:hit.p,on:hit.d}:null,rings:hit.rings.map(r=>r.map(p=>toLngLat(X+p.x/4096,Y+p.y/4096))),lng,lat}:null;
 }
 function middle(f,X,Y){                            // a point surely inside: halfway along the widest cut through the lot's center
   const y=(f.box[1]+f.box[3])/2+.37, xs=[]; f.rings.forEach(r=>{ for(let i=0,j=r.length-1;i<r.length;j=i++) if((r[i].y>y)!==(r[j].y>y)) xs.push((r[j].x-r[i].x)*(y-r[i].y)/(r[j].y-r[i].y)+r[i].x); });
