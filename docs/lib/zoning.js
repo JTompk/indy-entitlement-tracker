@@ -1,7 +1,7 @@
 /* What the zoning allows on one lot: the shape a building has to fit inside, and the uses.
    The math and the standards are the Build page's own (lot-yield.js, data/dimensional.json, data/use_matrix.json).
    This file gathers the lot's surroundings from the city and puts the answer in words, for both maps.                          */
-import {esc, n0} from './atlas.js?v=2e22e576';
+import {esc, n0} from './atlas.js?v=b8650076';
 const SVC='https://gis.indy.gov/server/rest/services/MapIndy/Zoning/MapServer/', FIELDS='PARCEL_C,STNUMBER,FULL_STNAME,ESTSQFT,PROPERTY_SUB_CLASS_DESCRIPTION';
 const J=f=>fetch(location.origin+'/data/'+f).then(r=>r.json());
 let ready=null, M=null, D=null, LY=null;

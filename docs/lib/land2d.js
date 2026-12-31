@@ -1,8 +1,8 @@
 /* Land data on the 2D map: the panel, the legend and the clicks. What it shows (measures, colors, totals, wording) comes from
    lib/atlas.js, the same file the 3D map reads, and lib/flat.js colors the ground.                                         */
-import {val, land, need, total, flipRule, kinds, NOW, VAL, IFS, VSORT, measures, ramp, lead, sub, shade, about, areaOf, areaTable, token, readToken, worth, esc, ST, icon, money, table, n0, indexes} from './atlas.js?v=2e22e576';
-import {how} from './guide.js?v=2e22e576';
-import {under} from './lots.js?v=2e22e576';
+import {val, land, need, total, flipRule, kinds, NOW, VAL, IFS, VSORT, measures, ramp, lead, sub, shade, about, areaOf, areaTable, token, readToken, worth, esc, ST, icon, money, table, n0, indexes} from './atlas.js?v=b8650076';
+import {how} from './guide.js?v=b8650076';
+import {under} from './lots.js?v=b8650076';
 export {indexes, token, readToken, val};
 const $=id=>document.getElementById(id), IFTEXT={2:'Up to four homes on house lots'}, CLOSE=16;
 
@@ -41,13 +41,13 @@ export function landView({L,map,flat,pickArea,changed}){
 /* major projects, the same hand-kept list the 3D map draws; stages holds the ones to show */
 export async function projectLayer({L,map,POPUP,stages}){
   const {projects}=await fetch('/data/projects.json').then(r=>r.json()), g=L.layerGroup(), all=projects.map(p=>{ const px=(p.cost||0)>390?26:22; return [p,L.marker([p.at[1],p.at[0]],{icon:L.divIcon({className:'pin',html:icon(ST[p.stage],px),iconSize:[px,px]}),title:p.name,alt:p.name+', '+ST[p.stage].name,riseOnHover:true,zIndexOffset:500})
-    .bindPopup(()=>`<div class="pop land">${p.img?`<img class="shot" src="/img/projects/${esc(p.img.f)}" alt="${esc(p.img.alt)}"><div class="credit">${p.img.url?`<a href="${esc(p.img.url)}" target="_blank" rel="noopener">${esc(p.img.by)}</a>`:esc(p.img.by)}</div>`:''}<div class="stage">${icon(ST[p.stage],16)}${ST[p.stage].name}</div><div class="addr">${esc(p.name)}</div><div class="summary">${esc(p.what)} ${esc(p.now)}</div>${table([['Cost',money(p.cost,p.upto)],['Homes',p.homes&&n0(p.homes)],['Floors',p.stories],['Opening',p.open&&esc(p.open)]])}<div class="acts">${p.src.slice(0,2).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}<a href="/3d#p=${encodeURIComponent(p.id)}">See it in 3D</a></div></div>`,POPUP)]; });
+    .bindPopup(()=>`<div class="pop land">${p.img?`<img class="shot" src="/img/projects/${esc(p.img.f)}" alt="${esc(p.img.alt)}"><div class="credit">${p.img.url?`<a href="${esc(p.img.url)}" target="_blank" rel="noopener">${esc(p.img.by)}</a>`:esc(p.img.by)}</div>`:''}<div class="stage">${icon(ST[p.stage],16)}${ST[p.stage].name}</div><div class="addr">${esc(p.name)}</div><div class="summary">${esc(p.what)} ${esc(p.now)}${p.loose?` <span class="soft">${esc(p.loose.split(',')[0])}.</span>`:''}</div>${table([['Proposed',p.stage==='never'&&(p.year?String(p.year):'Date not confirmed')],['Cost',money(p.cost,p.upto)],['Homes',p.homes&&n0(p.homes)],['Floors',p.stories],['Opening',p.open&&esc(p.open)]])}<div class="acts">${p.src.slice(0,2).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}<a href="/3d#p=${encodeURIComponent(p.id)}">See it in 3D</a></div></div>`,POPUP)]; });
   g.sift=()=>all.forEach(([p,m])=>g[stages.has(p.stage)?'addLayer':'removeLayer'](m)); g.sift(); g.count=k=>all.filter(q=>q[0].stage===k).length; return g;
 }
 
 /* what the zoning allows on one lot: the space a building has to stay inside, seen from above, and what fits in it */
 export async function zoneView({L,map,lot,popup,links}){
-  const Z=await import('./zoning.js?v=2e22e576'), g=L.layerGroup().addTo(map), x={label:lot.address,fit:-1}, set=()=>popup.setContent('<div class="pop land zone">'+Z.zoneHTML(x,links)+'</div>'), street=/^\s*\d+[A-Z]?\s+(?:[NSEW]\s+)?(.+)/i.exec(lot.address||'');
+  const Z=await import('./zoning.js?v=b8650076'), g=L.layerGroup().addTo(map), x={label:lot.address,fit:-1}, set=()=>popup.setContent('<div class="pop land zone">'+Z.zoneHTML(x,links)+'</div>'), street=/^\s*\d+[A-Z]?\s+(?:[NSEW]\s+)?(.+)/i.exec(lot.address||'');
   popup.on('remove',()=>map.removeLayer(g)); set(); try{ x.z=await Z.zoningAt(lot.lng,lot.lat,street&&street[1]); }catch(e){ console.warn(e); x.failed=true; } if(!map.hasLayer(popup)) return;
   const poly=(r,o)=>L.polygon(r.map(([a,b])=>[b,a]),{pane:'lot',interactive:false,...o}).addTo(g), flat=v=>v.filter((s,i)=>v.findIndex(t=>JSON.stringify(t.r)===JSON.stringify(s.r))===i);
   const draw=()=>{ g.clearLayers(); const z=x.z; if(!z||!z.rings) return; z.rings.forEach(r=>poly(r,{color:'#232320',weight:2.6,fill:false}));

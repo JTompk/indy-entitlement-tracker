@@ -114,7 +114,7 @@
   .landkey b{display:block}.landkey .note{color:var(--ink-soft);margin-top:4px;padding:0;border:0;line-height:1.4}.landkey .here{min-height:18px;color:var(--ink);font-weight:500}.landkey .kinds{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-bottom:1px solid var(--hairline);margin-bottom:8px;padding-bottom:5px}.landkey .kinds label{font-size:12.5px;gap:6px;min-height:26px}
   .pop.land table,.pop details table{margin:4px 0 8px}.pop.land td:last-child,.pop details td:last-child{font-family:inherit;font-weight:500}
   .pop details{border-top:1px solid var(--hairline)}.pop details:last-of-type{border-bottom:1px solid var(--hairline)}.pop summary{font-size:13px;font-weight:600;padding:6px 0;cursor:pointer}.pop details p{margin:0 0 6px!important;font-size:12.5px!important}.pop .soft{color:var(--ink-soft)}
-  .pop .shot{display:block;width:100%;max-height:150px;object-fit:cover;object-position:50% 30%;background:var(--hairline)}.pop .credit,.pop .credit a{font-size:11.5px;color:var(--ink-soft)}.pop .stage{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-top:8px}
+  .pop .shot{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 30%;background:var(--hairline)}.pop .credit,.pop .credit a{font-size:11.5px;color:var(--ink-soft)}.pop .stage{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-top:8px}
   .pin{cursor:pointer}.pin svg{display:block}.pin:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:50%}
   .leaflet-heat-pane{mix-blend-mode:multiply;pointer-events:none}
   #map.heat{cursor:crosshair}
@@ -379,9 +379,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
-import {guide, how, termFor} from '/lib/guide.js?v=2e22e576';
-import {LAYERS, LAYER, VALUE, STAGES, ST, icon, layerRows, val} from '/lib/atlas.js?v=2e22e576';
-import {esc, rgb, CATS, CITY_TYPES, CAT, catOf, colorFor, PERMIT_TYPES, TT, PLAIN, nice, projectTitle, TODAY, YEAR_AGO, dayOf, distinct, HEAT_RAMP, heatPoints, heatGrid, heatNear, miles, loadFilings, heatReach, reachName as radiusName} from '/lib/filings.js?v=2e22e576';
+import {guide, how, termFor} from '/lib/guide.js?v=b8650076';
+import {LAYERS, LAYER, VALUE, STAGES, ST, icon, layerRows, val} from '/lib/atlas.js?v=b8650076';
+import {esc, rgb, CATS, CITY_TYPES, CAT, catOf, colorFor, PERMIT_TYPES, TT, PLAIN, nice, projectTitle, TODAY, YEAR_AGO, dayOf, distinct, HEAT_RAMP, heatPoints, heatGrid, heatNear, miles, loadFilings, heatReach, reachName as radiusName} from '/lib/filings.js?v=b8650076';
 const AGENDA_TYPES = ["Tax incentive","DMD contract","MDC Resolution","Historic (IHPC)","Rezoning","Variance / Special Exception",
   "Plat / Subdivision","Development Plan","Modification","Commitment / Covenant","Approval / Appeal","Other"];
 const permitsByCase = {};
@@ -393,7 +393,7 @@ const map = window.map = L.map('map',{minZoom:9,maxZoom:20}).setView([39.7838,-8
 const CREDIT='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> // <a href="https://protomaps.com">Protomaps</a> // Lots: IndyGIS';
 map.attributionControl.addAttribution(CREDIT);
 let flat=null, slow=null, aerialOn=false;
-const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js?v=2e22e576').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
+const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js?v=b8650076').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
   const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/protomaps-leaflet@5.1.0/dist/protomaps-leaflet.js'; document.head.appendChild(sc);
   sc.onload=()=>{
     const url='https://map.indyimby.com/data/indy.pmtiles';
@@ -799,14 +799,14 @@ document.getElementById('viewHeat').addEventListener('click',()=>setView('heat')
 document.getElementById('viewLand').addEventListener('click',()=>setView('land'));
 /* Land data, rapid transit and major projects: the 3D map's layers. lib/atlas.js holds what both maps show. */
 let land2d=null, landUI=null, landAsk=null, pins=null; const extras=new Set((urlq.get('with')||'').split(',').filter(Boolean));
-const landCode=()=>landAsk||(landAsk=import('/lib/land2d.js?v=2e22e576').then(m=>land2d=m).catch(e=>{ landAsk=null; throw e; }));
+const landCode=()=>landAsk||(landAsk=import('/lib/land2d.js?v=b8650076').then(m=>land2d=m).catch(e=>{ landAsk=null; throw e; }));
 async function showLand(){
   if(state.view!=='land'){ if(landUI) landUI.show(false); return; }
   try{ await landCode(); await ground; }catch(e){ console.warn(e); return; }
   if(!landUI){ if(!landUI&&!showLand.read){ showLand.read=true; const m=val.m; if(!land2d.readToken(location.search)) val.m=m; } landUI=land2d.landView({L,map,flat:()=>flat,changed:()=>{ layerTicks(); syncURL(); },pickArea:n=>{ const sel=document.getElementById('area'), o=[...sel.options].find(o=>o.text===n); if(o){ sel.value=o.value; sel.dispatchEvent(new Event('change')); } }}); }
   landUI.show(state.view==='land'); layerTicks(); syncURL();
 }
-const picked=new Set(STAGES.map(s=>s.k));           // project stages that show
+const picked=new Set(STAGES.filter(s=>!s.hide||urlq.get('never')==='1').map(s=>s.k));           // project stages that show
 async function extra(k,on){ on?extras.add(k):extras.delete(k); await ground; if(k==='transit'&&flat) flat.rail(on);
   if(k==='trees'&&flat){ flat.trees(on); if(on&&map.getZoom()<16) map.setZoom(16); }
   if(k==='projects'){ if(on){ const m=await landCode(); pins=pins||await m.projectLayer({L,map,POPUP,stages:picked}); layerTicks(); } if(pins) map[extras.has(k)?'addLayer':'removeLayer'](pins); } syncURL(); }
@@ -1000,7 +1000,7 @@ function setAerial(on){
 }
 let linesOn=true, layerBox=null;
 const layerOn=k=>k==='dots'?state.dots:k==='heat'?state.view==='heat':k==='names'?labelsOn:k==='lots'?linesOn:k==='photo'?!!state.aerial:LAYER[k]?state.view==='land'&&(k==='value'?VALUE.includes(val.m):val.m===LAYER[k]):extras.has(k);
-function layerTicks(){ if(!layerBox) return; if(ready&&tour) tour.follow(state.view==='land'?val.m:state.view==='heat'?'heat':state.dots?'dots':'projects'); layerBox.querySelectorAll('[data-l]').forEach(c=>{ c.checked=layerOn(c.dataset.l); });
+function layerTicks(){ if(!layerBox) return; if(ready&&tour) tour.follow(state.view==='land'?val.m:state.view==='heat'?'heat':state.dots?'dots':picked.size===1&&picked.has('never')?'never':'projects'); layerBox.querySelectorAll('[data-l]').forEach(c=>{ c.checked=layerOn(c.dataset.l); });
   const st=layerBox.querySelector('.stages'); st.hidden=!extras.has('projects'); st.innerHTML=STAGES.map(q=>`<label class="tick"><input type="checkbox" data-st="${q.k}" ${picked.has(q.k)?'checked':''}>${icon(q,16)}${q.name}<em>${pins?pins.count(q.k):''}</em></label>`).join(''); }
 function setLayer(k,on){
   if(k==='dots'){ state.dots=on; document.body.classList.toggle('dots',on); render(); }
@@ -1017,7 +1017,7 @@ btns.onAdd = ()=>{
   d.innerHTML='<div class="two"><button type="button" data-guide>Guide</button><button type="button" aria-expanded="false">Layers</button></div><div class="box" hidden>'+layerRows(layerOn).replace(/(data-l="projects"[^]*?<\/label>)/,'$1<div class="stages" hidden></div>')+'</div>'; layerBox=d.lastChild; const b=d.firstChild.lastChild;
   b.addEventListener('click',()=>{ layerBox.hidden=!layerBox.hidden; b.setAttribute('aria-expanded',!layerBox.hidden); });
   document.addEventListener('pointerdown',e=>{ if(!d.contains(e.target)){ layerBox.hidden=true; b.setAttribute('aria-expanded',false); } });
-  layerBox.addEventListener('change',e=>{ const c=e.target; if(c.dataset.l) setLayer(c.dataset.l,c.checked); if(c.dataset.st){ picked[c.checked?'add':'delete'](c.dataset.st); if(pins) pins.sift(); } });
+  layerBox.addEventListener('change',e=>{ const c=e.target; if(c.dataset.l) setLayer(c.dataset.l,c.checked); if(c.dataset.st){ picked[c.checked?'add':'delete'](c.dataset.st); if(pins) pins.sift(); syncURL(); } });
   // these need the graphics card
   ground.then(()=>{ if(flat) return; document.getElementById('viewLand').hidden=true; ['value','potential','walk','whatif','transit','lots','trees'].forEach(k=>{ layerBox.querySelector(`[data-l="${k}"]`).parentNode.hidden=true; }); });
   layerTicks(); extras.forEach(k=>extra(k,true).catch(()=>{})); return d;
@@ -1028,7 +1028,7 @@ if(!window.__embed) btns.addTo(map);
 const LOT_ZOOM=16; let lotShape=null, lotTurn=0, lotKey='';
 map.createPane('lot').style.zIndex=395;
 async function selectLot(la, ln, address){
-  const me=++lotTurn, [m,A]=await Promise.all([import('/lib/lots.js?v=2e22e576'),landCode()]), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
+  const me=++lotTurn, [m,A]=await Promise.all([import('/lib/lots.js?v=b8650076'),landCode()]), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
   clearLot(); if(!lot) return;
   const shape=r=>{ if(lotShape) map.removeLayer(lotShape); lotShape=L.polygon(r.map(q=>q.map(([x,y])=>[y,x])),{pane:'lot',color:'#232320',weight:2.6,fillColor:'#FAD980',fillOpacity:.45,interactive:false}).addTo(map); };
   shape(lot.rings); lotKey=lot.lat.toFixed(6)+','+lot.lng.toFixed(6);
@@ -1041,7 +1041,7 @@ async function selectLot(la, ln, address){
   const pop=lotPopup=L.popup({...POPUP}).setLatLng([Math.max(...lot.rings[0].map(p=>p[1])),lot.lng]).setContent(html(null)).openOn(map);
   pop.on('remove',()=>{ if(lotPopup===pop) clearLot(); });
   pop.getElement()&&pop.getElement().addEventListener('toggle',()=>pop._adjustPan(),true);
-  const f=await m.lotFacts(lot); f.plain=await import('/lib/zoning.js?v=2e22e576').then(z=>z.zoneLine(f.zoning)).catch(()=>''); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
+  const f=await m.lotFacts(lot); f.plain=await import('/lib/zoning.js?v=b8650076').then(z=>z.zoneLine(f.zoning)).catch(()=>''); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
   pop.getElement()?.addEventListener('click',e=>{ if(!e.target.closest('[data-zone]')) return; if(lotShape) lotShape.setStyle({fill:false}); const at='at='+lot.lat.toFixed(5)+','+lot.lng.toFixed(5)+(lot.address?'&label='+encodeURIComponent(lot.address):'');
     A.zoneView({L,map,lot,popup:pop,links:'<div class="acts"><a href="/build?'+at+'">The full lot study</a></div>'}); });
 }
@@ -1119,8 +1119,10 @@ const tour=window.__embed?null:guide({host:document.getElementById('map'),at:{le
   done:k=>{ if(k==='x'&&window.matchMedia('(max-width:760px)').matches){ document.body.classList.remove('map-big'); document.getElementById('landIf').scrollIntoView({block:'center'}); } },
   act:async(k,q)=>{
     if(k==='address'){ const hit=await findAddress(q); if(!hit) return {wrong:'Couldn’t find that address in Marion County. Try the street number and name.'}; if(state.view!=='dots'||!state.dots) setView('dots'); showMap(); showAt(hit.lat,hit.lng,hit.label); syncURL(); return {note:'near'}; }
-    map.closePopup(); spot.clearLayers(); showAt.q=''; showMap(); if(k!=='projects'&&extras.has('projects')) await extra('projects',false); if(k==='projects'){ setView('dots',true,false); await extra('projects',true); map.setView([39.7690,-86.1580],14,{animate:false}); layerTicks(); return; }
+    map.closePopup(); spot.clearLayers(); showAt.q=''; showMap(); if(k!=='projects'&&k!=='never'&&extras.has('projects')) await extra('projects',false); if(k==='projects'||k==='never'){ setView('dots',true,false); picked.clear(); STAGES.forEach(s=>{ if(!!s.hide===(k==='never')) picked.add(s.k); }); await extra('projects',true); if(pins) pins.sift(); map.setView([39.7690,-86.1580],14,{animate:false}); layerTicks(); return; }
     map.setView([39.7838,-86.1520],11,{animate:false}); if(k==='heat') setView('heat'); else{ val.m=k; val.by='lot'; setView('land'); } layerTicks(); }});
+
+map.on('popupopen',()=>tour&&tour.hide());
 
 /* ---------- the address bar always holds the view, and Share copies it ---------- */
 let openCase = urlq.get('case') || '';
@@ -1131,7 +1133,7 @@ function viewURL(){
   set('case',openCase); set('lot',lotKey);
   const cats=CATS.map(c=>c.k).filter(k=>state.cats.has(k)).join(','), usual=CATS.filter(c=>c.on).map(c=>c.k).join(',');
   if(cats!==usual) u.searchParams.set('show',cats);
-  set('view',state.view!=='dots'&&state.view); if(state.view==='land'&&land2d){ u.searchParams.set('value',land2d.token()); if(land2d.val.m==='x'&&land2d.val.if) u.searchParams.set('if',land2d.val.if); } set('with',[...extras].join(',')); if(state.dots!==(state.view==='dots')) set('dots',state.dots?'1':'0'); set('base',state.aerial&&'aerial'); set('area',state.area&&state.area.name);
+  set('view',state.view!=='dots'&&state.view); if(state.view==='land'&&land2d){ u.searchParams.set('value',land2d.token()); if(land2d.val.m==='x'&&land2d.val.if) u.searchParams.set('if',land2d.val.if); } set('with',[...extras].join(',')); if(extras.has('projects')&&picked.has('never')) set('never','1'); if(state.dots!==(state.view==='dots')) set('dots',state.dots?'1':'0'); set('base',state.aerial&&'aerial'); set('area',state.area&&state.area.name);
   const off=[...document.querySelectorAll('#typeFilters label, #permitFilters label')].filter(l=>!l.querySelector('input').checked).map(l=>l.children[1].textContent);
   set('hide',off.join('|')); set('city',[...state.cityTypes].join('|'));
   set('board',state.board); set('to',state.yearTo); set('q',state.q);
@@ -1141,7 +1143,7 @@ function viewURL(){
   return u.href.replace(/%2C/g,',');
 }
 const land3d=()=>{ const usual=CATS.filter(c=>c.on).map(c=>c.k).join(), city=CITY_TYPES.filter(c=>state.cityTypes.has(c.type)).map(c=>c.k), cats=CATS.map(c=>c.k).filter(k=>state.cats.has(k)).concat(city).join();
-  return (state.view==='land'&&land2d?'&value='+land2d.token()+(val.m==='x'&&val.if?'&if='+val.if:''):'')+'&on='+[...['projects','trees'].filter(k=>extras.has(k)),state.dots&&'dots',state.view==='heat'&&'heat',state.aerial&&'photo'].filter(Boolean).join()+(cats!==usual?'&show='+cats:'')+(state.yearFrom?'':'&from=all'); };
+  return (state.view==='land'&&land2d?'&value='+land2d.token()+(val.m==='x'&&val.if?'&if='+val.if:''):'')+'&on='+[...['projects','trees'].filter(k=>extras.has(k)),state.dots&&'dots',state.view==='heat'&&'heat',state.aerial&&'photo'].filter(Boolean).join()+(cats!==usual?'&show='+cats:'')+(state.yearFrom?'':'&from=all')+(extras.has('projects')&&picked.has('never')?'&never=1':''); };
 function link3d(){
   // the 3D page opens on the same spot with the same land data; its zoom numbers run one lower
   const c=map.getCenter(), z=map.getZoom(), near=z>=13;

@@ -18,7 +18,7 @@ HERE = Path(__file__).parent
 DOCS = HERE.parents[1] / "docs"
 AIR = "https://gis.indy.gov/server/rest/services/Imagery/IMAGE2026_SPRING_WebMercator/ImageServer/exportImage"
 WIDE = {"claybrooke-emerson": 700, "sabey-data-center": 1500, "westin-airport": 900, "dc-blox-data-center": 650, "iu-residence-hall": 260}
-NONE = {"blue-line"}                                         # 24 miles long: no one picture of the ground says much
+NONE = {"blue-line", "i-69-downtown", "i-165", "crossroads-subway"}                                         # 24 miles long: no one picture of the ground says much
 merc = lambda x, y: (math.radians(x) * 6378137, math.log(math.tan(math.pi / 4 + math.radians(y) / 2)) * 6378137)
 
 

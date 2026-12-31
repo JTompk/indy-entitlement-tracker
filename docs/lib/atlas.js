@@ -17,7 +17,8 @@ export const STAGES=[
   {k:'approved',name:'Approved',c:'#A87008',d:'<rect x="7.6" y="7.6" width="8.8" height="8.8" fill="#fff"/>'},
   {k:'construction',name:'Under construction',c:'#C8461C',d:'<path d="M12 6.4l5.8 10H6.2z" fill="#fff"/>'},
   {k:'stalled',name:'Stalled or dropped',c:'#6A6E75',d:'<path d="M8 7h2.9v10H8zM13.1 7H16v10h-2.9z" fill="#fff"/>'},
-  {k:'done',name:'Finished in 2026',c:'#1C7550',d:'<path d="M6.9 12.3l3.5 3.5 6.8-7.3" fill="none" stroke="#fff" stroke-width="2.7"/>'}];
+  {k:'done',name:'Finished in 2026',c:'#1C7550',d:'<path d="M6.9 12.3l3.5 3.5 6.8-7.3" fill="none" stroke="#fff" stroke-width="2.7"/>'},
+  {k:'never',name:'Never built',c:'#8A3A78',hide:true,d:'<path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.7"/>'}];      // hide: off until someone asks for it
 export const ST=Object.fromEntries(STAGES.map(s=>[s.k,s]));
 export const icon=(s,px=24)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.4" fill="${s.c}"/>${s.d}</svg>`;
 export const LINES={red:{name:'Red Line',c:'#C8102E'},purple:{name:'Purple Line',c:'#7A3FA0'},blue:{name:'Blue Line',c:'#1666B0'}};

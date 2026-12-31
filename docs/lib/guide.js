@@ -1,12 +1,13 @@
 /* The welcome and the plain-language notes, the same on both maps. Each page says how to answer a question on its own map
    (act); the questions, the notes and the city's terms in everyday words live here.                                      */
-import {esc} from './atlas.js?v=2e22e576';
+import {esc} from './atlas.js?v=b8650076';
 
 export const NOTES={
   near:{title:'What’s near this address',see:'The ring reaches one mile from the spot you picked. Each dot is something filed with the city.',read:'Click a dot to see what it is and when the hearing is. If the date is still ahead, you can speak at it or write in.',mind:'A permit means building is allowed. It doesn’t mean work has started.'},
   lot:{title:'One piece of property',see:'The outlined shape is the lot at the address you picked. The panel shows its size, its zoning and what the county says it’s worth.',read:'Press “What the zoning allows” to see how big a building could be here, and which kinds are allowed.',mind:'It’s a first look, not an official answer from the city.'},
   dots:{title:'Filings and permits',see:'Each dot is something somebody has asked the city for. Blue ones are proposals that go to a public hearing. Rust-colored ones are permits for new buildings.',read:'Click a dot to see what it is. If the hearing date is still ahead, you can speak at it or write in.',mind:'A permit means building is allowed. It doesn’t mean work has started.'},
   projects:{title:'Major projects',see:'The big ones, picked by hand: towers, hotels, campuses, data centers and larger housing.',read:'The symbol shows how far along each one is, from planned to finished. Click one for the cost, the timing and the news stories behind it.',mind:'Colored buildings on the 3D map are simple sketches, not the real designs.'},
+  never:{title:'Proposed, never built',see:'Big ideas that never happened, from a 1936 theme park to a justice center in 2015.',read:'Click one to see what it was and why it fell through. On the 3D map, three of the towers stand where they were proposed.',mind:'The ghost towers are plain sketches from the published size, not the real designs.'},
   heat:{title:'Where the most is happening',see:'The darker the color, the more has been filed nearby. The box in the corner says how near.',read:'Click anywhere to see what makes up the count there.',mind:'One new subdivision can light up an area by itself, because every house has its own permit.'},
   r:{title:'Assessed value',see:'What the county says a property is worth, divided by the size of its lot. That way a small lot and a big one can be compared.',read:'Darker means more value on each square foot of land. Downtown is dark because its buildings stack a lot onto a little land.',mind:'Gray land isn’t taxed, or has no value on file. That covers most parks, schools and churches.'},
   q:{title:'Land value',see:'What the county says the land alone is worth, with the building left out.',read:'Darker means each square foot of ground is worth more. Location drives most of it.',mind:'These are the assessor’s estimates, not sale prices.'},
@@ -32,7 +33,7 @@ export const TERMS={
   'demolition':'A demolition permit is the city’s permission to tear a building down. It doesn’t mean the work has started.'};
 export const termFor=p=>/-VAC-/.test(p.case||'')?'This asks the city to give up a street or alley so the land can be used for something else.':TERMS[p.group==='permit'?(p.reads==='demolition'?'demolition':'permit'):p.type]||'';
 
-const ASK=[['projects','What are the biggest projects?','Towers, campuses, data centers and more'],['heat','Where is the most happening?','A heat map of filings and permits'],['g','Where is there room to build?','Every lot, scored from 0 to 100'],['x','What if the zoning changed?','Flip a rule and count the homes'],['w','What can people walk to?','Groceries, schools, parks and buses'],['p','What are homes selling for?','Sale prices since January 2024']];
+const ASK=[['projects','What are the biggest projects?','Towers, campuses, data centers and more'],['heat','Where is the most happening?','A heat map of filings and permits'],['g','Where is there room to build?','Every lot, scored from 0 to 100'],['x','What if the zoning changed?','Flip a rule and count the homes'],['w','What can people walk to?','Groceries, schools, parks and buses'],['p','What are homes selling for?','Sale prices since January 2024'],['never','What almost got built?','The corn cob tower, a 71-floor skyscraper and more']];
 
 const CSS=`
 #guide{width:min(660px,94vw);max-width:none;max-height:min(92vh,92dvh);margin:auto;border:1px solid #232320;background:#FBFBF8;color:#232320;padding:26px 28px 22px;font-family:'Jost',sans-serif;font-size:16px;line-height:1.5;overflow:auto}
@@ -45,7 +46,7 @@ const CSS=`
 #guide .wrong{color:#A33A12;font-size:14.5px;min-height:0;margin-top:6px}#guide .wrong:empty{display:none}
 #guide .asks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #guide .asks button{text-align:left;padding:11px 14px;background:none;border:1px solid #232320;font-size:16px;font-weight:600;line-height:1.3}#guide .asks span{display:block;font-size:14px;font-weight:400;color:#6E6E68;margin-top:2px}
-#guide .asks button:hover{background:#FDF2D7}
+#guide .asks button:last-child:nth-child(odd){grid-column:1/-1}#guide .asks button:hover{background:#FDF2D7}
 #guide .end{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}#guide .end a{color:#232320;font-size:15px;text-decoration-color:#FAD980;text-decoration-thickness:2px;text-underline-offset:2px}#guide .end a:hover{background:#FAD980}
 #guide .end button,#note .end button{min-height:40px;padding:0 16px;font-size:15px;font-weight:500;background:none;border:1px solid #232320}#guide .end button:hover,#note .end button:hover{background:#FDF2D7}
 #guide :is(button,input,a):focus-visible,#note button:focus-visible,.how:focus-visible{outline:2px solid #2378C3;outline-offset:2px}
@@ -76,5 +77,5 @@ export function guide({host,at,act,done=()=>{},first}){
   n.addEventListener('click',e=>{ if(e.target.closest('[data-ok]')){ n.hidden=true; done(now); } if(e.target.closest('[data-more]')) open(); });
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-note]'); if(b) note(b.dataset.note); if(e.target.closest&&e.target.closest('[data-guide]')) open(); },true);
   if(first&&!seen.get()) open();
-  return {open,note,follow:k=>{ const was=last; last=k; if(!n.hidden&&was&&was!==k) note(k); }};      // follow: someone switched layers with a note open
+  return {open,note,follow:k=>{ const was=last; last=k; if(!n.hidden&&was&&was!==k) note(k); },hide:()=>{ n.hidden=true; }};      // follow: someone switched layers with a note open
 }

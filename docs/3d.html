@@ -197,12 +197,12 @@
 <script type="module">
 import * as maplibregl from '/lib/maplibre-gl.mjs';
 import {Protocol, layers, namedFlavor} from '/lib/map3d-deps.js';
-import {CityLayer} from '/lib/city3d.js?v=2e22e576';
-import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=2e22e576';
-import {CATS, CITY_TYPES, catOf, colorFor, nice, projectTitle, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=2e22e576';
-import {guide, how, termFor} from '/lib/guide.js?v=2e22e576';
-import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=2e22e576';
-import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows} from '/lib/atlas.js?v=2e22e576';
+import {CityLayer} from '/lib/city3d.js?v=b8650076';
+import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=b8650076';
+import {CATS, CITY_TYPES, catOf, colorFor, nice, projectTitle, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=b8650076';
+import {guide, how, termFor} from '/lib/guide.js?v=b8650076';
+import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=b8650076';
+import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows} from '/lib/atlas.js?v=b8650076';
 maplibregl.setWorkerUrl(new URL('/lib/maplibre-gl-worker.mjs',location.href).href);
 const $=id=>document.getElementById(id), phone=matchMedia('(max-width:760px)').matches, home=location.origin;
 const protocol=new Protocol(); maplibregl.addProtocol('pmtiles',protocol.tile);
@@ -259,22 +259,22 @@ const extra=new Map();                            // building id -> project, for
 const main=Promise.all([J('projects.json'),J('project_shapes.json')]).then(([a,b])=>{
   P=a.projects; SH=b; $('checked').textContent='Checked '+day(a.checked);
   if(city){ const clear=new Set(), tint=new Map(); let k=0;
-    P.forEach((p,i)=>{ p.i=i; const s=SH[p.shape]||{}; extra.set('x'+i,p); (s.stand||[]).forEach(id=>extra.set(id,p)); if(p.tint&&k<46){ p.k=++k; (s.stand||[]).forEach(id=>tint.set(id,p.k)); } if(s.build&&p.stage!=='stalled') (s.clear||[]).forEach(id=>clear.add(id)); });
+    P.forEach((p,i)=>{ p.i=i; const s=SH[p.shape]||{}; extra.set('x'+i,p); (s.stand||[]).forEach(id=>extra.set(id,p)); if(p.tint&&k<46){ p.k=++k; (s.stand||[]).forEach(id=>tint.set(id,p.k)); } if(s.build&&p.stage!=='stalled'&&p.stage!=='never') (s.clear||[]).forEach(id=>clear.add(id)); });
     city.marks={clear,tint}; city.clear=[...clear]; }
 });
 if(city) city.ready=main.catch(()=>{});
-const picked={P:new Set(STAGES.map(s=>s.k)),F:new Set(KINDS.filter(k=>k.on).map(k=>k.k))};
+const picked={P:new Set(STAGES.filter(s=>!s.hide).map(s=>s.k)),F:new Set(KINDS.filter(k=>k.on).map(k=>k.k))};
 let since='12m';                                  // filings from the past 12 months, or every year on record
 const ask=()=>$('q').value.trim().toLowerCase();
 const recent=f=>since!=='12m'||(f.d?f.d>=YEAR_AGO:(f.y||0)>=+YEAR_AGO.slice(0,4));
 const fits=f=>{ const q=tab==='F'?ask():''; return picked.F.has(f.k)&&recent(f)&&(!q||(f.a+' '+f.t+' '+(f.c||f.n||'')).toLowerCase().includes(q)); };
-const shown=()=>{ const q=ask(); return P.filter(p=>picked.P.has(p.stage)&&(!q||(p.name+' '+p.area+' '+p.kind+' '+(p.who||'')+' '+p.what).toLowerCase().includes(q))); };
-const SORT={stage:['By stage',(a,b)=>ORDER.indexOf(a.stage)-ORDER.indexOf(b.stage)||(b.cost||0)-(a.cost||0)],cost:['Highest cost',(a,b)=>(b.cost||0)-(a.cost||0)],homes:['Most homes',(a,b)=>(b.homes||0)-(a.homes||0)],tall:['Most floors',(a,b)=>(b.stories||0)-(a.stories||0)],name:['Name, A to Z',(a,b)=>a.name.localeCompare(b.name)]};
-const ORDER=['construction','approved','planned','stalled','done'];
+const shown=()=>{ const q=ask(); return P.filter(p=>(picked.P.has(p.stage)||q&&p.stage==='never')&&(!q||(p.name+' '+p.area+' '+p.kind+' '+(p.who||'')+' '+p.what).toLowerCase().includes(q))); };
+const SORT={stage:['By stage',(a,b)=>ORDER.indexOf(a.stage)-ORDER.indexOf(b.stage)||(a.stage==='never'?(b.feet||0)-(a.feet||0)||(b.stories||0)-(a.stories||0)||(b.year||0)-(a.year||0):(b.cost||0)-(a.cost||0))],cost:['Highest cost',(a,b)=>(b.cost||0)-(a.cost||0)],homes:['Most homes',(a,b)=>(b.homes||0)-(a.homes||0)],tall:['Most floors',(a,b)=>(b.stories||0)-(a.stories||0)],name:['Name, A to Z',(a,b)=>a.name.localeCompare(b.name)]};
+const ORDER=['construction','approved','planned','stalled','done','never'];
 const FSORT={new:['Newest first',(a,b)=>a.d<b.d?1:-1],near:['Nearest the middle',(a,b)=>away(a)-away(b)]};
 const away=f=>{ const c=map?map.getCenter():{lng:-86.158,lat:39.768}; return Math.hypot((f.at[0]-c.lng)*.77,f.at[1]-c.lat); };
 function filled(sel,opts){ const v=sel.value; sel.innerHTML=opts.map(([k,n])=>`<option value="${k}">${n}</option>`).join(''); if(opts.some(o=>o[0]===v)) sel.value=v; }
-const tail=p=>{ const s=$('sort').value; return s==='homes'&&p.homes?n0(p.homes)+' homes':s==='tall'&&p.stories?p.stories+' floors':money(p.cost); };
+const tail=p=>{ const s=$('sort').value; return s==='homes'&&p.homes?n0(p.homes)+' homes':s==='tall'&&p.stories?p.stories+' floors':p.stage==='never'?p.year||'':money(p.cost); };
 const inView=f=>!map||map.getBounds().contains(f.at);
 let rows=[];
 function draw(){
@@ -296,12 +296,12 @@ function pick(t){ tab=t; ['P','F','V'].forEach(k=>$('tab'+k).setAttribute('aria-
   options(); filled($('sort'),Object.entries({P:SORT,F:FSORT,V:VSORT}[t]).map(([k,v])=>[k,v[0]])); $('sort').selectedIndex=0; $('scroll').scrollTop=0;
   if(t==='F'&&!on.dots&&!on.heat) flip('dots',true); if(t!=='F'){ if(on.dots) flip('dots',false); if(on.heat) flip('heat',false); } if(on.projects!==(t!=='V')) flip('projects',t!=='V'); if(on.value!==(t==='V')) flip('value',t==='V'); asked(); legend(); refilter(); draw(); }
 function options(){ const s=$('stage'); if(tab==='V'){ s.innerHTML=measures(); s.value=val.m; return; }
-  const all=tab==='P'?ORDER.map(k=>[k,ST[k].name]):KINDS.map(k=>[k.k,k.name]), on=picked[tab]; const usual=tab==='P'?all.map(q=>q[0]):KINDS.filter(k=>k.on).map(k=>k.k), same=on.size===usual.length&&usual.every(k=>on.has(k));
+  const all=tab==='P'?ORDER.map(k=>[k,ST[k].name]):KINDS.map(k=>[k.k,k.name]), on=picked[tab]; const usual=tab==='P'?ORDER.filter(k=>!ST[k].hide):KINDS.filter(k=>k.on).map(k=>k.k), same=on.size===usual.length&&usual.every(k=>on.has(k));
   filled(s,[['',tab==='P'?'All stages':'The usual kinds'],...all,...(!same&&on.size!==1?[['some',on.size?'Your mix':'None']]:[])]); s.value=same?'':on.size===1?[...on][0]:'some'; }
 function legend(){                                // what the colors mean, and a switch for each
   const t=tab==='V'?null:tab, n={}; if(t==='P') P.forEach(p=>n[p.stage]=(n[p.stage]||0)+1); if(t==='F') F.forEach(f=>{ if(recent(f)) n[f.k]=(n[f.k]||0)+1; });
   $('keys').innerHTML=!t?((val.m==='g'||val.m==='x')&&!byArea()?NOW.map(q=>`<button type="button" data-k="${q.k}" aria-pressed="${kinds().has(q.k)}" title="${kinds().has(q.k)?'Hide':'Show'}"><i class="box"></i><span>${q.name}</span></button>`).join(''):''):(t==='P'?ORDER.map(k=>ST[k]):KINDS).map(s=>`<button type="button" data-k="${s.k}" aria-pressed="${picked[t].has(s.k)}" title="${picked[t].has(s.k)?'Hide':'Show'}${s.note?': '+s.note:''}">${t==='P'?icon(s,19):`<i style="background:${s.c}"></i>`}<span>${s.name}</span><em>${s.city&&!cityIn?'':n0(n[s.k]||0)}</em></button>`).join('');
-  if(typeof legend.ready!=='undefined'&&tour) tour.follow(on.value?val.m:on.heat?'heat':t==='F'?'dots':'projects');
+  if(typeof legend.ready!=='undefined'&&tour) tour.follow(on.value?val.m:on.heat?'heat':t==='F'?'dots':picked.P.size===1&&picked.P.has('never')?'never':'projects');
   $('ramp').hidden=!on.value&&!on.heat; if(on.heat&&heats[reach()]){ const {g}=heats[reach()]; $('ramp').innerHTML=`<b>Filings within ${reachName(g.r)}</b>${heatRamp(g.steps)}<div class="note">${n0(heatPts.n)} selected. Each case and permit address counts once. Click the map for a breakdown.</div>`; }
   if(on.value) $('ramp').innerHTML=ramp(byArea(),val.by==='lot')+'<div class="under" id="under"></div>'+how(val.m); else if(!on.heat){ $('ramp').hidden=false; $('ramp').innerHTML=how(t==='F'?'dots':'projects'); } else $('ramp').innerHTML+=how('heat'); }
 $('keys').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const s=tab==='V'?kinds():picked[tab], k=b.dataset.k; s.has(k)?s.delete(k):s.add(k); if(tab==='V'){ paintValues(); legend(); } else{ options(); legend(); refilter(); draw(); } $('keys').querySelector(`[data-k="${k}"]`)?.focus(); sync(); });
@@ -311,7 +311,7 @@ const asked=()=>{ $('asDots').setAttribute('aria-pressed',on.dots); $('asHeat').
 $('asDots').addEventListener('click',()=>{ flip('heat',false); flip('dots',true); legend(); sync(); }); $('asHeat').addEventListener('click',()=>{ flip('dots',false); flip('heat',true); legend(); sync(); });
 $('since').addEventListener('change',()=>{ since=$('since').value; dotted(); paintHeat(); legend(); draw(); sync(); });
 $('stage').addEventListener('change',()=>{ const v=$('stage').value; if(tab==='V'){ val.m=v; $('sort').value='value'; fill(); switches(); ticks(); paintValues(); legend(); draw(); sync(); return; }
-  const all=tab==='P'?ORDER:KINDS.filter(k=>k.on).map(k=>k.k); if(v!=='some') picked[tab]=new Set(v?[v]:all); options(); legend(); refilter(); draw(); });
+  const all=tab==='P'?ORDER.filter(k=>!ST[k].hide):KINDS.filter(k=>k.on).map(k=>k.k); if(v!=='some') picked[tab]=new Set(v?[v]:all); options(); legend(); refilter(); draw(); });
 ['sort','inview'].forEach(id=>$(id).addEventListener('change',draw));
 
 /* ---------- property value: every lot, hexagons, and neighborhoods (built by scraper/parcels.py) ---------- */
@@ -349,10 +349,10 @@ const near=(lng,lat,ft)=>F.filter(f=>Math.hypot((f.at[0]-lng)*280600,(f.at[1]-la
 const filed=list=>list.length?'<h3>Filed here</h3><ul>'+list.slice(0,8).map(f=>`<li>${f.c?`<a href="/?case=${encodeURIComponent(f.c)}">${esc(f.c)}</a>`:esc(f.n)}: ${esc(f.t)}<br><span class="soft">${esc(f.w)}</span></li>`).join('')+'</ul>':'';
 const district=z=>String(z||'').trim().replace(/^D(?=[APS\d])/,'D-').replace(/^C(?=[S\d])/,'C-').replace(/^(I|MU|SU|HD|CBD|PK|UQ|SZ)(?=\d)/,'$1-');
 const PAGE={
-  project(p){ const s=SH[p.shape]||{}, sketch=s.build&&p.stage!=='done';
+  project(p){ const s=SH[p.shape]||{}, sketch=s.build&&p.stage!=='done', gone=p.stage==='never';
     return `<div class="d"><div class="st">${icon(ST[p.stage])}${ST[p.stage].name}</div><h2>${esc(p.name)}</h2><div class="where">${esc(p.area)}</div>${p.img?`<figure class="shot"><img src="/img/projects/${esc(p.img.f)}" alt="${esc(p.img.alt)}"><figcaption>${esc(p.img.alt)}. ${p.img.url?`<a href="${esc(p.img.url)}" target="_blank" rel="noopener">${esc(p.img.by)}</a>`:esc(p.img.by)}</figcaption></figure>`:''}<p>${esc(p.what)}</p><p class="now">${esc(p.now)}</p>`
-      +table([['Cost',money(p.cost,p.upto)],['Homes',p.homes&&n0(p.homes)],['Hotel rooms',p.rooms&&n0(p.rooms)],['Floors',p.stories],['Height',p.feet&&p.feet+' feet'],[p.stage==='done'?'Opened':'Opening',p.open&&esc(p.open)],['Led by',p.who&&esc(p.who)]])
-      +(sketch?`<p class="soft">${p.measured?'The form on the map was measured from the air in 2025, when the frame was up. It’s simplified.':p.over?'The form on the map is our sketch of two added floors over the garage, from the developer’s earlier plan. No height is published.':p.guess?'The form on the map is traced from a 2026 aerial photo. Its height is our estimate.':p.shape==='bridge'?'The deck on the map is traced from a 2026 aerial photo.':'The form on the map is our sketch: the lot and the published number of floors, not the design.'}</p>`:'')
+      +table([['Proposed',gone&&(p.year?String(p.year):'Date not confirmed')],['Cost',money(p.cost,p.upto)],['Homes',p.homes&&n0(p.homes)],['Hotel rooms',p.rooms&&n0(p.rooms)],['Floors',p.stories],['Height',p.feet&&p.feet+' feet'],[p.stage==='done'?'Opened':'Opening',p.open&&esc(p.open)],['Led by',p.who&&esc(p.who)]])
+      +(gone&&p.loose?`<p class="soft">${esc(p.loose)}</p>`:sketch?`<p class="soft">${gone?'The form on the map is a plain sketch from the published size, not the design.':p.measured?'The form on the map was measured from the air in 2025, when the frame was up. It’s simplified.':p.over?'The form on the map is our sketch of two added floors over the garage, from the developer’s earlier plan. No height is published.':p.guess?'The form on the map is traced from a 2026 aerial photo. Its height is our estimate.':p.shape==='bridge'?'The deck on the map is traced from a 2026 aerial photo.':'The form on the map is our sketch: the lot and the published number of floors, not the design.'}</p>`:'')
       +(p.src.length?'<h3>Sources</h3><ul>'+p.src.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')+'</ul>':'')
       +(p.case?`<h3>City filing</h3><ul><li><a href="/?case=${encodeURIComponent(p.case)}">${esc(p.case)} on the 2D map</a></li></ul>`:'')+more(p.at[0],p.at[1],p.name)+'</div>'; },
   filing(f){ const q=f.q, link=q.agenda_url?`<a href="${esc(q.agenda_url)}" target="_blank" rel="noopener">Agenda (PDF)</a>`:''; return `<div class="d"><div class="st"><i style="width:14px;height:14px;border-radius:50%;background:${KIND[f.k].c}"></i>${KIND[f.k].name}</div><h2>${esc(f.t)}</h2><div class="where">${esc(f.a)}</div><p class="now">${esc(f.w)}</p>${termFor(q)?`<p class="soft">${esc(termFor(q))}</p>`:''}`
@@ -371,7 +371,7 @@ const PAGE={
   spot(x){ const by=new Map(); x.seen.forEach(q=>{ const k=q.group==='permit'?KIND[catOf(q)].name:q.type.replace(' (city)',''), t=by.get(k)||{n:0,c:colorFor(q)}; t.n++; by.set(k,t); });
     return `<div class="d"><div class="st"><i style="width:15px;height:15px;border:2px solid var(--ink);border-radius:50%"></i>Heat map</div><h2>${n0(x.seen.size)} ${x.seen.size===1?'filing':'filings'} within ${reachName(x.r)}</h2><p class="soft">${since==='12m'?'In the past 12 months. ':''}Each case and permit address counts once.</p>`+table([...by].sort((a,b)=>b[1].n-a[1].n).map(([k,t])=>[`<i style="display:inline-block;width:11px;height:11px;margin-right:8px;background:${t.c}"></i>${esc(k)}`,n0(t.n)]))+more(x.lng,x.lat)+'</div>'; },
   building(b){ return `<div class="d"><h2>${b.name?esc(b.name):n0(Math.round(b.h*3.281))+' feet tall'}</h2>`+table([['Height',n0(Math.round(b.h*3.281))+' feet'],['Covers',n0(Math.round(b.A*10.764/10)*10)+' sq ft']])+more(b.lng,b.lat)+'</div>'; },
-  about(){ return `<div class="d"><h2>About this map</h2><p>Major projects are picked by hand: big hotels, towers, campuses, civic buildings, transit, data centers, larger housing, and smaller projects that matter to a neighborhood. Each one links to the reports or filings behind it. If you know of one that’s missing or out of date, <a href="https://indyimby.com/about/">tell us</a>.</p>
+  about(){ return `<div class="d"><h2>About this map</h2><p>Major projects are picked by hand: big hotels, towers, campuses, civic buildings, transit, data centers, larger housing, and smaller projects that matter to a neighborhood. Each one links to the reports or filings behind it. If you know of one that’s missing or out of date, <a href="https://indyimby.com/about/">tell us</a>. The never-built list stays hidden until you turn it on in the legend.</p>
     <h3>Stages</h3><ul>${ORDER.map(k=>`<li style="display:flex;gap:9px;align-items:center">${icon(ST[k],20)}${ST[k].name}</li>`).join('')}</ul>
     <h3>Forms</h3><p style="margin-top:4px">Colored forms are sketches from the lot and the published number of floors. Where no height is published, only the lot is colored. Buildings that would come down are hidden while the sketch shows.</p>
     <h3>The gray city</h3><p style="margin-top:4px">Outlines are from IndyGIS. Heights and trees were measured by Indiana’s 2025 survey from the air. The big downtown buildings are modeled one by one. Smaller buildings finished since the survey are missing, and about 1 in 7 has a guessed height; click one to see.</p>
@@ -385,6 +385,7 @@ const PAGE={
     <h3>Moving around</h3><p style="margin-top:4px">Drag to move. Right-drag, or two fingers, to turn and tilt. The arrow keys work too, and Shift with an arrow turns and tilts.</p></div>`; }
 };
 function show(kind,x,fly,from){
+  if(kind==='project'&&x.stage==='never'&&!picked.P.has('never')){ picked.P.add('never'); options(); legend(); refilter(); draw(); }
   open={kind,x,from}; $('vList').hidden=true; $('vOne').hidden=false; $('one').innerHTML=PAGE[kind](x); $('one').scrollTop=0; $('back').innerHTML='&larr; '+(from?'Back':tab==='P'?'All projects':tab==='V'?'All neighborhoods':'Back to the list'); $('link').hidden=kind==='about'||kind==='zone'; $('link').textContent='Copy link';
   sheet(true); mark(); if(fly&&x.at) goTo(x,kind); sync();
 }
@@ -436,6 +437,7 @@ function paintHeat(){ if(!map||!map.getLayer('heat')) return; map.setLayoutPrope
 
 main.then(()=>{ const v=readToken(start.v), get=k=>(new RegExp('[#&]'+k+'=([\\w,]*)').exec(start.v)||[])[1], had=get('on'), extras=had!=null?had.split(','):null, kindsAsked=get('show');
   if(kindsAsked) picked.F=new Set(kindsAsked.split(',').filter(k=>KIND[k])); if(get('from')==='all') $('since').value=since='all';
+  if(get('never')==='1') picked.P.add('never');
   pick(v&&map?'V':extras&&(extras.includes('dots')||extras.includes('heat'))?'F':'P'); if(extras) ['projects','dots','heat','trees','photo'].forEach(k=>{ if(on[k]!==extras.includes(k)) flip(k,!on[k]); }); asked(); legend();
   const p=P.find(q=>q.id===start.p); if(p) loaded.then(()=>show('project',p,!h)); });
 
@@ -504,11 +506,12 @@ function refilter(){
   const list=tab==='P'?shown():P.filter(p=>picked.P.has(p.stage)), key=list.map(p=>p.i).join();
   if(tab==='F'){ dotted(); if(on.heat) paintHeat(); }
   if(key===vis) return; vis=key; refilter.list=list; mark();
-  city.set('projects',(m,at,{massing})=>list.forEach(p=>{ const s=SH[p.shape]; if(!s||!s.build) return; const c=pale(rgb(ST[p.stage].c),.30);
-    s.build.forEach(b=>{ const rings=b.r.map((r,j)=>{ let q=r.map(at), a=0; q.forEach((u,i)=>{ const v=q[(i+1)%q.length]; a+=u[0]*v[1]-v[0]*u[1]; }); return (a>0)===(j===0)?q:q.reverse(); }); massing(m,rings,b.b,b.h,c,16000000+p.i); }); }),true);
+  const forms=never=>(m,at,{massing})=>list.forEach(p=>{ const s=SH[p.shape]; if(!s||!s.build||(p.stage==='never')!==never) return; const c=pale(rgb(ST[p.stage].c),.30);
+    s.build.forEach(b=>{ const rings=b.r.map((r,j)=>{ let q=r.map(at), a=0; q.forEach((u,i)=>{ const v=q[(i+1)%q.length]; a+=u[0]*v[1]-v[0]*u[1]; }); return (a>0)===(j===0)?q:q.reverse(); }); massing(m,rings,b.b,b.h,c,16000000+p.i); }); });
+  city.set('projects',forms(false),true); city.set('ghosts',forms(true),.72,false); city.solids.ghosts.pick=true;
   showProjects();
 }
-function showProjects(){ const yes=on.projects; ['pins','pin-ring','site-fill','site-line'].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',yes?'visible':'none')); if(city.solids.projects) city.solids.projects.hide=!yes; city.paint(yes?(refilter.list||[]).filter(p=>p.k).map(p=>[p.k,pale(rgb(ST[p.stage].c),.34)]):[]); }
+function showProjects(){ const yes=on.projects; ['pins','pin-ring','site-fill','site-line'].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',yes?'visible':'none')); ['projects','ghosts'].forEach(k=>{ if(city.solids[k]) city.solids[k].hide=!yes; }); city.paint(yes?(refilter.list||[]).filter(p=>p.k).map(p=>[p.k,pale(rgb(ST[p.stage].c),.34)]):[]); }
 const ringOf=({lng,lat,r})=>Array.from({length:65},(_,i)=>{ const a=i/32*Math.PI; return [lng+Math.cos(a)*r/69.172/Math.cos(39.78*Math.PI/180),lat+Math.sin(a)*r/69]; });
 function mark(){                                  // sites, pins and the outlined lot, with the open one brought forward
   if(!map||!map.getSource('projects')) return; const list=refilter.list||P, cur=open&&open.kind==='project'?open.x:null;
@@ -558,14 +561,14 @@ $('find').addEventListener('submit',async e=>{ e.preventDefault(); const q=$('q'
 /* questions to start from, and a plain note for each layer (lib/guide.js) */
 const tour=!map?null:guide({host:$('map'),at:{left:'14px',top:'64px'},first:!start.v,done:k=>{ if(k==='x'&&SMALL.matches) sheet(true); },
   act:async(k,q)=>{ if(k==='address'){ const wrong=await toAddress(q); if(!wrong&&(on.value||on.heat||on.dots)) pick('P'); return wrong?{wrong}:{note:'lot'}; }
-    if(open) back(); if(SMALL.matches) sheet(false); if(k==='projects'){ pick('P'); $('goDown').click(); } else if(k==='heat'){ pick('F'); $('asHeat').click(); $('goCounty').click(); } else{ val.m=k; val.by='lot'; val.up=false; pick('V'); if(on.value) fill(); switches(); ticks(); paintValues(); legend(); draw(); $('goCounty').click(); } sync(); }}); legend.ready=true;
-$('csv').addEventListener('click',()=>{ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"', out=tab==='P'?[['Project','Stage','Type','Location','Cost ($ million)','Homes','Hotel rooms','Floors','Opening','Led by','Status','Source','Latitude','Longitude'],...rows.map(p=>[p.name,ST[p.stage].name,p.kind,p.area,p.cost,p.homes,p.rooms,p.stories,p.open,p.who,p.now,(p.src[0]||[])[1]||p.case,p.at[1],p.at[0]])]:tab==='V'?[['Neighborhood','Median house sale, past 12 months','Median house sale, year before','House sales, past 12 months','Median house, assessed','Sale price / assessment, median','Assessed value per sq ft of lot','Land value per sq ft of lot','Total assessed, taxed property','Lots','15-minute index','Share of residents near 8 of 10 needs','Development potential','Acres of empty lots and parking','Homes that could fit there',...IFS.map(q=>'If: '+q[1]),'If: all four'],...rows.map(o=>[o.n,o.p,o.was,o.sold,o.av,o.ratio,o.r,o.q,o.total,o.lots,o.w,o.near,o.g,o.open,o.fit,...[1,2,4,8,15].map(b=>o.w16?o.w16[b]:'')])]:[['Address','Kind','What','When','Number','Latitude','Longitude'],...rows.map(f=>[f.a,KIND[f.k].name,f.t,f.d,f.c||f.n,f.at[1],f.at[0]])];
+    if(open) back(); if(SMALL.matches) sheet(false); if(k==='projects'||k==='never'){ picked.P=new Set(STAGES.filter(s=>!!s.hide===(k==='never')).map(s=>s.k)); if(tab==='P') vis=''; pick('P'); map.flyTo(k==='never'?{center:[-86.1650,39.7672],zoom:SMALL.matches?13.9:14.7,bearing:24,pitch:62,duration:city.still?0:1800}:{center:[-86.1590,39.7668],zoom:SMALL.matches?15.05:15.5,bearing:-24,pitch:56,duration:city.still?0:1800}); } else if(k==='heat'){ pick('F'); $('asHeat').click(); $('goCounty').click(); } else{ val.m=k; val.by='lot'; val.up=false; pick('V'); if(on.value) fill(); switches(); ticks(); paintValues(); legend(); draw(); $('goCounty').click(); } sync(); }}); legend.ready=true;
+$('csv').addEventListener('click',()=>{ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"', out=tab==='P'?[['Project','Stage','Proposed','Type','Location','Cost ($ million)','Homes','Hotel rooms','Floors','Opening','Led by','Status','Source','Latitude','Longitude'],...rows.map(p=>[p.name,ST[p.stage].name,p.year,p.kind,p.area,p.cost,p.homes,p.rooms,p.stories,p.open,p.who,p.now,(p.src[0]||[])[1]||p.case,p.at[1],p.at[0]])]:tab==='V'?[['Neighborhood','Median house sale, past 12 months','Median house sale, year before','House sales, past 12 months','Median house, assessed','Sale price / assessment, median','Assessed value per sq ft of lot','Land value per sq ft of lot','Total assessed, taxed property','Lots','15-minute index','Share of residents near 8 of 10 needs','Development potential','Acres of empty lots and parking','Homes that could fit there',...IFS.map(q=>'If: '+q[1]),'If: all four'],...rows.map(o=>[o.n,o.p,o.was,o.sold,o.av,o.ratio,o.r,o.q,o.total,o.lots,o.w,o.near,o.g,o.open,o.fit,...[1,2,4,8,15].map(b=>o.w16?o.w16[b]:'')])]:[['Address','Kind','What','When','Number','Latitude','Longitude'],...rows.map(f=>[f.a,KIND[f.k].name,f.t,f.d,f.c||f.n,f.at[1],f.at[0]])];
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'})); a.download={P:'indy-major-projects.csv',F:'indy-filings-and-permits.csv',V:'indy-land-data-by-neighborhood.csv'}[tab]; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
 const here=()=>{ const c=map.getCenter(); return map.getZoom().toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5); };
 const usualKinds=()=>{ const u=KINDS.filter(k=>k.on); return picked.F.size===u.length&&u.every(k=>picked.F.has(k.k)); };
-function sync(){ try{ history.replaceState(null,'','#'+[map?'map='+here()+'/'+map.getBearing().toFixed(0)+'/'+map.getPitch().toFixed(0):'',open&&open.kind==='project'?'p='+open.x.id:'',tab==='V'?'value='+token():'',tab==='V'&&val.m==='x'&&val.if?'if='+val.if:'','on='+['projects','dots','heat','trees','photo'].filter(k=>on[k]).join(),tab==='F'&&!usualKinds()?'show='+[...picked.F].join():'',since!=='12m'?'from=all':''].filter(Boolean).join('&')); }catch(e){} }
+function sync(){ try{ history.replaceState(null,'','#'+[map?'map='+here()+'/'+map.getBearing().toFixed(0)+'/'+map.getPitch().toFixed(0):'',open&&open.kind==='project'?'p='+open.x.id:'',tab==='V'?'value='+token():'',tab==='V'&&val.m==='x'&&val.if?'if='+val.if:'','on='+['projects','dots','heat','trees','photo'].filter(k=>on[k]).join(),tab==='F'&&!usualKinds()?'show='+[...picked.F].join():'',since!=='12m'?'from=all':'',picked.P.has('never')?'never=1':''].filter(Boolean).join('&')); }catch(e){} }
 $('to2d').addEventListener('click',()=>{ const q=[], c=map&&map.getCenter(), view=on.value?'land':on.heat?'heat':'dots', also=['projects','transit','trees'].filter(k=>on[k]);
-  if(on.value) q.push('view=land','value='+token(),...(val.m==='x'&&val.if?['if='+val.if]:[])); else if(on.heat) q.push('view=heat'); if(also.length) q.push('with='+also.join()); if(on.dots!==(view==='dots')) q.push('dots='+(on.dots?1:0)); if(on.photo) q.push('base=aerial');
+  if(on.value) q.push('view=land','value='+token(),...(val.m==='x'&&val.if?['if='+val.if]:[])); else if(on.heat) q.push('view=heat'); if(also.length) q.push('with='+also.join()); if(on.dots!==(view==='dots')) q.push('dots='+(on.dots?1:0)); if(on.photo) q.push('base=aerial'); if(on.projects&&picked.P.has('never')) q.push('never=1');
   if(!usualKinds()){ q.push('show='+CATS.map(c=>c.k).filter(k=>picked.F.has(k)).join()); const cs=KINDS.filter(k=>k.city&&picked.F.has(k.k)).map(k=>k.city); if(cs.length) q.push('city='+encodeURIComponent(cs.join('|'))); } if(since!=='12m') q.push('from=all'); if(open&&open.kind==='lot') q.push('lot='+open.x.lat.toFixed(6)+','+open.x.lng.toFixed(6));
   location.href='/?'+q.join('&')+(map?'#map='+Math.min(19,map.getZoom()+1).toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5):''); });
 addEventListener('hashchange',()=>{ const n=hash(), m=n.m; if(map&&m) map.jumpTo({center:[+m[3],+m[2]],zoom:+m[1],...(m[4]?{bearing:+m[4],pitch:+m[5]}:{})});     // a link pasted into the open page

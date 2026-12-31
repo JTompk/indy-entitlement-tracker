@@ -3,7 +3,8 @@
 ## The project list: docs/data/projects.json
 
 Edited by hand, one project per line. Change the text, commit, and the page follows. Update `checked` when you
-go through the list. `stage` is one of `planned`, `approved`, `construction`, `stalled`, `done`. `cost` is in
+go through the list. `stage` is one of `planned`, `approved`, `construction`, `stalled`, `done`, `never`.
+The `never` ones (proposed and never built) are kept in `never.py`; edit them there and run it. `cost` is in
 millions of dollars. Leave out anything no source gives. Every project needs a source in `src` (name, link) or a
 city filing number in `case`. `at` is longitude, latitude.
 

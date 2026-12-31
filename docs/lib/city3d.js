@@ -215,7 +215,7 @@ export class CityLayer {
   }
   // shapes are worked out in a second thread, so a drag never waits on them; browsers without one do it here
   built(x,y,meters,towers){
-    if(this.helper===undefined){ this.jobs=new Map(); this.n=0; try{ const w=new Worker(new URL('./city3d-worker.js?v=2e22e576',import.meta.url),{type:'module'}); w.postMessage({url:this.url,towers,marks:this.marks}); this.helper=w;
+    if(this.helper===undefined){ this.jobs=new Map(); this.n=0; try{ const w=new Worker(new URL('./city3d-worker.js?v=b8650076',import.meta.url),{type:'module'}); w.postMessage({url:this.url,towers,marks:this.marks}); this.helper=w;
       w.onmessage=e=>{ const j=this.jobs.get(e.data.n); this.jobs.delete(e.data.n); if(j) e.data.bad?j.no(new Error(e.data.bad)):j.yes(e.data.d); };
       w.onerror=()=>{ this.helper=null; const left=[...this.jobs.values()]; this.jobs.clear(); left.forEach(j=>this.here(j.x,j.y,j.meters,towers).then(j.yes,j.no)); }; }catch(e){ this.helper=null; } }
     if(!this.helper) return this.here(x,y,meters,towers);
@@ -312,7 +312,7 @@ export class CityLayer {
     if(!this.fb){ this.fb=gl.createFramebuffer(); const q=gl.createTexture(), d=gl.createRenderbuffer(); gl.bindTexture(gl.TEXTURE_2D,q); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.bindRenderbuffer(gl.RENDERBUFFER,d); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,1,1); gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,q,0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d); }
     gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb); gl.viewport(-Math.round(x*r),-Math.round(c.height-y*r),c.width,c.height); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.depthRange(0,1); gl.colorMask(true,true,true,true); gl.clearColor(0,0,0,0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     this.each(this.B,2,false,t=>{ gl.bindVertexArray(t.vao); gl.drawElements(gl.TRIANGLES,t.n,gl.UNSIGNED_INT,0); });
-    for(const o of Object.values(this.solids)) if(o.vao&&!o.hide&&o.cast){ const u=this.use(this.B,2,false); gl.uniformMatrix4fv(u.u_m,false,this.matrix(o)); gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_INT,0); }
+    for(const o of Object.values(this.solids)) if(o.vao&&!o.hide&&(o.cast||o.pick)){ const u=this.use(this.B,2,false); gl.uniformMatrix4fv(u.u_m,false,this.matrix(o)); gl.bindVertexArray(o.vao); gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_INT,0); }
     const o=new Uint8Array(4); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,o); gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER,null); this.map.painter&&this.map.painter.context.setDirty(); this.map.triggerRepaint();
     if(!o[3]) return null; const id=o[0]|o[1]<<8|o[2]<<16; if(id>=16000000&&id<16700000) return {extra:id-16000000};
     for(const t of this.tiles.values()){ const i=t.info&&t.info.get(id); if(i) return {id,...i,lng:(t.x+i.at[0]/t.meters)/N*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*(t.y-i.at[1]/t.meters)/N)))*180/Math.PI}; }
