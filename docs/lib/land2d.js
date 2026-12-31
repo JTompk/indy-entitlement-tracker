@@ -1,8 +1,7 @@
 /* Land data on the 2D map: the panel, the legend and the clicks. What it shows (measures, colors, totals, wording) comes from
    lib/atlas.js, the same file the 3D map reads, and lib/flat.js colors the ground.                                         */
-import {val, land, need, total, flipRule, kinds, NOW, VAL, IFS, VSORT, measures, ramp, lead, sub, shade, about, areaOf, areaTable, token, readToken, worth, esc, ST, icon, money, table, n0, indexes} from './atlas.js?v=b8650076';
-import {how} from './guide.js?v=b8650076';
-import {under} from './lots.js?v=b8650076';
+import {val, land, need, total, flipRule, kinds, NOW, VAL, IFS, VSORT, measures, ramp, lead, sub, shade, about, areaOf, areaTable, token, readToken, worth, esc, ST, icon, money, table, n0, indexes} from './atlas.js?v=c2c424e1';
+import {under} from './lots.js?v=c2c424e1';
 export {indexes, token, readToken, val};
 const $=id=>document.getElementById(id), IFTEXT={2:'Up to four homes on house lots'}, CLOSE=16;
 
@@ -16,7 +15,7 @@ export function landView({L,map,flat,pickArea,changed}){
   key.onAdd=()=>{ kb=L.DomUtil.create('div','heatkey landkey'); kb.hidden=true; L.DomEvent.disableClickPropagation(kb); return kb; }; key.addTo(map);
   const byArea=()=>val.by==='area'||map.getZoom()<CLOSE;
   function legend(){ kb.hidden=!on; if(!on) return; const pick=(val.m==='g'||val.m==='x')&&!byArea();
-    kb.innerHTML=(pick?'<div class="kinds">'+NOW.map(q=>`<label><input type="checkbox" value="${q.k}" ${kinds().has(q.k)?'checked':''}>${q.name}</label>`).join('')+'</div>':'')+ramp(byArea(),val.by==='lot')+'<div class="here" aria-hidden="true"></div>'+how(val.m); }
+    kb.innerHTML=(pick?'<div class="kinds">'+NOW.map(q=>`<label><input type="checkbox" value="${q.k}" ${kinds().has(q.k)?'checked':''}>${q.name}</label>`).join('')+'</div>':'')+ramp(byArea(),val.by==='lot')+'<div class="here" aria-hidden="true"></div>'; }
   function list(){
     $('landM').value=val.m; $('landIf').hidden=val.m!=='x'; $('landIf').querySelectorAll('input').forEach(c=>c.checked=!!(val.if&+c.value)); box.querySelectorAll('[data-by]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by===val.by));
     const {V,W}=land; if(!V||val.m==='x'&&!W){ $('landLead').textContent='Loading…'; $('landList').innerHTML=''; return; }
@@ -47,7 +46,7 @@ export async function projectLayer({L,map,POPUP,stages}){
 
 /* what the zoning allows on one lot: the space a building has to stay inside, seen from above, and what fits in it */
 export async function zoneView({L,map,lot,popup,links}){
-  const Z=await import('./zoning.js?v=b8650076'), g=L.layerGroup().addTo(map), x={label:lot.address,fit:-1}, set=()=>popup.setContent('<div class="pop land zone">'+Z.zoneHTML(x,links)+'</div>'), street=/^\s*\d+[A-Z]?\s+(?:[NSEW]\s+)?(.+)/i.exec(lot.address||'');
+  const Z=await import('./zoning.js?v=c2c424e1'), g=L.layerGroup().addTo(map), x={label:lot.address,fit:-1}, set=()=>popup.setContent('<div class="pop land zone">'+Z.zoneHTML(x,links)+'</div>'), street=/^\s*\d+[A-Z]?\s+(?:[NSEW]\s+)?(.+)/i.exec(lot.address||'');
   popup.on('remove',()=>map.removeLayer(g)); set(); try{ x.z=await Z.zoningAt(lot.lng,lot.lat,street&&street[1]); }catch(e){ console.warn(e); x.failed=true; } if(!map.hasLayer(popup)) return;
   const poly=(r,o)=>L.polygon(r.map(([a,b])=>[b,a]),{pane:'lot',interactive:false,...o}).addTo(g), flat=v=>v.filter((s,i)=>v.findIndex(t=>JSON.stringify(t.r)===JSON.stringify(s.r))===i);
   const draw=()=>{ g.clearLayers(); const z=x.z; if(!z||!z.rings) return; z.rings.forEach(r=>poly(r,{color:'#232320',weight:2.6,fill:false}));

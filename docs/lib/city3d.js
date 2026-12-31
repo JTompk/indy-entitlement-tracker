@@ -215,7 +215,7 @@ export class CityLayer {
   }
   // shapes are worked out in a second thread, so a drag never waits on them; browsers without one do it here
   built(x,y,meters,towers){
-    if(this.helper===undefined){ this.jobs=new Map(); this.n=0; try{ const w=new Worker(new URL('./city3d-worker.js?v=b8650076',import.meta.url),{type:'module'}); w.postMessage({url:this.url,towers,marks:this.marks}); this.helper=w;
+    if(this.helper===undefined){ this.jobs=new Map(); this.n=0; try{ const w=new Worker(new URL('./city3d-worker.js?v=c2c424e1',import.meta.url),{type:'module'}); w.postMessage({url:this.url,towers,marks:this.marks}); this.helper=w;
       w.onmessage=e=>{ const j=this.jobs.get(e.data.n); this.jobs.delete(e.data.n); if(j) e.data.bad?j.no(new Error(e.data.bad)):j.yes(e.data.d); };
       w.onerror=()=>{ this.helper=null; const left=[...this.jobs.values()]; this.jobs.clear(); left.forEach(j=>this.here(j.x,j.y,j.meters,towers).then(j.yes,j.no)); }; }catch(e){ this.helper=null; } }
     if(!this.helper) return this.here(x,y,meters,towers);

@@ -34,17 +34,25 @@
   #side a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
   #side a:hover{background:var(--accent)}
   .top{padding:18px 20px 14px;border-bottom:1px solid var(--hairline)}
+  .top .how{margin-left:auto;letter-spacing:0}
   .top h1{font-family:'Fraunces',Georgia,serif;font-size:25px;font-weight:500;letter-spacing:-.01em;line-height:1.15;display:flex;align-items:center;gap:9px}
   .beta{font-family:'Jost',sans-serif;font-size:12px;font-weight:600;background:var(--accent);padding:2px 7px;letter-spacing:0}
-  .seg{display:flex}.seg button{flex:1;padding:0 6px;font-size:14px}.seg button+button{border-left:0}
-  .top .seg{margin-top:14px}
-  .find{display:flex;margin-top:10px}.find input{border-right:0}
-  .row{display:flex;gap:8px;margin-top:8px}.row select{flex:1;padding:0 5px 0 8px}.row #stage{flex:1.22}
+  .seg{display:flex}.seg button{flex:1;padding:0 10px;font-size:14px;white-space:nowrap}.seg button+button{border-left:0}
+  .tabs{display:flex;gap:22px;margin-top:14px;border-bottom:1px solid var(--hairline)}
+  .tabs button{border:0;background:none;padding:0;min-height:38px;font-size:15.5px;color:var(--ink-soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs button:hover{background:none;color:var(--ink)}.tabs button[role=tab][aria-selected=true]{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+  .find{position:relative;margin-top:14px}.find input{padding-right:42px}.find button{position:absolute;right:1px;top:1px;width:38px;min-height:38px;padding:0;border:0;background:none;display:grid;place-items:center}.find svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .top select,.top input[type=search]{border-color:#C9C7BE}.top>select{margin-top:10px}
+  .keys{display:grid;grid-template-columns:auto auto;gap:0 12px;margin:10px -4px 0}.keys:empty{display:none}
+  .keys button{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 4px;border:0;background:none;color:var(--ink);text-align:left;font-weight:400;font-size:14px;line-height:1.2}.keys button:hover{background:var(--accent-tint)}
+  .keys svg{width:17px;height:17px;flex:none}.keys i{width:12px;height:12px;border-radius:50%;flex:none;margin:0 2px}.keys em{font-style:normal;margin-left:auto;color:var(--ink-soft);font-size:13px;font-variant-numeric:tabular-nums}
+  .keys button[aria-pressed=false]{color:var(--ink-soft);background:none}.keys button[aria-pressed=false] :is(svg,i:not(.box)){opacity:.28}.keys button[aria-pressed=false]:hover{background:var(--accent-tint)}.keys button[aria-pressed=true]{background:none;color:var(--ink)}.keys button[aria-pressed=true]:hover{background:var(--accent-tint)}
+  .keys i.box{border-radius:0;border:1.5px solid var(--ink)}.keys [aria-pressed=true] i.box{background:var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
+  .keys .more{grid-column:1/-1;font-size:13.5px;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
   .tick{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
   .say{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:6px}.say:empty{display:none}
-  .count{display:flex;align-items:center;gap:14px;padding:10px 20px;font-size:14px;border-bottom:1px solid var(--hairline)}
-  .count b{font-weight:600;font-variant-numeric:tabular-nums}.count .tick{margin-left:auto}
-  .count button{min-height:0;border:0;background:none;padding:2px 0;font-size:14px;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
+  .count{display:flex;align-items:center;gap:14px;padding:8px 20px;font-size:14px;border-bottom:1px solid var(--hairline)}
+  .count>span{white-space:nowrap}.count b{font-weight:600;font-variant-numeric:tabular-nums}.count .tick{margin-left:auto;white-space:nowrap}.count select{width:auto;max-width:150px;height:30px;padding:0;border:0;background:none;font-size:14px;text-align:right}
   .scroll{flex:1;overflow:auto;overscroll-behavior:contain}
   .list{list-style:none;padding:0}
   .list button{display:grid;grid-template-columns:22px 1fr auto;gap:1px 11px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--hairline);padding:12px 20px;font-weight:400;font-size:13.5px;line-height:1.45;color:var(--ink-soft);background:none}
@@ -70,31 +78,24 @@
   .d h3{font-size:14.5px;font-weight:600;margin-top:20px}.d ul{list-style:none;padding:0;margin-top:4px}.d li{padding:4px 0;font-size:14.5px;line-height:1.45}
   .d .soft{color:var(--ink-soft);font-size:13.5px;line-height:1.5}
   #bar button{white-space:nowrap}#bar .seg button{padding:0 12px}
-  #bar{position:absolute;z-index:5;top:calc(var(--tb) + 14px);left:398px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
-  #layers{position:relative}#layers>div{position:absolute;top:44px;left:0;width:246px;background:var(--paper);border:1px solid var(--ink);padding:8px 14px}
+  :is(#bar,#nav) button,#legend,#layers>div{border-color:#C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10)}#bar button[aria-pressed=true]{border-color:var(--ink)}
+  #bar{position:absolute;z-index:5;top:calc(var(--tb) + 14px);right:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+  #layers{position:relative}#layers>div{position:absolute;top:44px;right:0;width:246px;background:var(--paper);border:1px solid #C9C7BE;padding:8px 14px}
   #layers .tick{padding:7px 0}#layers .tick+.tick{border-top:1px solid var(--hairline)}
   #layers .key{display:flex;gap:4px;margin-left:auto}#layers .key i{width:14px;height:5px}
-  #nav{position:absolute;z-index:5;right:14px;bottom:44px;display:grid;grid-template-columns:repeat(2,42px)}
-  #nav button{min-height:42px;padding:0;display:grid;place-items:center;margin:0 -1px -1px 0}#nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  #nav .wide{grid-column:1/-1;font-size:13.5px}
+  #nav{position:absolute;z-index:5;right:14px;bottom:40px;display:flex;flex-direction:column}
+  #nav button{width:40px;min-height:40px;padding:0;display:grid;place-items:center;margin-bottom:-1px}#nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#nav #home{margin-top:9px}#nav button[hidden]{display:none}
+  #turns{position:absolute;right:48px;bottom:0;display:grid;grid-template-columns:40px 40px}#turns button{margin:0 -1px -1px 0}#nav #turns .wide{grid-column:1/-1;width:80px;font-size:12.5px;white-space:nowrap}#compass[aria-expanded=true]{background:var(--accent-tint)}
   #busy{position:absolute;z-index:5;left:calc(50% + 192px);bottom:16px;transform:translateX(-50%);font-size:13.5px;padding:7px 13px;background:var(--paper);border:1px solid var(--ink)}
   #grab{display:none}
-  #ifs{border:1px solid var(--ink);padding:4px 12px 8px;margin:12px 0 0;min-width:0}#ifs[hidden]{display:none}#ifs legend{font-size:14px;font-weight:600;padding:0 6px;margin-left:-6px}#ifs label{display:flex;min-height:34px;font-size:15px}
+  #ifs{border:0;border-top:1px solid var(--hairline);padding:8px 0 0;margin:14px 0 0;min-width:0}#ifs[hidden]{display:none}#ifs legend{font-size:14px;font-weight:600;padding:0 8px 0 0}#ifs label{display:flex;min-height:34px;font-size:15px}
   .tally{display:grid;grid-template-columns:auto auto 1fr;gap:4px 18px;align-items:end;color:var(--ink)}.tally b{display:block;font-size:27px!important;line-height:1.1;font-variant-numeric:tabular-nums}.tally span{font-size:13.5px;color:var(--ink-soft)}.tally+p{margin-top:10px}
   .pair{display:flex;gap:14px;align-items:center;margin-top:8px}.pair .seg{flex:1;margin:0}
-  #legend{position:absolute;z-index:5;left:398px;bottom:44px;width:232px;max-height:calc(100vh - var(--tb) - 124px);overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--ink);padding:8px 0;font-size:14px}
-  #legend button{display:grid;grid-template-columns:20px 1fr auto;gap:9px;align-items:center;width:100%;min-height:32px;padding:3px 13px;border:0;background:none;color:var(--ink);text-align:left;font-weight:400}
-  #legend button:hover{background:var(--accent-tint)}
-  #legend button em{font-style:normal;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-  #legend button[aria-pressed=false]{color:var(--ink-soft);text-decoration:line-through}#legend button[aria-pressed=false] :is(svg,i){opacity:.28}
-  #legend i{width:13px;height:13px;border-radius:50%;margin-left:3px}
-  #legend i.box{border-radius:0;border:1.5px solid var(--ink)}#legend [aria-pressed=true] i.box{background:var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}#legend button[aria-pressed=false] i.box{opacity:1}
-  #legend svg{width:19px;height:19px;display:block}
-  #ramp{padding:5px 13px 4px;line-height:1.4}#legend button+#ramp,#keys:not(:empty)+#ramp{border-top:1px solid var(--hairline);margin-top:6px;padding-top:10px}
+  #legend{position:absolute;z-index:5;left:398px;bottom:16px;width:236px;background:var(--paper);border:1px solid #C9C7BE;padding:10px 14px;font-size:14px;line-height:1.4}
   #ramp b{display:block;font-weight:600}#ramp .cells{display:flex;margin-top:7px}#ramp .cells i{flex:1;height:12px;border-radius:0;margin:0}
   #ramp .cuts{display:flex;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:2px}#ramp .cuts span{flex:1;text-align:right;transform:translateX(50%)}#ramp .cuts span:last-child{visibility:hidden}
   #ramp .cuts.from span,#ramp .cuts.from span:last-child{text-align:left;transform:none;visibility:visible}
-  #ramp .note{font-size:12.5px;color:var(--ink-soft);margin-top:5px}#ramp .under{margin-top:5px;min-height:20px;font-weight:500}
+  #ramp .note{font-size:12.5px;color:var(--ink-soft);margin-top:5px}#ramp .under{margin-top:5px;font-weight:500}#ramp .under:empty{display:none}
   .act{border:0;min-height:0;padding:0;background:none;font:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}.act:hover{background:var(--accent)}
   .fits{list-style:none;padding:0;margin-top:8px!important;border-top:1px solid var(--hairline)}.fits li{padding:0!important}
   .fits button{display:grid;grid-template-columns:15px 1fr;gap:0 10px;width:100%;min-height:0;padding:8px 6px;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;font-weight:400;font-size:14.5px;line-height:1.4;color:var(--ink)}
@@ -113,19 +114,17 @@
   .sorry{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(420px,86%);background:var(--paper);border:1px solid var(--ink);padding:20px 22px;font-size:15px;line-height:1.55}
   .sorry b{display:block;font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:500;margin-bottom:4px}
   .sorry a{color:var(--ink)}
-  #legendBtn{display:none}
-  @media(max-width:760px){
-    #legendBtn{display:block}
+    @media(max-width:760px){
     #map{inset:var(--tb) 0 118px 0}
     #side{inset:auto 0 0 0;width:auto;height:118px;border:0;border-top:1px solid var(--ink)}
     #side.half{height:56vh} body.half #map{bottom:56vh} body.half :is(#nav,#busy,#legend){display:none}
-    #link{margin-right:96px} #nav .wide{display:none}
+    #link{margin-right:96px}
     #grab{display:block;position:absolute;right:12px;top:14px;z-index:2;min-height:36px}
     .top{padding:16px 16px 12px}.top h1{font-size:21px}.count,.foot,.bar,.list button{padding-left:16px;padding-right:16px}.d{padding:14px 16px 24px}
-    #side:not(.half) .top :is(.find,.row,.say){display:none}
+    #side:not(.half) .top :is(.find,.say,.keys,.pair,fieldset,select){display:none}#side .top .how{display:none!important}#side.half .top .how{display:inline-block!important;margin-right:104px;white-space:nowrap}#side.half .top h1{white-space:nowrap}#side.half .beta{display:none}
     input[type=search],select{font-size:16px}
-    #legend{left:10px;bottom:158px;width:196px} #legend:not(.up){display:none} #pop{width:100vw;height:100dvh;border:0} #pop header{padding-left:14px}
-    #bar{left:10px;top:calc(var(--tb) + 10px)} #nav{right:10px;bottom:158px} #busy{left:50%;bottom:130px}
+    #legend{left:10px;bottom:128px;width:200px;padding:8px 11px;font-size:13px} #pop{width:100vw;height:100dvh;border:0} #pop header{padding-left:14px}
+    #bar{left:auto;right:10px;top:calc(var(--tb) + 10px)} #nav{right:10px;bottom:158px} #busy{left:50%;bottom:130px}
   }
 
   /* site header: identical on every page of both sites */
@@ -159,18 +158,19 @@
   <button type="button" id="grab" aria-expanded="false">Open list</button>
   <div class="view" id="vList" style="display:contents">
     <div class="top">
-      <h1>Indy in 3D <span class="beta">Beta</span></h1>
-      <div class="seg" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true">Projects</button><button type="button" role="tab" id="tabF" aria-selected="false">Filings</button><button type="button" role="tab" id="tabV" aria-selected="false">Land data</button></div>
-      <form class="find" id="find" role="search"><input type="search" id="q" placeholder="Search a project or address" aria-label="Search a project or address"><button>Go</button></form>
+      <h1>Indy in 3D <span class="beta">Beta</span><button type="button" class="how" id="howto" data-note="projects">How to read this</button></h1>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true">Projects</button><button type="button" role="tab" id="tabF" aria-selected="false">Filings</button><button type="button" role="tab" id="tabV" aria-selected="false">Land data</button></div>
+      <form class="find" id="find" role="search"><input type="search" id="q" placeholder="Search a project or address" aria-label="Search a project or address" enterkeyhint="search"><button aria-label="Search"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg></button></form>
       <div class="say" id="say" role="status"></div>
-      <div class="row"><select id="stage" aria-label="Stage"></select><select id="sort" aria-label="Sort by"></select></div>
+      <select id="stage" aria-label="Measure" hidden></select>
       <div class="pair" id="valueBar" hidden><div class="seg" role="group" aria-label="Show values by"><button type="button" id="byLot">By lot</button><button type="button" id="byArea">By area</button></div><label class="tick"><input type="checkbox" id="raise">Raise by value</label></div>
-      <div class="pair" id="filingBar" hidden><div class="seg" role="group" aria-label="Show filings as"><button type="button" id="asDots">Dots</button><button type="button" id="asHeat">Heat map</button></div><select id="since" aria-label="When" style="flex:1"><option value="12m">Past 12 months</option><option value="all">All years</option></select></div>
+      <div class="pair" id="filingBar" hidden><div class="seg" role="group" aria-label="Show filings as"><button type="button" id="asDots">Dots</button><button type="button" id="asHeat">Heat map</button></div><select id="since" aria-label="When"><option value="12m">Past 12 months</option><option value="all">All years</option></select></div>
       <fieldset id="ifs" hidden><legend>What if the city allowed…</legend><label class="tick"><input type="checkbox" value="1">No parking minimums</label><label class="tick"><input type="checkbox" value="2">Up to four homes on house lots</label><label class="tick"><input type="checkbox" value="4">Homes on commercial land</label><label class="tick"><input type="checkbox" value="8">Apartments near rapid transit</label></fieldset>
+      <div class="keys" id="keys" role="group" aria-label="Click one to hide or show it"></div>
     </div>
-    <div class="count"><span id="count"></span><button type="button" id="csv">Download</button><label class="tick"><input type="checkbox" id="inview">In view</label></div>
+    <div class="count"><span id="count"></span><label class="tick"><input type="checkbox" id="inview">In view</label><select id="sort" aria-label="Sort by"></select></div>
     <div class="scroll" id="scroll"><ul class="list" id="list"></ul></div>
-    <div class="foot"><span id="checked"></span><button type="button" id="about">About and sources</button></div>
+    <div class="foot"><button type="button" id="csv">Download this list</button><button type="button" id="about">About and sources</button></div>
   </div>
   <div class="view" id="vOne" style="display:contents" hidden>
     <div class="bar"><button type="button" id="back">&larr; All projects</button><button type="button" id="link">Copy link</button></div>
@@ -178,31 +178,34 @@
   </div>
 </aside>
 <div id="bar">
+  <div class="seg"><button type="button" id="to2d">2D</button><button type="button" aria-pressed="true">3D</button></div>
   <div id="layers"><button type="button" id="layersBtn" aria-expanded="false" aria-controls="layersBox">Layers</button><div id="layersBox" hidden></div></div>
-  <div class="seg"><button type="button" id="goCounty">County</button><button type="button" id="goDown">Downtown</button></div>
-  <div class="seg"><button type="button" id="to2d">2D map</button><button type="button" aria-pressed="true">3D</button></div>
   <button type="button" data-guide>Guide</button>
-  <button type="button" id="legendBtn" aria-expanded="false" aria-controls="legend">Legend</button>
 </div>
 <div id="nav" role="group" aria-label="Move the map">
   <button type="button" data-m="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button><button type="button" data-m="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
-  <button type="button" data-m="left" aria-label="Turn left" title="Turn left"><svg viewBox="0 0 20 20"><path d="M4 9a6.5 6.5 0 1 1 1.6 5M4 4v5h5"/></svg></button><button type="button" data-m="right" aria-label="Turn right" title="Turn right"><svg viewBox="0 0 20 20"><path d="M16 9a6.5 6.5 0 1 0-1.6 5M16 4v5h-5"/></svg></button>
-  <button type="button" data-m="up" aria-label="Tilt up" title="Tilt toward the skyline"><svg viewBox="0 0 20 20"><path d="M3 15l3-7h8l3 7zM10 5V1M8 3l2-2 2 2"/></svg></button><button type="button" data-m="down" aria-label="Tilt down" title="Tilt toward the ground"><svg viewBox="0 0 20 20"><path d="M5 11h10V3H5zM10 14v4M8 16l2 2 2-2"/></svg></button>
-  <button type="button" class="wide" data-m="reset" title="Straight down, north up">Top, north up</button>
+  <button type="button" id="home"><svg viewBox="0 0 20 20"><path d="M3.5 9.5L10 4l6.5 5.5M5.5 8.5V16h9V8.500"/></svg></button>
+  <button type="button" id="compass" aria-expanded="false" aria-controls="turns" aria-label="Turn and tilt" title="Turn and tilt"><svg viewBox="0 0 20 20"><g id="needle"><path d="M10 2.500l3 7.500H7z" fill="currentColor"/><path d="M10 17.500l3-7.500H7z"/></g></svg></button>
+  <div id="turns" hidden>
+    <button type="button" data-m="left" aria-label="Turn left" title="Turn left"><svg viewBox="0 0 20 20"><path d="M4 9a6.5 6.5 0 1 1 1.6 5M4 4v5h5"/></svg></button><button type="button" data-m="right" aria-label="Turn right" title="Turn right"><svg viewBox="0 0 20 20"><path d="M16 9a6.5 6.5 0 1 0-1.6 5M16 4v5h-5"/></svg></button>
+    <button type="button" data-m="up" aria-label="Tilt up" title="Tilt toward the skyline"><svg viewBox="0 0 20 20"><path d="M3 15l3-7h8l3 7zM10 5V1M8 3l2-2 2 2"/></svg></button><button type="button" data-m="down" aria-label="Tilt down" title="Tilt toward the ground"><svg viewBox="0 0 20 20"><path d="M5 11h10V3H5zM10 14v4M8 16l2 2 2-2"/></svg></button>
+    <button type="button" class="wide" data-m="reset">Straight down</button>
+  </div>
+  <button type="button" id="goCounty" hidden>County</button><button type="button" id="goDown" hidden>Downtown</button>
 </div>
-<div id="legend" role="group" aria-label="Legend. Click a line to hide or show it."><div id="keys"></div><div id="ramp" hidden></div></div>
+<div id="legend" hidden><div id="ramp"></div></div>
 <dialog id="pop" aria-labelledby="popT"><header><h2 id="popT"></h2><a id="popA" target="_blank" rel="noopener">Open in a new tab</a><button type="button" id="popX">Close</button></header><iframe id="popF" title="Report"></iframe></dialog>
 <div id="busy" role="status" hidden>Raising buildings…</div>
 
 <script type="module">
 import * as maplibregl from '/lib/maplibre-gl.mjs';
 import {Protocol, layers, namedFlavor} from '/lib/map3d-deps.js';
-import {CityLayer} from '/lib/city3d.js?v=b8650076';
-import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=b8650076';
-import {CATS, CITY_TYPES, catOf, colorFor, nice, projectTitle, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=b8650076';
-import {guide, how, termFor} from '/lib/guide.js?v=b8650076';
-import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=b8650076';
-import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows} from '/lib/atlas.js?v=b8650076';
+import {CityLayer} from '/lib/city3d.js?v=c2c424e1';
+import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=c2c424e1';
+import {CATS, CITY_TYPES, catOf, colorFor, nice, projectTitle, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=c2c424e1';
+import {guide, how, termFor} from '/lib/guide.js?v=c2c424e1';
+import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=c2c424e1';
+import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows} from '/lib/atlas.js?v=c2c424e1';
 maplibregl.setWorkerUrl(new URL('/lib/maplibre-gl-worker.mjs',location.href).href);
 const $=id=>document.getElementById(id), phone=matchMedia('(max-width:760px)').matches, home=location.origin;
 const protocol=new Protocol(); maplibregl.addProtocol('pmtiles',protocol.tile);
@@ -217,17 +220,18 @@ const day=s=>s?new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',da
 const pale=(c,k)=>c.map(v=>Math.round(v+(255-v)*k));
 
 /* ---------- stages: a color and a shape each, so neither has to carry it alone ---------- */
-const KINDS=[...CATS.map(c=>({k:c.k,name:c.name,c:c.color,on:c.on,note:c.note})),...CITY_TYPES.map(c=>({k:c.k,name:c.name,c:c.color,city:c.type,note:'from the city’s own map layers, back decades'}))];      // the same kinds as the 2D map
+const SHORT={existing:'Existing buildings',unclear:'Not clear'};
+const KINDS=[...CATS.map(c=>({k:c.k,name:c.name,short:SHORT[c.k],c:c.color,on:c.on,note:c.note})),...CITY_TYPES.map(c=>({k:c.k,name:c.name,c:c.color,city:c.type,note:'from the city’s own map layers, back decades'}))];      // the same kinds as the 2D map
 const KIND=Object.fromEntries(KINDS.map(c=>[c.k,c]));
 
 const hash=()=>{ const m=/map=([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)(?:\/(-?[\d.]+)\/([\d.]+))?/.exec(location.hash), p=/[#&]p=([\w-]+)/.exec(location.hash); return {m,p:p&&p[1],v:location.hash}; };
 const start=hash(), h=start.m;
-let P=[], SH={}, F=[], T={stations:[],lines:{}}, tab='P', open=null, map=null, city=null, hop=0;
+let checked='', P=[], SH={}, F=[], T={stations:[],lines:{}}, tab='P', open=null, map=null, city=null, hop=0;
 
 /* ---------- the map ---------- */
 // asked each time: a page opened in the background, or moved to another screen, changes its answer
 const sharp=()=>Math.min(devicePixelRatio||1,2), quick=()=>Math.min(sharp(),1);
-if(!GL) $('map').innerHTML='<p class="sorry"><b>This browser can’t draw the 3D map.</b>The project list still works. To see the map, try another browser, or turn on hardware acceleration in this one’s settings.</p>', ['nav','layers','legend','legendBtn'].forEach(id=>$(id).hidden=true);
+if(!GL) $('map').innerHTML='<p class="sorry"><b>This browser can’t draw the 3D map.</b>The project list still works. To see the map, try another browser, or turn on hardware acceleration in this one’s settings.</p>', ['nav','layers','legend'].forEach(id=>$(id).hidden=true);
 else{
 map=window.map=new maplibregl.Map({pixelRatio:sharp(),container:'map', center:h?[+h[3],+h[2]]:[-86.1590,39.7668], zoom:h?+h[1]:phone?15.05:15.5, bearing:h&&h[4]?+h[4]:-24, pitch:h&&h[5]?+h[5]:56,
   maxPitch:68, minZoom:9.5, maxZoom:19.4, maxBounds:[[-86.75,39.42],[-85.55,40.15]], attributionControl:false, canvasContextAttributes:{antialias:true}, fadeDuration:120,
@@ -239,12 +243,12 @@ map=window.map=new maplibregl.Map({pixelRatio:sharp(),container:'map', center:h?
     layers:[...base.filter(l=>!isLabel(l)),
       {id:'field',type:'fill',source:'fields',minzoom:13.5,paint:{'fill-color':['match',['get','k'],'ball','#D8BF93','grass','#A3C184','court','#7F9DB5','pool','#8FD0E2','#DDB98C'],'fill-outline-color':'rgba(255,255,255,.8)'}},
       {id:'photo',type:'raster',source:'photo',layout:{visibility:'none'},paint:{'raster-saturation':-.12,'raster-brightness-min':.08}},
-      ...base.filter(l=>isLabel(l)&&roads(l)),
+      ...base.filter(l=>isLabel(l)&&roads(l)).map(l=>/minor/.test(l.id)?{...l,minzoom:16.4}:l),
       {id:'blocks',type:'fill-extrusion',source:'city','source-layer':'b',minzoom:13,paint:{'fill-extrusion-color':'#D3D6D6',
         'fill-extrusion-height':['case',['boolean',['feature-state','up'],false],0,['/',['get','h'],10]],'fill-extrusion-base':['case',['boolean',['feature-state','up'],false],0,['/',['coalesce',['get','b'],0],10]],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}},
       ...base.filter(l=>isLabel(l)&&!roads(l)).map(l=>/locality/.test(l.id)?{...l,maxzoom:13.5}:l)]}});
-map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right'); map.addControl(new maplibregl.ScaleControl({unit:'imperial',maxWidth:110}),'bottom-left');
-if(phone) setTimeout(()=>document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'),4000);
+map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right'); 
+setTimeout(()=>document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'),6000);
 map.scrollZoom.setWheelZoomRate(1/320); map.keyboard.enable();
 let busyT; city=window.city=new CityLayer(D+'indy3d.pmtiles',{max:phone?8:18,shade:phone?1024:1536,
   onGroup:(g,up)=>map.setFeatureState({source:'city',sourceLayer:'b',id:g},{up}),
@@ -257,7 +261,7 @@ const J=f=>fetch(D+f).then(r=>r.json());
 /* ---------- projects ---------- */
 const extra=new Map();                            // building id -> project, for clicks on a form or a building that belongs to one
 const main=Promise.all([J('projects.json'),J('project_shapes.json')]).then(([a,b])=>{
-  P=a.projects; SH=b; $('checked').textContent='Checked '+day(a.checked);
+  P=a.projects; SH=b; checked=day(a.checked);
   if(city){ const clear=new Set(), tint=new Map(); let k=0;
     P.forEach((p,i)=>{ p.i=i; const s=SH[p.shape]||{}; extra.set('x'+i,p); (s.stand||[]).forEach(id=>extra.set(id,p)); if(p.tint&&k<46){ p.k=++k; (s.stand||[]).forEach(id=>tint.set(id,p.k)); } if(s.build&&p.stage!=='stalled'&&p.stage!=='never') (s.clear||[]).forEach(id=>clear.add(id)); });
     city.marks={clear,tint}; city.clear=[...clear]; }
@@ -282,30 +286,33 @@ function draw(){
   if(tab==='P'){
     rows=shown().sort(SORT[$('sort').value][1]); if(near) rows=rows.filter(inView);
     $('count').innerHTML=`<b>${rows.length}</b> project${rows.length===1?'':'s'}`;
-    list.innerHTML=rows.map((p,i)=>`<li><button type="button" data-i="${i}">${icon(ST[p.stage])}<b>${esc(p.name)}</b><em>${tail(p)}</em><span>${ST[p.stage].name}, ${esc(p.kind[0].toLowerCase()+p.kind.slice(1))}<br>${esc(p.area)}</span></button></li>`).join('')||'<li class="none">No major project matches. Try the Filings and permits tab, or press Go to look for an address.</li>';
+    list.innerHTML=rows.map((p,i)=>`<li><button type="button" data-i="${i}">${icon(ST[p.stage]).replace('aria-hidden="true"',`role="img" aria-label="${ST[p.stage].name}"`)}<b>${esc(p.name)}</b><em>${tail(p)}</em><span>${esc(p.kind)}, ${esc(p.area)}</span></button></li>`).join('')||'<li class="none">No major project matches. Try the Filings and permits tab, or press Go to look for an address.</li>';
   }else if(tab==='V') drawValues(near,list);
   else{
     rows=F.filter(fits); if(near) rows=rows.filter(inView); rows.sort(FSORT[$('sort').value][1]);
-    $('count').innerHTML=`<b>${n0(rows.length)}</b> ${since==='12m'?'in the past year':'on record'}`;
+    $('count').innerHTML=`<b>${n0(rows.length)}</b> ${since==='12m'?'this past year':'on record'}`;
     list.innerHTML=rows.slice(0,80).map((f,i)=>`<li><button type="button" data-i="${i}"><i style="background:${KIND[f.k].c}"></i><b>${esc(f.a||f.c)}</b><em></em><span>${esc(f.t)}<br>${esc(f.w)}</span></button></li>`).join('')+(rows.length>80?`<li class="none">The first 80 of ${n0(rows.length)}. Tick In view, or search, to narrow it down.</li>`:'')||'<li class="none">Nothing matches here.</li>';
   }
 }
 $('list').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) show(TABS[tab],rows[b.dataset.i],true); });
 const TABS={P:'project',F:'filing',V:'hood'};
 function pick(t){ tab=t; ['P','F','V'].forEach(k=>$('tab'+k).setAttribute('aria-selected',t===k)); $('valueBar').hidden=t!=='V'||!map; switches(); if(t!=='V') $('ifs').hidden=true; $('filingBar').hidden=t!=='F';  $('stage').setAttribute('aria-label',t==='V'?'Measure':'Stage'); $('q').placeholder=t==='V'?'Search a neighborhood or address':'Search a project or address';
-  options(); filled($('sort'),Object.entries({P:SORT,F:FSORT,V:VSORT}[t]).map(([k,v])=>[k,v[0]])); $('sort').selectedIndex=0; $('scroll').scrollTop=0;
+  $('stage').hidden=t!=='V'; options(); filled($('sort'),Object.entries({P:SORT,F:FSORT,V:VSORT}[t]).map(([k,v])=>[k,v[0]])); $('sort').selectedIndex=0; $('scroll').scrollTop=0;
   if(t==='F'&&!on.dots&&!on.heat) flip('dots',true); if(t!=='F'){ if(on.dots) flip('dots',false); if(on.heat) flip('heat',false); } if(on.projects!==(t!=='V')) flip('projects',t!=='V'); if(on.value!==(t==='V')) flip('value',t==='V'); asked(); legend(); refilter(); draw(); }
 function options(){ const s=$('stage'); if(tab==='V'){ s.innerHTML=measures(); s.value=val.m; return; }
   const all=tab==='P'?ORDER.map(k=>[k,ST[k].name]):KINDS.map(k=>[k.k,k.name]), on=picked[tab]; const usual=tab==='P'?ORDER.filter(k=>!ST[k].hide):KINDS.filter(k=>k.on).map(k=>k.k), same=on.size===usual.length&&usual.every(k=>on.has(k));
   filled(s,[['',tab==='P'?'All stages':'The usual kinds'],...all,...(!same&&on.size!==1?[['some',on.size?'Your mix':'None']]:[])]); s.value=same?'':on.size===1?[...on][0]:'some'; }
 function legend(){                                // what the colors mean, and a switch for each
   const t=tab==='V'?null:tab, n={}; if(t==='P') P.forEach(p=>n[p.stage]=(n[p.stage]||0)+1); if(t==='F') F.forEach(f=>{ if(recent(f)) n[f.k]=(n[f.k]||0)+1; });
-  $('keys').innerHTML=!t?((val.m==='g'||val.m==='x')&&!byArea()?NOW.map(q=>`<button type="button" data-k="${q.k}" aria-pressed="${kinds().has(q.k)}" title="${kinds().has(q.k)?'Hide':'Show'}"><i class="box"></i><span>${q.name}</span></button>`).join(''):''):(t==='P'?ORDER.map(k=>ST[k]):KINDS).map(s=>`<button type="button" data-k="${s.k}" aria-pressed="${picked[t].has(s.k)}" title="${picked[t].has(s.k)?'Hide':'Show'}${s.note?': '+s.note:''}">${t==='P'?icon(s,19):`<i style="background:${s.c}"></i>`}<span>${s.name}</span><em>${s.city&&!cityIn?'':n0(n[s.k]||0)}</em></button>`).join('');
-  if(typeof legend.ready!=='undefined'&&tour) tour.follow(on.value?val.m:on.heat?'heat':t==='F'?'dots':picked.P.size===1&&picked.P.has('never')?'never':'projects');
-  $('ramp').hidden=!on.value&&!on.heat; if(on.heat&&heats[reach()]){ const {g}=heats[reach()]; $('ramp').innerHTML=`<b>Filings within ${reachName(g.r)}</b>${heatRamp(g.steps)}<div class="note">${n0(heatPts.n)} selected. Each case and permit address counts once. Click the map for a breakdown.</div>`; }
-  if(on.value) $('ramp').innerHTML=ramp(byArea(),val.by==='lot')+'<div class="under" id="under"></div>'+how(val.m); else if(!on.heat){ $('ramp').hidden=false; $('ramp').innerHTML=how(t==='F'?'dots':'projects'); } else $('ramp').innerHTML+=how('heat'); }
-$('keys').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const s=tab==='V'?kinds():picked[tab], k=b.dataset.k; s.has(k)?s.delete(k):s.add(k); if(tab==='V'){ paintValues(); legend(); } else{ options(); legend(); refilter(); draw(); } $('keys').querySelector(`[data-k="${k}"]`)?.focus(); sync(); });
-$('legendBtn').addEventListener('click',()=>{ const o=$('legend').classList.toggle('up'); $('legendBtn').setAttribute('aria-expanded',o); });
+  const row=(k,yes,mark,name,num,tip)=>`<button type="button" data-k="${k}" aria-pressed="${yes}" title="${yes?'Hide':'Show'}${tip?': '+tip:''}">${mark}<span>${name}</span>${num===undefined?'':`<em>${num}</em>`}</button>`, city=KINDS.some(k=>k.city&&picked.F.has(k.k))||allKinds;
+  $('keys').innerHTML=t==='P'?ORDER.map(k=>row(k,picked.P.has(k),icon(ST[k],17),ST[k].name,n0(n[k]||0))).join('')
+    :t==='F'?KINDS.filter(k=>city||!k.city).map(k=>row(k.k,picked.F.has(k.k),`<i style="background:${k.c}"></i>`,k.short||k.name,k.city&&!cityIn?'':n0(n[k.k]||0),k.note)).join('')+(city?'':'<button type="button" class="more" id="allKinds">Older city records</button>')
+    :(val.m==='g'||val.m==='x')&&!byArea()?NOW.map(q=>row(q.k,kinds().has(q.k),'<i class="box"></i>',q.name)).join(''):'';
+  const now=on.value?val.m:on.heat?'heat':t==='F'?'dots':picked.P.size===1&&picked.P.has('never')?'never':'projects'; $('howto').dataset.note=now; if(typeof legend.ready!=='undefined'&&tour) tour.follow(now);
+  const heat=on.heat&&heats[reach()]; $('legend').hidden=!on.value&&!heat; if(heat){ const {g}=heat; $('ramp').innerHTML=`<b>Filings within ${reachName(g.r)}</b>${heatRamp(g.steps)}`; }
+  if(on.value) $('ramp').innerHTML=ramp(byArea(),val.by==='lot')+'<div class="under" id="under"></div>'; }
+let allKinds=false;
+$('keys').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.id==='allKinds'){ allKinds=true; legend(); return; } const s=tab==='V'?kinds():picked[tab], k=b.dataset.k; s.has(k)?s.delete(k):s.add(k); if(tab==='V'){ paintValues(); legend(); } else{ options(); legend(); refilter(); draw(); } $('keys').querySelector(`[data-k="${k}"]`)?.focus(); sync(); });
 ['P','F','V'].forEach(k=>$('tab'+k).addEventListener('click',()=>{ pick(k); sync(); }));
 const asked=()=>{ $('asDots').setAttribute('aria-pressed',on.dots); $('asHeat').setAttribute('aria-pressed',on.heat); };
 $('asDots').addEventListener('click',()=>{ flip('heat',false); flip('dots',true); legend(); sync(); }); $('asHeat').addEventListener('click',()=>{ flip('dots',false); flip('heat',true); legend(); sync(); });
@@ -325,7 +332,7 @@ $('ifs').addEventListener('change',e=>{ flipRule(+e.target.value,e.target.checke
 function drawValues(near,list){
   const {V,W}=land; $('ifs').hidden=val.m!=='x'; if(!V||val.m==='x'&&!W){ rows=[]; list.innerHTML=''; $('count').textContent='Loading…'; return; } const q=ask(), v=VAL[val.m];
   rows=V.hoods.filter(o=>!q||o.n.toLowerCase().includes(q)); if(near&&map){ const b=map.getBounds(); rows=rows.filter(o=>o.box[0][0]<b.getEast()&&o.box[1][0]>b.getWest()&&o.box[0][1]<b.getNorth()&&o.box[1][1]>b.getSouth()); } rows.sort(VSORT[$('sort').value][1]);
-  $('count').innerHTML=`<b>${rows.length}</b> neighborhoods`;
+  $('count').innerHTML=`<b>${rows.length}</b> areas`;
   list.innerHTML=(q||near?'':`<li class="none lead">${lead()}</li>`)
     +rows.map((o,i)=>`<li><button type="button" data-i="${i}"><i style="background:${o[val.m]?shade(o[val.m],val.m,'cutsHood'):'#D3D6D6'};border-radius:0;outline:1px solid rgba(35,35,32,.3);outline-offset:-1px"></i><b>${esc(o.n)}</b><em>${val.m==='x'?about(o.x||0):o[val.m]?v.say(o[val.m]):''}</em><span>${sub(o)}</span></button></li>`).join('')||'<li class="none">No neighborhood by that name. Press Go to look it up as an address.</li>'; }
 const lotsOf=new WeakMap();                       // which lot each building stands on, found once
@@ -371,7 +378,7 @@ const PAGE={
   spot(x){ const by=new Map(); x.seen.forEach(q=>{ const k=q.group==='permit'?KIND[catOf(q)].name:q.type.replace(' (city)',''), t=by.get(k)||{n:0,c:colorFor(q)}; t.n++; by.set(k,t); });
     return `<div class="d"><div class="st"><i style="width:15px;height:15px;border:2px solid var(--ink);border-radius:50%"></i>Heat map</div><h2>${n0(x.seen.size)} ${x.seen.size===1?'filing':'filings'} within ${reachName(x.r)}</h2><p class="soft">${since==='12m'?'In the past 12 months. ':''}Each case and permit address counts once.</p>`+table([...by].sort((a,b)=>b[1].n-a[1].n).map(([k,t])=>[`<i style="display:inline-block;width:11px;height:11px;margin-right:8px;background:${t.c}"></i>${esc(k)}`,n0(t.n)]))+more(x.lng,x.lat)+'</div>'; },
   building(b){ return `<div class="d"><h2>${b.name?esc(b.name):n0(Math.round(b.h*3.281))+' feet tall'}</h2>`+table([['Height',n0(Math.round(b.h*3.281))+' feet'],['Covers',n0(Math.round(b.A*10.764/10)*10)+' sq ft']])+more(b.lng,b.lat)+'</div>'; },
-  about(){ return `<div class="d"><h2>About this map</h2><p>Major projects are picked by hand: big hotels, towers, campuses, civic buildings, transit, data centers, larger housing, and smaller projects that matter to a neighborhood. Each one links to the reports or filings behind it. If you know of one that’s missing or out of date, <a href="https://indyimby.com/about/">tell us</a>. The never-built list stays hidden until you turn it on in the legend.</p>
+  about(){ return `<div class="d"><h2>About this map</h2><p>Major projects are picked by hand: big hotels, towers, campuses, civic buildings, transit, data centers, larger housing, and smaller projects that matter to a neighborhood. Each one links to the reports or filings behind it. If you know of one that’s missing or out of date, <a href="https://indyimby.com/about/">tell us</a>. The list was last checked ${checked}. The never-built list stays hidden until you turn it on in the legend.</p>
     <h3>Stages</h3><ul>${ORDER.map(k=>`<li style="display:flex;gap:9px;align-items:center">${icon(ST[k],20)}${ST[k].name}</li>`).join('')}</ul>
     <h3>Forms</h3><p style="margin-top:4px">Colored forms are sketches from the lot and the published number of floors. Where no height is published, only the lot is colored. Buildings that would come down are hidden while the sketch shows.</p>
     <h3>The gray city</h3><p style="margin-top:4px">Outlines are from IndyGIS. Heights and trees were measured by Indiana’s 2025 survey from the air. The big downtown buildings are modeled one by one. Smaller buildings finished since the survey are missing, and about 1 in 7 has a guessed height; click one to see.</p>
@@ -490,12 +497,12 @@ if(map) Promise.all([loaded,main,J('transit.json').then(t=>{ T=t; }).catch(()=>{
   map.addLayer({id:'heat',type:'raster',source:'heat',layout:{visibility:'none'},paint:{'raster-opacity':.8,'raster-fade-duration':0}},names);
   map.addSource('dots',{type:'geojson',data:fc([])});
   map.addLayer({id:'dots',type:'circle',source:'dots',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,2.4,15,6,18,9],'circle-color':['match',['get','k'],...KINDS.flatMap(k=>[k.k,k.c]),'#888'],'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],10,.6,15,1.8]}});
-  map.addLayer({id:'dot-names',type:'symbol',source:'dots',minzoom:13.4,filter:['!=',['get','t'],''],layout:{visibility:'none','symbol-sort-key':['-',0,['get','s']],'text-field':['get','t'],'text-font':['Noto Sans Medium'],'text-size':12,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.9,'text-justify':'auto','text-max-width':12,'text-optional':true},paint:{'text-color':'#232320','text-halo-color':'#fff','text-halo-width':1.7}});
-  map.addLayer({id:'stop-names',type:'symbol',source:'stops',minzoom:14.4,layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':11.5,'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':.75,'text-justify':'auto','text-optional':true},paint:{'text-color':['get','c'],'text-halo-color':'#fff','text-halo-width':1.6}});
+  map.addLayer({id:'dot-names',type:'symbol',source:'dots',minzoom:15.8,filter:['!=',['get','t'],''],layout:{visibility:'none','symbol-sort-key':['-',0,['get','s']],'text-field':['get','t'],'text-font':['Noto Sans Medium'],'text-size':12,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.9,'text-justify':'auto','text-max-width':12,'text-optional':true},paint:{'text-color':'#232320','text-halo-color':'#fff','text-halo-width':1.7}});
+  map.addLayer({id:'stop-names',type:'symbol',source:'stops',minzoom:16,layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':11.5,'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':.75,'text-justify':'auto','text-optional':true},paint:{'text-color':['get','c'],'text-halo-color':'#fff','text-halo-width':1.6}});
   map.addSource('projects',{type:'geojson',data:fc([])});
   map.addLayer({id:'pin-ring',type:'circle',source:'projects',filter:['get','on'],paint:{'circle-radius':19,'circle-color':'rgba(255,255,255,.35)','circle-stroke-color':'#232320','circle-stroke-width':2.6}});
   map.addLayer({id:'pins',type:'symbol',source:'projects',layout:{'icon-image':['concat','s-',['get','s']],'icon-allow-overlap':true,'icon-size':['interpolate',['linear'],['zoom'],10,['*',.42,['get','z']],15,['*',.72,['get','z']],17,['*',.86,['get','z']]],
-    'symbol-sort-key':['-',0,['get','w']],'text-field':['step',['zoom'],['case',['>',['get','w'],390],['get','n'],''],12.6,['get','n']],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],11,12,16,14],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':1.15,'text-justify':'auto','text-max-width':10,'text-line-height':1.12,'text-optional':true},
+    'symbol-sort-key':['-',0,['get','w']],'text-field':['step',['zoom'],['case',['>',['get','w'],390],['get','n'],''],13.4,['case',['>',['get','w'],110],['get','n'],''],15.1,['case',['>',['get','w'],45],['get','n'],''],16.1,['get','n']],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],11,12,16,14],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':1.15,'text-justify':'auto','text-max-width':10,'text-line-height':1.12,'text-optional':true},
     paint:{'text-color':'#1E2226','text-halo-color':'#fff','text-halo-width':1.9}});
   refilter(); mark(); if(on.value) paintValues(); Object.keys(on).forEach(k=>k!=='value'&&apply(k)); filings.then(()=>{ dotted(); paintHeat(); if(tab==='F'||on.heat) legend(); });
   window.ready=true;
@@ -515,7 +522,7 @@ function showProjects(){ const yes=on.projects; ['pins','pin-ring','site-fill','
 const ringOf=({lng,lat,r})=>Array.from({length:65},(_,i)=>{ const a=i/32*Math.PI; return [lng+Math.cos(a)*r/69.172/Math.cos(39.78*Math.PI/180),lat+Math.sin(a)*r/69]; });
 function mark(){                                  // sites, pins and the outlined lot, with the open one brought forward
   if(!map||!map.getSource('projects')) return; const list=refilter.list||P, cur=open&&open.kind==='project'?open.x:null;
-  map.getSource('projects').setData(fc(list.map(p=>box('Point',p.at,{i:p.i,n:p.name,s:p.stage,on:p===cur,w:(p===cur?1e5:0)+(p.cost||0)+(p.homes||0)/5,z:(p.cost||0)>390?1.12:(p.cost||0)>70||p.homes>250?.92:.76}))));
+  map.getSource('projects').setData(fc(list.map(p=>box('Point',p.at,{i:p.i,n:p.name,s:p.stage,on:p===cur,w:(p===cur?1e5:0)+(p.stage==='never'?120:0)+(p.cost||0)+(p.homes||0)/5,z:(p.cost||0)>390?1.12:(p.cost||0)>70||p.homes>250?.92:.76}))));
   map.getSource('sites').setData(fc(list.flatMap(p=>((SH[p.shape]||{}).site||[]).map(r=>box('Polygon',r.map(q=>[...q,q[0]]),{i:p.i,c:ST[p.stage].c,on:p===cur})))));
   const zn=open&&open.kind==='zone'?open.x:null, l=open&&open.kind==='lot'?open.x:null, r=zn?zn.z&&zn.z.rings:l&&(l.facts&&l.facts.rings||l.rings); envelope(zn);
   const hd=open&&open.kind==='hood'?open.x.rings:open&&open.kind==='area'?[open.x.ring]:open&&open.kind==='spot'?[ringOf(open.x)]:[]; map.getSource('hood').setData(fc(hd.map(q=>box('Polygon',[q])))); map.getSource('lot').setData(fc(r?[box('Polygon',r)]:[]));
@@ -547,7 +554,13 @@ if(map){
 
 /* ---------- getting around ---------- */
 const go={in:()=>map.zoomIn(),out:()=>map.zoomOut(),left:()=>map.easeTo({bearing:map.getBearing()+30}),right:()=>map.easeTo({bearing:map.getBearing()-30}),up:()=>map.easeTo({pitch:Math.min(68,map.getPitch()+14)}),down:()=>map.easeTo({pitch:Math.max(0,map.getPitch()-14)}),reset:()=>map.easeTo({pitch:0,bearing:0})};
-if(map) $('nav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) go[b.dataset.m](); });
+if(map){
+  $('nav').addEventListener('click',e=>{ const b=e.target.closest('[data-m]'); if(b) go[b.dataset.m](); });
+  $('compass').addEventListener('click',()=>{ const o=$('turns').hidden; $('turns').hidden=!o; $('compass').setAttribute('aria-expanded',o); });
+  const far=()=>map.getZoom()<12.6, name=()=>{ const t=far()?'Go downtown':'See the whole county'; $('home').title=t; $('home').setAttribute('aria-label',t); }; name(); map.on('zoomend',name);
+  $('home').addEventListener('click',()=>$(far()?'goDown':'goCounty').click());
+  const spin=()=>$('needle').setAttribute('transform','rotate('+(-map.getBearing()).toFixed(0)+' 10 10)'); spin(); map.on('rotate',spin);
+}
 $('goDown').addEventListener('click',()=>map&&map.flyTo({center:[-86.1590,39.7668],zoom:SMALL.matches?15.05:15.5,bearing:-24,pitch:56,duration:city.still?0:1800}));
 $('goCounty').addEventListener('click',()=>map&&map.flyTo({center:[-86.1500,39.7750],zoom:SMALL.matches?9.8:10.7,bearing:0,pitch:on.value&&val.up?50:0,duration:city.still?0:1800}));
 // go to an address and open its lot; says what went wrong, if anything
@@ -559,7 +572,7 @@ $('find').addEventListener('submit',async e=>{ e.preventDefault(); const q=$('q'
   if(!/^\d+\s/.test(q)&&rows.length){ show(TABS[tab],rows[0],true); return; } $('say').textContent='Looking…';
   try{ $('say').textContent=await toAddress(q); }catch(x){ $('say').textContent='The city’s address lookup isn’t answering. Try again in a minute.'; } });
 /* questions to start from, and a plain note for each layer (lib/guide.js) */
-const tour=!map?null:guide({host:$('map'),at:{left:'14px',top:'64px'},first:!start.v,done:k=>{ if(k==='x'&&SMALL.matches) sheet(true); },
+const tour=!map?null:guide({host:$('map'),at:{left:'14px',top:'14px'},first:!start.v,done:k=>{ if(k==='x'&&SMALL.matches) sheet(true); },
   act:async(k,q)=>{ if(k==='address'){ const wrong=await toAddress(q); if(!wrong&&(on.value||on.heat||on.dots)) pick('P'); return wrong?{wrong}:{note:'lot'}; }
     if(open) back(); if(SMALL.matches) sheet(false); if(k==='projects'||k==='never'){ picked.P=new Set(STAGES.filter(s=>!!s.hide===(k==='never')).map(s=>s.k)); if(tab==='P') vis=''; pick('P'); map.flyTo(k==='never'?{center:[-86.1650,39.7672],zoom:SMALL.matches?13.9:14.7,bearing:24,pitch:62,duration:city.still?0:1800}:{center:[-86.1590,39.7668],zoom:SMALL.matches?15.05:15.5,bearing:-24,pitch:56,duration:city.still?0:1800}); } else if(k==='heat'){ pick('F'); $('asHeat').click(); $('goCounty').click(); } else{ val.m=k; val.by='lot'; val.up=false; pick('V'); if(on.value) fill(); switches(); ticks(); paintValues(); legend(); draw(); $('goCounty').click(); } sync(); }}); legend.ready=true;
 $('csv').addEventListener('click',()=>{ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"', out=tab==='P'?[['Project','Stage','Proposed','Type','Location','Cost ($ million)','Homes','Hotel rooms','Floors','Opening','Led by','Status','Source','Latitude','Longitude'],...rows.map(p=>[p.name,ST[p.stage].name,p.year,p.kind,p.area,p.cost,p.homes,p.rooms,p.stories,p.open,p.who,p.now,(p.src[0]||[])[1]||p.case,p.at[1],p.at[0]])]:tab==='V'?[['Neighborhood','Median house sale, past 12 months','Median house sale, year before','House sales, past 12 months','Median house, assessed','Sale price / assessment, median','Assessed value per sq ft of lot','Land value per sq ft of lot','Total assessed, taxed property','Lots','15-minute index','Share of residents near 8 of 10 needs','Development potential','Acres of empty lots and parking','Homes that could fit there',...IFS.map(q=>'If: '+q[1]),'If: all four'],...rows.map(o=>[o.n,o.p,o.was,o.sold,o.av,o.ratio,o.r,o.q,o.total,o.lots,o.w,o.near,o.g,o.open,o.fit,...[1,2,4,8,15].map(b=>o.w16?o.w16[b]:'')])]:[['Address','Kind','What','When','Number','Latitude','Longitude'],...rows.map(f=>[f.a,KIND[f.k].name,f.t,f.d,f.c||f.n,f.at[1],f.at[0]])];

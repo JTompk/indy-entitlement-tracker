@@ -36,28 +36,22 @@
   html,body{height:100%}
   body{font-family:'Fraunces',Georgia,serif;color:var(--ink);background:var(--paper);display:flex;-webkit-font-smoothing:antialiased}
 
-  #panel{width:320px;min-width:320px;height:auto;overflow-y:auto;padding:24px 20px 32px;background:var(--paper);border-right:1px solid var(--hairline)}
-  .titleblock{padding-bottom:16px;border-bottom:1px solid var(--ink)}
-  .eyebrow{font-family:'Jost',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
-  .titleblock h1{font-size:23px;font-weight:500;line-height:1.15;margin-top:8px;letter-spacing:-.01em}
-  .titleblock .sub{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-soft);margin-top:8px;letter-spacing:.03em}
-  .intro{font-family:'Jost',sans-serif;font-size:14px;line-height:1.5;color:var(--ink-soft);margin-top:9px}
-  .stamp{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft);display:flex;justify-content:space-between;margin-top:12px}
-  .stamp b{color:var(--ink);font-weight:500}
+  #panel{width:340px;min-width:340px;height:auto;overflow-y:auto;padding:18px 20px 28px;background:var(--paper);border-right:1px solid var(--hairline)}
+  .titleblock .how{margin-top:8px}
+  .titleblock h1{font-size:23px;font-weight:500;line-height:1.15;letter-spacing:-.01em}
 
   .stats{display:flex;gap:28px;margin-top:18px;padding:14px 0;border-bottom:1px solid var(--hairline)}
   .stat .num{font-family:'Jost',sans-serif;font-size:28px;font-weight:500;color:var(--blue);line-height:1;letter-spacing:-.01em}
   .stat .lbl{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.16em;font-weight:500;color:var(--ink-soft);text-transform:uppercase;margin-top:4px}
 
   .coverage-note{margin-top:14px;font-size:13px;color:var(--ink-soft);line-height:1.6}
-  .coverage-note summary{font-family:'Jost',sans-serif;font-size:10px;
-    letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--ink-soft)}
+  .coverage-note summary{font-family:'Jost',sans-serif;font-size:13.5px;cursor:pointer;color:var(--ink)}
   .coverage-note summary:hover{background:var(--accent);color:var(--ink)}
   .coverage-note p{margin:10px 0 0}
   .coverage-note b{color:var(--ink);font-weight:600}
   .coverage-note a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
 
-  h2{font-family:'Jost',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:26px 0 10px;border-bottom:1px solid var(--hairline);padding-bottom:6px}
+  h2{font-family:'Jost',sans-serif;font-size:14px;font-weight:600;color:var(--ink);margin:20px 0 4px;border-bottom:1px solid var(--hairline);padding-bottom:6px}
   .filters label.row{font-family:'Jost',sans-serif;display:flex;align-items:center;gap:9px;padding:5px 2px;font-size:13px;cursor:pointer}
   .filters label.row:hover{background:var(--accent-tint)}
   .swatch{width:10px;height:10px;flex:none}
@@ -82,6 +76,9 @@
   .pop a:hover{background:var(--accent)}
 
   /* ---------- heat map: view switch, legend, spot popup ---------- */
+  .tabs{display:flex;gap:22px;margin-top:10px;border-bottom:1px solid var(--hairline)}
+  .tabs button{font-family:'Jost',sans-serif;border:0;background:none;padding:0;min-height:38px;font-size:15.5px;font-weight:500;color:var(--ink-soft);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+  .tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.tabs [hidden]{display:none}
   .viewswitch{display:flex;margin-top:16px;border:1px solid var(--ink)}
   .viewswitch button{flex:1;min-height:38px;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;
     color:var(--ink);background:none;border:0;border-radius:0;cursor:pointer}
@@ -93,7 +90,7 @@
   .viewswitch button:hover{background:var(--accent-tint)}
   .viewswitch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
   .viewswitch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  h2:has(.pick){display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.14em}
+  h2:has(.pick){display:flex;justify-content:space-between;align-items:baseline}
   .pick{letter-spacing:0;text-transform:none;white-space:nowrap}
   #permitsThrough{font-size:12px;color:var(--ink-soft)}
   .pick button{font-family:'Jost',sans-serif;font-size:12px;color:var(--ink);background:none;border:0;
@@ -102,8 +99,8 @@
   /* ---------- land data: the 3D map's layers, on this one ---------- */
   body.land:not(.dots) .fil{display:none}
   #landBox{font-family:'Jost',sans-serif;margin-top:8px}#landBox[hidden]{display:none}
-  #landM{border-color:var(--ink)}
-  #landIf{border:1px solid var(--ink);padding:2px 11px 7px;margin:12px 0 0;min-width:0}#landIf[hidden]{display:none}#landIf legend{font-size:13.5px;font-weight:600;padding:0 5px;margin-left:-5px}
+  #landM{border-color:#C9C7BE}
+  #landIf{border:0;border-top:1px solid var(--hairline);padding:6px 0 0;margin:14px 0 0;min-width:0}#landIf[hidden]{display:none}#landIf legend{font-size:13.5px;font-weight:600;padding:0 8px 0 0}
   #landIf label,.landkey .kinds label{display:flex;align-items:center;gap:9px;font-size:14px;min-height:30px;cursor:pointer}
   .lead{font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin-top:14px}.lead b{color:var(--ink);font-weight:600}
   .tally{display:grid;grid-template-columns:auto auto 1fr;gap:4px 14px;align-items:end;color:var(--ink)}.tally b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.tally span{font-size:12.5px;color:var(--ink-soft)}.tally+p{margin-top:8px}
@@ -111,15 +108,15 @@
   .hoods button:hover{background:var(--accent-tint)}.hoods button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .hoods i{width:12px;height:12px;margin-top:4px;outline:1px solid rgba(35,35,32,.3);outline-offset:-1px}.hoods b{font-size:14px;font-weight:500}.hoods em{font-style:normal;font-size:13.5px;font-variant-numeric:tabular-nums}.hoods span{grid-column:2/-1;font-size:12px;color:var(--ink-soft)}
   .landkey .cells{display:flex;margin-top:7px}.landkey .cells i{flex:1;height:11px}.landkey .cuts{display:flex;font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:2px}.landkey .cuts span{flex:1;text-align:right;transform:translateX(50%)}.landkey .cuts span:last-child{visibility:hidden}
-  .landkey b{display:block}.landkey .note{color:var(--ink-soft);margin-top:4px;padding:0;border:0;line-height:1.4}.landkey .here{min-height:18px;color:var(--ink);font-weight:500}.landkey .kinds{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-bottom:1px solid var(--hairline);margin-bottom:8px;padding-bottom:5px}.landkey .kinds label{font-size:12.5px;gap:6px;min-height:26px}
+  .landkey b{display:block}.landkey .note{color:var(--ink-soft);margin-top:4px;padding:0;border:0;line-height:1.4}.landkey .here:empty{display:none}.landkey .here{color:var(--ink);font-weight:500}.landkey .kinds{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-bottom:1px solid var(--hairline);margin-bottom:8px;padding-bottom:5px}.landkey .kinds label{font-size:12.5px;gap:6px;min-height:26px}
   .pop.land table,.pop details table{margin:4px 0 8px}.pop.land td:last-child,.pop details td:last-child{font-family:inherit;font-weight:500}
   .pop details{border-top:1px solid var(--hairline)}.pop details:last-of-type{border-bottom:1px solid var(--hairline)}.pop summary{font-size:13px;font-weight:600;padding:6px 0;cursor:pointer}.pop details p{margin:0 0 6px!important;font-size:12.5px!important}.pop .soft{color:var(--ink-soft)}
   .pop .shot{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 30%;background:var(--hairline)}.pop .credit,.pop .credit a{font-size:11.5px;color:var(--ink-soft)}.pop .stage{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-top:8px}
   .pin{cursor:pointer}.pin svg{display:block}.pin:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:50%}
   .leaflet-heat-pane{mix-blend-mode:multiply;pointer-events:none}
   #map.heat{cursor:crosshair}
-  .heatkey{font-family:'Jost',sans-serif;background:var(--paper);color:var(--ink);border:1px solid var(--ink);
-    padding:10px 12px;width:252px;font-size:12.5px;line-height:1.4}
+  .heatkey{font-family:'Jost',sans-serif;background:var(--paper);color:var(--ink);border:1px solid #C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10);
+    padding:10px 14px;width:236px;font-size:12.5px;line-height:1.4}
   .heatkey[hidden]{display:none}
   .heatkey b{font-weight:600}
   .heatkey .ramp{display:flex;margin:8px 0 2px}
@@ -132,29 +129,25 @@
     .heatkey .ramp{margin:6px 0 0}
   }
   /* ---------- find, focus, what's in view ---------- */
-  .find{display:flex;margin-top:16px}
-  .find input{flex:1;min-width:0;border-color:var(--ink);border-right:0}
-  .find button,.wide{font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;color:var(--ink);background:none;
-    border:1px solid var(--ink);border-radius:0;min-height:38px;padding:0 14px;cursor:pointer}
+  .find{position:relative;margin-top:14px}.find input{border-color:#C9C7BE;padding-right:42px;min-height:40px;font-size:14.5px}
+  .find button{position:absolute;right:1px;top:1px;width:38px;height:38px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}.find svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .wide{font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;color:var(--ink);background:none;border:1px solid #C9C7BE;border-radius:0;min-height:38px;padding:0 14px;cursor:pointer}
   .find button:hover,.wide:hover{background:var(--accent-tint)}
-  .find button:focus-visible,.wide:focus-visible,.newest button:focus-visible,.cats input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .find button:focus-visible,.wide:focus-visible,.newest button:focus-visible,.act:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .say{font-family:'Jost',sans-serif;font-size:12.5px;line-height:1.5;margin-top:6px;color:var(--ink-soft)}
   .say:empty{display:none}
-  #area{margin-top:8px}
   .wide{width:100%;margin-top:14px}
   .inview{font-family:'Jost',sans-serif;font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:-2px 0 6px}
-  .cats label{font-family:'Jost',sans-serif;display:grid;grid-template-columns:13px 14px 1fr auto;column-gap:9px;align-items:start;
-    padding:7px 2px;cursor:pointer;border-bottom:1px solid var(--hairline)}
+  .cats{font-family:'Jost',sans-serif;display:grid;grid-template-columns:auto auto;gap:0 6px;margin:10px -4px 0}
+  .cats label{position:relative;display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 4px;cursor:pointer;font-size:13.8px;line-height:1.2}
   .cats label:hover{background:var(--accent-tint)}
-  .cats input{margin-top:3px}
-  .cats .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);margin-top:3px}
-  .cats .dot.pale{border-color:#fff;box-shadow:0 0 0 1px var(--hairline)}
-  .cats b{display:block;font-size:14px;font-weight:500;line-height:1.35}
-  .cats small{display:block;font-size:12px;color:var(--ink-soft);line-height:1.35}
-  .cats .n{text-align:right;font-variant-numeric:tabular-nums}
-  .cats .n i{font-style:normal;font-size:19px;font-weight:500;line-height:1}
-  .cats .off b,.cats .off .n{color:var(--ink-soft)}
-  .cats .off .dot{opacity:.35}
+  .cats input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}.cats label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:-1px}
+  .cats .dot{width:12px;height:12px;border-radius:50%;flex:none}.cats .dot.pale{box-shadow:0 0 0 1px var(--hairline)}
+  .cats b{font-weight:400;white-space:nowrap}.cats .n{margin-left:auto;font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .cats .off{color:var(--ink-soft)}.cats .off .dot{opacity:.28}
+  .where{font-family:'Jost',sans-serif;display:flex;align-items:center;gap:12px;margin:12px -20px 0;padding:7px 20px;border:solid var(--hairline);border-width:1px 0}
+  .where .inview{margin:0;color:var(--ink);font-size:14px;white-space:nowrap}.where b{font-weight:600}.where #area{margin:0 0 0 auto;width:auto;min-width:0;max-width:165px;height:30px;padding:0;border:0;background:none;font-size:14px;text-align:right}
+  .ends{font-family:'Jost',sans-serif;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-soft);margin-top:20px;padding-top:14px;border-top:1px solid var(--hairline)}.ends b{font-weight:500}
   .newest{list-style:none;padding:0}
   .newest button{display:grid;grid-template-columns:14px 1fr;column-gap:9px;width:100%;text-align:left;background:none;border:0;
     border-bottom:1px solid var(--hairline);padding:8px 2px;cursor:pointer;font-family:'Jost',sans-serif;color:var(--ink)}
@@ -163,7 +156,7 @@
   .newest b{display:block;font-size:13.5px;font-weight:500;line-height:1.35}
   .newest small{display:block;font-size:12px;color:var(--ink-soft);line-height:1.45}
   .newest .soon{color:var(--ink);font-weight:500}
-  .more{margin-top:24px;border-top:1px solid var(--ink)}
+  .more{margin-top:20px;border-bottom:1px solid var(--hairline)}
   .more>summary{font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;padding:12px 0}
   .more>summary:hover{background:var(--accent-tint)}
   .more h2:first-of-type{margin-top:8px}
@@ -177,10 +170,13 @@
     border:1px solid var(--ink-soft);padding:3px 7px;text-align:center}
   .plabel:hover span{background:var(--accent)}
   .layers{font-family:'Jost',sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-  .layers .two{display:flex;gap:6px}
-  .layers button{font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;min-height:38px;padding:0 14px;cursor:pointer}
+  .layers .two{display:flex;gap:8px}.layers .seg{display:flex}.layers .seg a{display:grid;place-items:center;font-size:14px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid #C9C7BE;border-left:0;padding:0 12px;text-decoration:none;box-shadow:0 1px 5px rgba(35,35,32,.10)}.layers .seg a:hover{background:var(--accent-tint)}.layers .seg a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .layers .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);padding:0 12px;cursor:default}
+  .leaflet-bar,.leaflet-touch .leaflet-bar{border:1px solid #C9C7BE;border-radius:0;box-shadow:0 1px 5px rgba(35,35,32,.10)}.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:38px;height:38px;line-height:36px;font-size:20px!important;font-weight:400!important;color:var(--ink);background:var(--paper);border-radius:0!important;border-color:#C9C7BE}.leaflet-bar a:hover{background:var(--accent-tint)}
+  .leaflet-container .leaflet-control-attribution{font-family:'Jost',sans-serif;font-size:11px;color:var(--ink-soft);background:rgba(251,251,248,.75)}.leaflet-control-attribution a{color:var(--ink-soft)}
+  .layers button{font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid #C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10);border-radius:0;min-height:38px;padding:0 14px;cursor:pointer}
   .layers button:hover{background:var(--accent-tint)}.layers button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  .layers .box{width:250px;max-height:calc(100vh - 170px);overflow:auto;background:var(--paper);border:1px solid var(--ink);padding:6px 14px}.layers [hidden]{display:none!important}
+  .layers .box{width:250px;max-height:calc(100vh - 170px);overflow:auto;background:var(--paper);border:1px solid #C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10);padding:6px 14px}.layers [hidden]{display:none!important}
   .layers .tick{display:flex;align-items:center;gap:9px;font-size:14px;padding:7px 0;cursor:pointer;color:var(--ink)}.layers .tick+.tick,.layers .stages+.tick{border-top:1px solid var(--hairline)}.layers input{width:16px;height:16px;margin:0}
   .layers .key{display:flex;gap:4px;margin-left:auto}.layers .key i{width:14px;height:5px}
   .layers .stages{padding:0 0 6px 25px}.layers .stages .tick{border:0!important;padding:3px 0;font-size:13.5px}.layers .stages em{margin-left:auto;font-style:normal;color:var(--ink-soft);font-variant-numeric:tabular-nums}
@@ -282,32 +278,25 @@
 <aside id="panel">
   <div id="grab" aria-hidden="true"><span></span></div>
   <div class="titleblock">
-    <div class="eyebrow">IndyIMBY</div>
     <h1>What&rsquo;s proposed and being built in Indy</h1>
-    <p class="intro">Every dot is a filing or permit from city records. <button type="button" class="how" data-guide>New here? Start with a question</button></p>
-    <div class="stamp"><span>FROM CITY RECORDS</span><span>UPDATED <b id="updated">—</b></span></div>
+    <button type="button" class="how" id="howto" data-note="dots">How to read this</button>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Map view">
+    <button type="button" id="viewDots" aria-pressed="true">Dots</button>
+    <button type="button" id="viewHeat" aria-pressed="false">Heat map</button>
+    <button type="button" id="viewLand" aria-pressed="false">Land data</button>
   </div>
 
   <form class="find" id="find" role="search">
     <input type="search" id="findq" placeholder="Address or case number" aria-label="Address or case number" autocomplete="street-address" enterkeyhint="search">
-    <button type="submit">Find</button>
+    <button type="submit" aria-label="Find"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg></button>
   </form>
   <div class="say" id="findsay" role="status"></div>
-  <select id="area" aria-label="Focus on an area"><option value="">All of Marion County</option></select>
-
-  <div class="viewswitch" role="group" aria-label="Map view">
-    <button type="button" id="viewDots" aria-pressed="true">Dots</button>
-    <button type="button" id="viewHeat" aria-pressed="false">Heat map</button>
-    <button type="button" id="viewLand" aria-pressed="false">Land data</button>
-    <a href="/3d" id="view3d">3D</a>
-  </div>
   <div id="landBox" hidden></div>
 
-  <h2 class="fil">What&rsquo;s in view <span class="pick"><button type="button" data-note="dots">What am I looking at?</button></span></h2>
-  <p class="inview fil" id="inview">How many are on the map right now.</p>
   <div class="cats fil" id="cats"></div>
-  <button type="button" class="wide" id="share">Share this view</button>
-  <div class="say" id="sharesay" role="status"></div>
+  <div class="fil where"><span class="inview" id="inview"></span><select id="area" aria-label="Focus on an area"><option value="">All of Marion County</option></select></div>
 
   <h2 class="fil">Newest in view</h2>
   <ul class="newest fil" id="newest"></ul>
@@ -362,6 +351,8 @@
     <a href="https://indyimby.com/about/">Tell us.</a></p>
   </details>
 
+  <p class="ends"><button type="button" class="how" id="share">Share this view</button><span>Updated <b id="updated">—</b></span></p>
+  <div class="say" id="sharesay" role="status"></div>
   <p class="note fil">Dark-outlined dots are building permits: filled once issued,
   pale while in review, faded when closed. White-outlined dots are proposals from
   city hearing agendas; their names are cut from the agenda wording. Locations may
@@ -379,21 +370,21 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
-import {guide, how, termFor} from '/lib/guide.js?v=b8650076';
-import {LAYERS, LAYER, VALUE, STAGES, ST, icon, layerRows, val} from '/lib/atlas.js?v=b8650076';
-import {esc, rgb, CATS, CITY_TYPES, CAT, catOf, colorFor, PERMIT_TYPES, TT, PLAIN, nice, projectTitle, TODAY, YEAR_AGO, dayOf, distinct, HEAT_RAMP, heatPoints, heatGrid, heatNear, miles, loadFilings, heatReach, reachName as radiusName} from '/lib/filings.js?v=b8650076';
+import {guide, how, termFor} from '/lib/guide.js?v=c2c424e1';
+import {LAYERS, LAYER, VALUE, STAGES, ST, icon, layerRows, val} from '/lib/atlas.js?v=c2c424e1';
+import {esc, rgb, CATS, CITY_TYPES, CAT, catOf, colorFor, PERMIT_TYPES, TT, PLAIN, nice, projectTitle, TODAY, YEAR_AGO, dayOf, distinct, HEAT_RAMP, heatPoints, heatGrid, heatNear, miles, loadFilings, heatReach, reachName as radiusName} from '/lib/filings.js?v=c2c424e1';
 const AGENDA_TYPES = ["Tax incentive","DMD contract","MDC Resolution","Historic (IHPC)","Rezoning","Variance / Special Exception",
   "Plat / Subdivision","Development Plan","Modification","Commitment / Covenant","Approval / Appeal","Other"];
 const permitsByCase = {};
 function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 
 
-const map = window.map = L.map('map',{minZoom:9,maxZoom:20}).setView([39.7838,-86.1520],11);
+const map = window.map = L.map('map',{minZoom:9,maxZoom:20,zoomControl:false}).setView([39.7838,-86.1520],11);
 /* Streets are drawn by the graphics card (lib/flat.js). Browsers that can't do that get the older, slower drawing. */
 const CREDIT='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> // <a href="https://protomaps.com">Protomaps</a> // Lots: IndyGIS';
-map.attributionControl.addAttribution(CREDIT);
+map.attributionControl.setPrefix(false).addAttribution(CREDIT); L.control.zoom({position:'bottomright'}).addTo(map);
 let flat=null, slow=null, aerialOn=false;
-const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js?v=b8650076').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
+const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js?v=c2c424e1').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
   const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/protomaps-leaflet@5.1.0/dist/protomaps-leaflet.js'; document.head.appendChild(sc);
   sc.onload=()=>{
     const url='https://map.indyimby.com/data/indy.pmtiles';
@@ -535,11 +526,11 @@ function buildFilters(){
   const want = show==='permits' ? PERMITS : show!==null ? show.split(',') : null;
   CATS.forEach(c=>{ if(want ? want.includes(c.k) : window.__embed ? !PERMITS.includes(c.k) : c.on) state.cats.add(c.k); });
   const present = new Set(features.filter(f=>f.properties.group!=='city').map(f=>catOf(f.properties)));
-  const box=document.getElementById('cats');
+  const box=document.getElementById('cats'), SHORT={existing:'Existing buildings',unclear:'Not clear'};
   CATS.filter(c=>present.has(c.k)).forEach(c=>{
     const l=document.createElement('label'); l.dataset.k=c.k;
     l.innerHTML=`<input type="checkbox" ${state.cats.has(c.k)?'checked':''}><span class="dot${c.pale?' pale':''}" style="background:${c.color}"></span>
-      <span><b>${c.name}</b><small>${c.note}</small></span><span class="n"><i></i><small class="all"></small></span>`;
+      <b>${SHORT[c.k]||c.name}</b><span class="n"></span>`; l.title=c.name+': '+c.note;
     l.querySelector('input').addEventListener('change',e=>{ e.target.checked?state.cats.add(c.k):state.cats.delete(c.k); render(); });
     box.appendChild(l);
   });
@@ -663,14 +654,14 @@ function drawDots(list){
     const full=style.radius; style.radius*=k;
     const mk=L.circleMarker([lat,lon],style).bindPopup(()=>popup(p,[lat,lon]),POPUP);
     if(HOVERS) mk.bindTooltip(()=>'<b>'+esc(projectTitle(p))+'</b>'+(p.address?'<br>'+esc(nice(p.address)):''),{className:'name',direction:'top',offset:[0,-8],opacity:1});
-    mk.feature=p; mk._full=full; mk.addTo(layerGroup);
+    mk.feature=p; mk._full=full; mk._line=style.weight; if(dotScale()<1) mk.setStyle({weight:style.weight*.55}); mk.addTo(layerGroup);
   });
 }
 // Smaller dots at county scale, full size up close, in embeds and for one week's docket.
-const dotScale = () => window.__embed||state.week ? 1 : map.getZoom()<12 ? .68 : map.getZoom()<13 ? .85 : 1;
+const dotScale = () => window.__embed||state.week ? 1 : map.getZoom()<12 ? .56 : map.getZoom()<13 ? .75 : 1;
 map.on('zoomend',()=>{
   const k=dotScale(); if(k===drawDots._k) return;
-  drawDots._k=k; layerGroup.eachLayer(l=>{ if(l._full) l.setRadius(l._full*k); });
+  drawDots._k=k; layerGroup.eachLayer(l=>{ if(l._full) { l.setRadius(l._full*k); l.setStyle({weight:l._line*(k<1?.55:1)}); } });
 });
 
 /* ---------- heat map ----------
@@ -746,7 +737,7 @@ const heat = (function(){
     const g=gridFor(radius());
     box.innerHTML='<b>'+noun[0].toUpperCase()+noun.slice(1)+'s within '+radiusName(g.r)+'</b><div class="ramp">'
       + g.steps.map((n,i)=>'<div><i style="background-image:linear-gradient('+HEAT_RAMP[i]+','+HEAT_RAMP[i]+')"></i>'+n+(i===g.steps.length-1?'+':'')+'</div>').join('')
-      + '</div><div class="total">'+plural(nCases)+rule+'</div><div class="here">'+HINT+'</div>'+how('heat');
+      + '</div><div class="total">'+plural(nCases)+rule+'</div><div class="here">'+HINT+'</div>';
   }
   map.on('mousemove',e=>{
     if(!pts||!cur||touch) return;
@@ -793,13 +784,13 @@ function setView(v, redraw=true, dots=v==='dots'){
   map.closePopup(); render();
 }
 // On phones, a tap in the panel expands it over the map; switching views shouldn't.
-['click','focusin'].forEach(ev=>document.querySelector('.viewswitch').addEventListener(ev,e=>e.stopPropagation()));
+['click','focusin'].forEach(ev=>document.querySelector('.tabs').addEventListener(ev,e=>e.stopPropagation()));
 document.getElementById('viewDots').addEventListener('click',()=>setView('dots'));
 document.getElementById('viewHeat').addEventListener('click',()=>setView('heat'));
 document.getElementById('viewLand').addEventListener('click',()=>setView('land'));
 /* Land data, rapid transit and major projects: the 3D map's layers. lib/atlas.js holds what both maps show. */
 let land2d=null, landUI=null, landAsk=null, pins=null; const extras=new Set((urlq.get('with')||'').split(',').filter(Boolean));
-const landCode=()=>landAsk||(landAsk=import('/lib/land2d.js?v=b8650076').then(m=>land2d=m).catch(e=>{ landAsk=null; throw e; }));
+const landCode=()=>landAsk||(landAsk=import('/lib/land2d.js?v=c2c424e1').then(m=>land2d=m).catch(e=>{ landAsk=null; throw e; }));
 async function showLand(){
   if(state.view!=='land'){ if(landUI) landUI.show(false); return; }
   try{ await landCode(); await ground; }catch(e){ console.warn(e); return; }
@@ -930,11 +921,9 @@ function inView(){
   document.querySelectorAll('#cats label').forEach(l=>{
     const k=l.dataset.k, on=state.cats.has(k);
     l.classList.toggle('off',!on);
-    l.querySelector('.n i').textContent=(here[k]||0).toLocaleString('en-US');
-    l.querySelector('.all').textContent='of '+(all[k]||0).toLocaleString('en-US');
+    l.querySelector('.n').textContent=(here[k]||0).toLocaleString('en-US');
   });
-  document.getElementById('inview').textContent='Inside the map right now, out of the total for '
-    +(state.area ? state.area.name : 'the county')+(state.yearFrom==='12m'?' in the past 12 months.':'.');
+  document.getElementById('inview').innerHTML='<b>'+list.length.toLocaleString('en-US')+'</b> in view'+(state.yearFrom==='12m'?', past year':'');
 
   const d=f=>dayOf(f.properties);
   list.sort((x,y)=>{                       // hearings still ahead first, soonest first; then newest
@@ -1000,7 +989,7 @@ function setAerial(on){
 }
 let linesOn=true, layerBox=null;
 const layerOn=k=>k==='dots'?state.dots:k==='heat'?state.view==='heat':k==='names'?labelsOn:k==='lots'?linesOn:k==='photo'?!!state.aerial:LAYER[k]?state.view==='land'&&(k==='value'?VALUE.includes(val.m):val.m===LAYER[k]):extras.has(k);
-function layerTicks(){ if(!layerBox) return; if(ready&&tour) tour.follow(state.view==='land'?val.m:state.view==='heat'?'heat':state.dots?'dots':picked.size===1&&picked.has('never')?'never':'projects'); layerBox.querySelectorAll('[data-l]').forEach(c=>{ c.checked=layerOn(c.dataset.l); });
+function layerTicks(){ if(!layerBox) return; const now=state.view==='land'?val.m:state.view==='heat'?'heat':state.dots?'dots':picked.size===1&&picked.has('never')?'never':'projects'; document.getElementById('howto').dataset.note=now; if(ready&&tour) tour.follow(now); layerBox.querySelectorAll('[data-l]').forEach(c=>{ c.checked=layerOn(c.dataset.l); });
   const st=layerBox.querySelector('.stages'); st.hidden=!extras.has('projects'); st.innerHTML=STAGES.map(q=>`<label class="tick"><input type="checkbox" data-st="${q.k}" ${picked.has(q.k)?'checked':''}>${icon(q,16)}${q.name}<em>${pins?pins.count(q.k):''}</em></label>`).join(''); }
 function setLayer(k,on){
   if(k==='dots'){ state.dots=on; document.body.classList.toggle('dots',on); render(); }
@@ -1014,7 +1003,7 @@ function setLayer(k,on){
 const btns = L.control({position:'topright'});
 btns.onAdd = ()=>{
   const d=L.DomUtil.create('div','layers'); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-  d.innerHTML='<div class="two"><button type="button" data-guide>Guide</button><button type="button" aria-expanded="false">Layers</button></div><div class="box" hidden>'+layerRows(layerOn).replace(/(data-l="projects"[^]*?<\/label>)/,'$1<div class="stages" hidden></div>')+'</div>'; layerBox=d.lastChild; const b=d.firstChild.lastChild;
+  d.innerHTML='<div class="two"><div class="seg"><button type="button" aria-pressed="true">2D</button><a href="/3d" id="view3d">3D</a></div><button type="button" id="layersBtn" aria-expanded="false">Layers</button><button type="button" data-guide>Guide</button></div><div class="box" hidden>'+layerRows(layerOn).replace(/(data-l="projects"[^]*?<\/label>)/,'$1<div class="stages" hidden></div>')+'</div>'; layerBox=d.lastChild; const b=d.querySelector('#layersBtn');
   b.addEventListener('click',()=>{ layerBox.hidden=!layerBox.hidden; b.setAttribute('aria-expanded',!layerBox.hidden); });
   document.addEventListener('pointerdown',e=>{ if(!d.contains(e.target)){ layerBox.hidden=true; b.setAttribute('aria-expanded',false); } });
   layerBox.addEventListener('change',e=>{ const c=e.target; if(c.dataset.l) setLayer(c.dataset.l,c.checked); if(c.dataset.st){ picked[c.checked?'add':'delete'](c.dataset.st); if(pins) pins.sift(); syncURL(); } });
@@ -1028,7 +1017,7 @@ if(!window.__embed) btns.addTo(map);
 const LOT_ZOOM=16; let lotShape=null, lotTurn=0, lotKey='';
 map.createPane('lot').style.zIndex=395;
 async function selectLot(la, ln, address){
-  const me=++lotTurn, [m,A]=await Promise.all([import('/lib/lots.js?v=b8650076'),landCode()]), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
+  const me=++lotTurn, [m,A]=await Promise.all([import('/lib/lots.js?v=c2c424e1'),landCode()]), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
   clearLot(); if(!lot) return;
   const shape=r=>{ if(lotShape) map.removeLayer(lotShape); lotShape=L.polygon(r.map(q=>q.map(([x,y])=>[y,x])),{pane:'lot',color:'#232320',weight:2.6,fillColor:'#FAD980',fillOpacity:.45,interactive:false}).addTo(map); };
   shape(lot.rings); lotKey=lot.lat.toFixed(6)+','+lot.lng.toFixed(6);
@@ -1041,7 +1030,7 @@ async function selectLot(la, ln, address){
   const pop=lotPopup=L.popup({...POPUP}).setLatLng([Math.max(...lot.rings[0].map(p=>p[1])),lot.lng]).setContent(html(null)).openOn(map);
   pop.on('remove',()=>{ if(lotPopup===pop) clearLot(); });
   pop.getElement()&&pop.getElement().addEventListener('toggle',()=>pop._adjustPan(),true);
-  const f=await m.lotFacts(lot); f.plain=await import('/lib/zoning.js?v=b8650076').then(z=>z.zoneLine(f.zoning)).catch(()=>''); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
+  const f=await m.lotFacts(lot); f.plain=await import('/lib/zoning.js?v=c2c424e1').then(z=>z.zoneLine(f.zoning)).catch(()=>''); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
   pop.getElement()?.addEventListener('click',e=>{ if(!e.target.closest('[data-zone]')) return; if(lotShape) lotShape.setStyle({fill:false}); const at='at='+lot.lat.toFixed(5)+','+lot.lng.toFixed(5)+(lot.address?'&label='+encodeURIComponent(lot.address):'');
     A.zoneView({L,map,lot,popup:pop,links:'<div class="acts"><a href="/build?'+at+'">The full lot study</a></div>'}); });
 }
@@ -1115,7 +1104,7 @@ document.getElementById('find').addEventListener('submit',async e=>{
 });
 
 /* ---------- the guide: questions to start from, and a plain note for each layer (lib/guide.js) ---------- */
-const tour=window.__embed?null:guide({host:document.getElementById('map'),at:{left:'56px',top:'10px'},first:!location.search&&!hasView,
+const tour=window.__embed?null:guide({host:document.getElementById('map'),at:{left:'10px',top:'10px'},first:!location.search&&!hasView,
   done:k=>{ if(k==='x'&&window.matchMedia('(max-width:760px)').matches){ document.body.classList.remove('map-big'); document.getElementById('landIf').scrollIntoView({block:'center'}); } },
   act:async(k,q)=>{
     if(k==='address'){ const hit=await findAddress(q); if(!hit) return {wrong:'Couldn’t find that address in Marion County. Try the street number and name.'}; if(state.view!=='dots'||!state.dots) setView('dots'); showMap(); showAt(hit.lat,hit.lng,hit.label); syncURL(); return {note:'near'}; }
@@ -1147,7 +1136,7 @@ const land3d=()=>{ const usual=CATS.filter(c=>c.on).map(c=>c.k).join(), city=CIT
 function link3d(){
   // the 3D page opens on the same spot with the same land data; its zoom numbers run one lower
   const c=map.getCenter(), z=map.getZoom(), near=z>=13;
-  document.getElementById('view3d').href='/3d#map='+(near?Math.min(18.5,z-1):Math.max(9.6,z-1)).toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5)+(near?'/-24/56':'/0/45')+land3d();
+  const to=document.getElementById('view3d'); if(to) to.href='/3d#map='+(near?Math.min(18.5,z-1):Math.max(9.6,z-1)).toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5)+(near?'/-24/56':'/0/45')+land3d();
 }
 function syncURL(){
   if(!ready || window.__embed) return;
