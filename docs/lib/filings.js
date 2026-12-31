@@ -1,6 +1,6 @@
 /* Filings and permits, for both maps: the categories and their colors, a short plain name for each case, one entry per case,
    and the heat map's counting. The data comes from the weekly and daily scrapers.                                          */
-import {esc, rgb} from './atlas.js?v=eef3f25a';
+import {esc, rgb} from './atlas.js?v=4d4f5c84';
 export {esc, rgb};
 // older records from the city's own map layers
 export const CITY_TYPES=[{k:'approvals',type:'Approvals (city)',name:'Approvals',color:'#E9695F'},{k:'legal',type:'Legal Non-Conforming Use (city)',name:'Legal non-conforming uses',color:'#2378C3'},{k:'variances',type:'Zoning Variances (city)',name:'Zoning variances',color:'#4F8A5B'}];
@@ -112,3 +112,17 @@ export function heatPicture(g,w=1500){
 // a mile at county scale, then half, then a quarter; zoom as the 2D map counts it, which is one more than the 3D map
 export const heatReach=z=>z>=14?.25:z>=12?.5:1, reachName=r=>r===1?'a mile':r===.5?'half a mile':'a quarter mile';
 export const heatRamp=(steps,css='')=>`<div class="cells">${steps.map((n,i)=>`<i style="background:${HEAT_RAMP[i]}${css}"></i>`).join('')}</div><div class="cuts from">${steps.map((n,i)=>`<span>${n}${i===steps.length-1?'+':''}</span>`).join('')}</div>`;
+
+/* ---------- a permit in words ----------
+   New building or work on an old one? The permit list doesn't say, so scraper/permits.py reads it from the lot: a reading, and worded as one. */
+export const READS={new:'Likely a new building',existing:'Likely work on an existing building',unclear:'New or existing: not clear from city records'};
+export const permitReads=p=>p.reads==='demolition'?(p.stages['In review']?'Demolition under review':p.stages.Issued||p.stages['Ready to issue']?'Demolition permitted':'Demolition permit closed out'):READS[p.reads]||READS.unclear;
+export function lotLine(p){
+  const l=p.lot; if(!l) return ''; const usd=v=>'$'+v.toLocaleString('en-US'), worth=l.building?'assessed at '+usd(l.building):'';
+  if(p.reads==='demolition') return l.is?'City records list '+l.is+' on this lot'+(l.building?', the building assessed at '+usd(l.building):'')+'.':'';
+  if(p.reads==='new') return 'The city lists this as '+(l.is||'vacant land')+' and maps no building here.';
+  if(p.reads==='existing') return 'City records show '+(l.is||'a building')+' here'+(worth?', the building '+worth:'')+'.';
+  if(l.mapped) return 'The city lists this as '+(l.is||'vacant land')+', but its map shows a building here.';
+  return (l.is?'City records show '+l.is+' here':'City records show this lot')+(worth?', with improvements '+worth:', with no building value on file')+'.'; }
+export const permitStages=p=>['Issued','Ready to issue','In review','Closed'].filter(k=>p.stages[k]).map(k=>p.stages[k].toLocaleString('en-US')+' '+k.toLowerCase()).join(', ');
+export const ACCELA='https://aca-prod.accela.com/INDY/Cap/CapHome.aspx?module=Permits&TabName=Permits';

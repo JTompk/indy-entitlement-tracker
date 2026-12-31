@@ -188,7 +188,7 @@ export class CityLayer {
   }
   onRemove(){ this.map.off('moveend',this.move); this.map.off('move',this.along); }
   wanted(){                                       // the nearest detail tiles to what you're looking at
-    const m=this.map; if(m.getZoom()<14.6) return [];
+    const m=this.map; if(this.sleep||m.getZoom()<14.6) return [];
     const c=m.getCenter(), z=m.getZoom(), px=(c.lng+180)/360*N, py=(1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)/2*N;
     const b=m.getBearing()*Math.PI/180, t=m.getPitch()/60, reach=Math.min(3.2,1.5*2**(15.6-z)+.35), cx=px+Math.sin(b)*t*reach*.45, cy=py-Math.cos(b)*t*reach*.45, out=[];
     for(let x=Math.floor(cx-reach);x<=cx+reach;x++) for(let y=Math.floor(cy-reach);y<=cy+reach;y++){ const d=Math.hypot(Math.max(x-cx,cx-x-1,0),Math.max(y-cy,cy-y-1,0)); if(d<=reach*.9) out.push([d,x,y]); }
@@ -215,7 +215,7 @@ export class CityLayer {
   }
   // shapes are worked out in a second thread, so a drag never waits on them; browsers without one do it here
   built(x,y,meters,towers){
-    if(this.helper===undefined){ this.jobs=new Map(); this.n=0; try{ const w=new Worker(new URL('./city3d-worker.js?v=eef3f25a',import.meta.url),{type:'module'}); w.postMessage({url:this.url,towers,marks:this.marks}); this.helper=w;
+    if(this.helper===undefined){ this.jobs=new Map(); this.n=0; try{ const w=new Worker(new URL('./city3d-worker.js?v=4d4f5c84',import.meta.url),{type:'module'}); w.postMessage({url:this.url,towers,marks:this.marks}); this.helper=w;
       w.onmessage=e=>{ const j=this.jobs.get(e.data.n); this.jobs.delete(e.data.n); if(j) e.data.bad?j.no(new Error(e.data.bad)):j.yes(e.data.d); };
       w.onerror=()=>{ this.helper=null; const left=[...this.jobs.values()]; this.jobs.clear(); left.forEach(j=>this.here(j.x,j.y,j.meters,towers).then(j.yes,j.no)); }; }catch(e){ this.helper=null; } }
     if(!this.helper) return this.here(x,y,meters,towers);

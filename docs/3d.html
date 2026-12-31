@@ -200,12 +200,12 @@
 <script type="module">
 import * as maplibregl from '/lib/maplibre-gl.mjs';
 import {Protocol, layers, namedFlavor} from '/lib/map3d-deps.js';
-import {CityLayer} from '/lib/city3d.js?v=eef3f25a';
-import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=eef3f25a';
-import {CATS, CITY_TYPES, catOf, colorFor, nice, projectTitle, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=eef3f25a';
-import {guide, how, termFor} from '/lib/guide.js?v=eef3f25a';
-import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=eef3f25a';
-import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows, choose, usually} from '/lib/atlas.js?v=eef3f25a';
+import {CityLayer} from '/lib/city3d.js?v=4d4f5c84';
+import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=4d4f5c84';
+import {CATS, CITY_TYPES, catOf, colorFor, nice, projectTitle, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=4d4f5c84';
+import {guide, how, termFor} from '/lib/guide.js?v=4d4f5c84';
+import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=4d4f5c84';
+import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows, choose, usually} from '/lib/atlas.js?v=4d4f5c84';
 maplibregl.setWorkerUrl(new URL('/lib/maplibre-gl-worker.mjs',location.href).href);
 const $=id=>document.getElementById(id), phone=matchMedia('(max-width:760px)').matches, home=location.origin;
 const protocol=new Protocol(); maplibregl.addProtocol('pmtiles',protocol.tile);
@@ -287,7 +287,7 @@ function draw(){
   if(tab==='P'){
     rows=shown().sort(SORT[$('sort').value][1]); if(near) rows=rows.filter(inView);
     $('count').innerHTML=`<b>${rows.length}</b> project${rows.length===1?'':'s'}`;
-    list.innerHTML=rows.map((p,i)=>`<li><button type="button" data-i="${i}">${icon(ST[p.stage]).replace('aria-hidden="true"',`role="img" aria-label="${ST[p.stage].name}"`)}<b>${esc(p.name)}</b><em>${tail(p)}</em><span>${esc(p.kind)}, ${esc(p.area)}</span></button></li>`).join('')||'<li class="none">No major project matches. Try the Filings and permits tab, or press Go to look for an address.</li>';
+    list.innerHTML=rows.map((p,i)=>`<li><button type="button" data-i="${i}">${icon(ST[p.stage]).replace('aria-hidden="true"',`role="img" aria-label="${ST[p.stage].name}"`)}<b>${esc(p.name)}</b><em>${tail(p)}</em><span>${esc(p.kind)}, ${esc(p.area)}</span></button></li>`).join('')||'<li class="none">No major project matches. Press Enter to look it up as an address.</li>';
   }else if(tab==='V') drawValues(near,list);
   else{
     rows=F.filter(fits); if(near) rows=rows.filter(inView); rows.sort(FSORT[$('sort').value][1]);
@@ -336,7 +336,7 @@ function drawValues(near,list){
   rows=V.hoods.filter(o=>!q||o.n.toLowerCase().includes(q)); if(near&&map){ const b=map.getBounds(); rows=rows.filter(o=>o.box[0][0]<b.getEast()&&o.box[1][0]>b.getWest()&&o.box[0][1]<b.getNorth()&&o.box[1][1]>b.getSouth()); } rows.sort(VSORT[$('sort').value][1]);
   $('count').innerHTML=`<b>${rows.length}</b> areas`;
   list.innerHTML=(q||near?'':`<li class="none lead">${lead()}</li>`)
-    +rows.map((o,i)=>`<li><button type="button" data-i="${i}"><i style="background:${o[val.m]?shade(o[val.m],val.m,'cutsHood'):'#D3D6D6'};border-radius:0;outline:1px solid rgba(35,35,32,.3);outline-offset:-1px"></i><b>${esc(o.n)}</b><em>${val.m==='x'?about(o.x||0):o[val.m]?v.say(o[val.m]):''}</em><span>${sub(o)}</span></button></li>`).join('')||'<li class="none">No neighborhood by that name. Press Go to look it up as an address.</li>'; }
+    +rows.map((o,i)=>`<li><button type="button" data-i="${i}"><i style="background:${o[val.m]?shade(o[val.m],val.m,'cutsHood'):'#D3D6D6'};border-radius:0;outline:1px solid rgba(35,35,32,.3);outline-offset:-1px"></i><b>${esc(o.n)}</b><em>${val.m==='x'?about(o.x||0):o[val.m]?v.say(o[val.m]):''}</em><span>${sub(o)}</span></button></li>`).join('')||'<li class="none">No neighborhood by that name. Press Enter to look it up as an address.</li>'; }
 const lotsOf=new WeakMap();                       // which lot each building stands on, found once
 const dyed=async spots=>{ let lots=lotsOf.get(spots); if(!lots) lotsOf.set(spots,lots=under(spots)); const memo={}; return (await lots).map(f=>{ const v=f&&worth(f); if(!v) return null; const c=shade(v); return memo[c]=memo[c]||rgb(c); }); };
 function paintValues(){                           // colors, heights and which of the four value layers shows
