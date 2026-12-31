@@ -6,7 +6,7 @@ import hashlib, re
 from pathlib import Path
 
 docs = Path(__file__).resolve().parents[1] / "docs"
-OURS = ["atlas", "city3d", "city3d-worker", "flat", "land2d", "lots", "zoning", "filings"]
+OURS = ["atlas", "city3d", "city3d-worker", "flat", "land2d", "lots", "zoning", "filings", "guide"]
 LINK = re.compile(r"((?:/lib/|\./)(?:" + "|".join(OURS) + r")\.js)(?:\?v=\w+)?(?=['\"])")
 
 files = [docs / "lib" / f"{n}.js" for n in OURS]

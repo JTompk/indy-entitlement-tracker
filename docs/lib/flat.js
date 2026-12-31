@@ -4,7 +4,7 @@ import * as maplibregl from './maplibre-gl.mjs';
 import {Protocol, layers, namedFlavor} from './map3d-deps.js';
 maplibregl.setWorkerUrl(new URL('./maplibre-gl-worker.mjs',import.meta.url).href);
 maplibregl.addProtocol('pmtiles',new Protocol().tile);
-import {GROUND, paint, hexagons, land as facts, val, LINES} from './atlas.js?v=d7e5277e';
+import {GROUND, paint, hexagons, land as facts, val, LINES} from './atlas.js?v=2e22e576';
 const home=new URL('..',import.meta.url).href, PAD=.25;
 
 const keep=l=>!/pois|shields|oneway/.test(l.id), text=l=>l.type==='symbol';

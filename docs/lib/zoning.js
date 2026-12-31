@@ -1,7 +1,7 @@
 /* What the zoning allows on one lot: the shape a building has to fit inside, and the uses.
    The math and the standards are the Build page's own (lot-yield.js, data/dimensional.json, data/use_matrix.json).
    This file gathers the lot's surroundings from the city and puts the answer in words, for both maps.                          */
-import {esc, n0} from './atlas.js?v=d7e5277e';
+import {esc, n0} from './atlas.js?v=2e22e576';
 const SVC='https://gis.indy.gov/server/rest/services/MapIndy/Zoning/MapServer/', FIELDS='PARCEL_C,STNUMBER,FULL_STNAME,ESTSQFT,PROPERTY_SUB_CLASS_DESCRIPTION';
 const J=f=>fetch(location.origin+'/data/'+f).then(r=>r.json());
 let ready=null, M=null, D=null, LY=null;
@@ -58,3 +58,16 @@ export function zoneHTML(x,links){ const z=x.z, name=esc(x.label||'This lot'); i
       +(z.uses?`<h3>Uses allowed</h3>${z.uses.P.some(u=>u.group==='Housing')?'':'<p style="margin-top:6px">No kind of housing is allowed here by right.</p>'}${z.uses.P.length?groups(z.uses.P):'<p class="soft">None in the standard table.</p>'}${fold('Needs a public hearing first',z.uses.S)}${fold('Only in a building empty 5 years or more',z.uses.V)}${fold('Only beside a main use',z.uses.A)}${fold('Not allowed',z.uses.N)}`:'')
       +(z.rules?`<details><summary>The rules behind the shape</summary><table style="margin-top:0">${z.rules.map(q=>`<tr><td>${esc(q.label)}</td><td>${esc(q.value)}</td></tr>`).join('')}</table>${z.flags.length?z.flags.map(t=>`<p class="soft" style="margin-top:8px">${esc(t)}</p>`).join(''):''}</details>`:'')
       +links+`<p class="soft">A first look, not a zoning ruling. Rules are from the ordinance in effect since March 2, 2026. Homes average 800 square feet, and parking is laid out on the surface. Past variances, commitments, flood rules and downtown design review aren’t checked.</p></div>`; }
+
+/* a lot's zoning in one plain sentence, from the same table of uses */
+const KIND={sf_detached:'houses',duplex:'duplexes',triplex_fourplex:'three- and four-unit buildings',townhomes:'townhomes',apartments:'apartments'};
+const WORD={'Food & drink':'food and drink','Shops & services':'shops','Offices & R&D':'offices','Making & industry':'industry','Lodging':'hotels','Auto & transport':'auto businesses','Community & institutions':'schools and churches'};
+const join=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+let uses=null;
+export async function zoneLine(zoning){
+  const z=String(zoning||'').split(',')[0].trim(); if(!z) return ''; uses=uses||J('use_matrix.json').catch(()=>{ uses=null; return null; }); const m=await uses; if(!m) return ''; M=M||m;
+  if(/^D-?P/i.test(z)) return 'This land follows its own approved plan instead of the standard rules.'; if(/^SU/i.test(z)) return z+' land is set aside for one particular use, like a school, a church or a utility.'; if(/^(HP|HD)/i.test(z)) return '';
+  const ok=m.uses.filter(u=>classify(z,u)==='P'), homes=Object.keys(KIND).filter(k=>ok.some(u=>u.id===k)).map(k=>KIND[k]); if(!ok.length) return '';
+  const n={}; ok.forEach(u=>{ if(WORD[u.group]) n[u.group]=(n[u.group]||0)+1; }); const other=Object.keys(n).sort((a,b)=>n[b]-n[a]).filter(g=>g!=='Community & institutions'||homes.length).slice(0,3).map(g=>WORD[g]);
+  return homes.length?`${z} zoning allows ${join(homes)} without a public hearing.`:`${z} zoning is mostly for ${join(other)}. New housing isn’t allowed without special permission.`;
+}
