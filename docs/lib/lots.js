@@ -22,6 +22,14 @@ const toTile=(lng,lat)=>[(lng+180)/360*N,(1-Math.asinh(Math.tan(lat*Math.PI/180)
 const toLngLat=(x,y)=>[x/N*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y/N)))*180/Math.PI];
 const inside=(rings,x,y)=>{ let c=false; rings.forEach(r=>{ for(let i=0,j=r.length-1;i<r.length;j=i++) if((r[i].y>y)!==(r[j].y>y)&&x<(r[j].x-r[i].x)*(y-r[i].y)/(r[j].y-r[i].y)+r[i].x) c=!c; }); return c; };
 
+// the lot under each of many points at once, as it sits in the file, or null; each square is cut into 32 by 32 bins first
+const bins=new WeakMap();
+export async function under(points){
+  const at=points.map(p=>toTile(p.lng,p.lat)), keys=[...new Set(at.map(([x,y])=>Math.floor(x)+'/'+Math.floor(y)))], got=new Map(await Promise.all(keys.map(async k=>[k,await tile(...k.split('/').map(Number))])));
+  return at.map(([tx,ty])=>{ const X=Math.floor(tx), Y=Math.floor(ty), px=(tx-X)*4096, py=(ty-Y)*4096, list=got.get(X+'/'+Y); let g=bins.get(list);
+    if(!g){ bins.set(list,g=new Map()); const c=v=>Math.max(0,Math.min(31,v>>7)); list.forEach(f=>{ for(let i=c(f.box[0]);i<=c(f.box[2]);i++) for(let j=c(f.box[1]);j<=c(f.box[3]);j++){ const k=i*32+j; (g.get(k)||g.set(k,[]).get(k)).push(f); } }); }
+    let hit=null; for(const f of g.get((px>>7)*32+(py>>7))||[]) if(px>=f.box[0]&&px<=f.box[2]&&py>=f.box[1]&&py<=f.box[3]&&(!hit||f.s<hit.s)&&inside(f.rings,px,py)) hit=f; return hit; });
+}
 // the lot at a point: {id, address, sqft, rings:[[lng,lat]…]} or null (streets and rivers have none)
 // address: an address search lands on the street side of the line, so take the lot with that address, or the closest within 100 feet
 export async function lotAt(lng,lat,address){
