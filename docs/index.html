@@ -806,7 +806,7 @@ async function showLand(){
   if(!landUI){ if(!landUI&&!showLand.read){ showLand.read=true; const m=val.m; if(!land2d.readToken(location.search)) val.m=m; } landUI=land2d.landView({L,map,flat:()=>flat,changed:()=>{ layerTicks(); syncURL(); },pickArea:n=>{ const sel=document.getElementById('area'), o=[...sel.options].find(o=>o.text===n); if(o){ sel.value=o.value; sel.dispatchEvent(new Event('change')); } }}); }
   landUI.show(state.view==='land'); layerTicks(); syncURL();
 }
-const picked=new Set(STAGES.filter(s=>!s.hide||urlq.get('never')==='1').map(s=>s.k));           // project stages that show
+const picked=new Set(STAGES.filter(s=>urlq.get('never')==='only'?s.hide:!s.hide||urlq.get('never')==='1').map(s=>s.k));           // project stages that show
 async function extra(k,on){ on?extras.add(k):extras.delete(k); await ground; if(k==='transit'&&flat) flat.rail(on);
   if(k==='trees'&&flat){ flat.trees(on); if(on&&map.getZoom()<16) map.setZoom(16); }
   if(k==='projects'){ if(on){ const m=await landCode(); pins=pins||await m.projectLayer({L,map,POPUP,stages:picked}); layerTicks(); } if(pins) map[extras.has(k)?'addLayer':'removeLayer'](pins); } syncURL(); }
@@ -1133,7 +1133,7 @@ function viewURL(){
   set('case',openCase); set('lot',lotKey);
   const cats=CATS.map(c=>c.k).filter(k=>state.cats.has(k)).join(','), usual=CATS.filter(c=>c.on).map(c=>c.k).join(',');
   if(cats!==usual) u.searchParams.set('show',cats);
-  set('view',state.view!=='dots'&&state.view); if(state.view==='land'&&land2d){ u.searchParams.set('value',land2d.token()); if(land2d.val.m==='x'&&land2d.val.if) u.searchParams.set('if',land2d.val.if); } set('with',[...extras].join(',')); if(extras.has('projects')&&picked.has('never')) set('never','1'); if(state.dots!==(state.view==='dots')) set('dots',state.dots?'1':'0'); set('base',state.aerial&&'aerial'); set('area',state.area&&state.area.name);
+  set('view',state.view!=='dots'&&state.view); if(state.view==='land'&&land2d){ u.searchParams.set('value',land2d.token()); if(land2d.val.m==='x'&&land2d.val.if) u.searchParams.set('if',land2d.val.if); } set('with',[...extras].join(',')); if(extras.has('projects')&&picked.has('never')) set('never',picked.size===1?'only':'1'); if(state.dots!==(state.view==='dots')) set('dots',state.dots?'1':'0'); set('base',state.aerial&&'aerial'); set('area',state.area&&state.area.name);
   const off=[...document.querySelectorAll('#typeFilters label, #permitFilters label')].filter(l=>!l.querySelector('input').checked).map(l=>l.children[1].textContent);
   set('hide',off.join('|')); set('city',[...state.cityTypes].join('|'));
   set('board',state.board); set('to',state.yearTo); set('q',state.q);
@@ -1143,7 +1143,7 @@ function viewURL(){
   return u.href.replace(/%2C/g,',');
 }
 const land3d=()=>{ const usual=CATS.filter(c=>c.on).map(c=>c.k).join(), city=CITY_TYPES.filter(c=>state.cityTypes.has(c.type)).map(c=>c.k), cats=CATS.map(c=>c.k).filter(k=>state.cats.has(k)).concat(city).join();
-  return (state.view==='land'&&land2d?'&value='+land2d.token()+(val.m==='x'&&val.if?'&if='+val.if:''):'')+'&on='+[...['projects','trees'].filter(k=>extras.has(k)),state.dots&&'dots',state.view==='heat'&&'heat',state.aerial&&'photo'].filter(Boolean).join()+(cats!==usual?'&show='+cats:'')+(state.yearFrom?'':'&from=all')+(extras.has('projects')&&picked.has('never')?'&never=1':''); };
+  return (state.view==='land'&&land2d?'&value='+land2d.token()+(val.m==='x'&&val.if?'&if='+val.if:''):'')+'&on='+[...['projects','trees'].filter(k=>extras.has(k)),state.dots&&'dots',state.view==='heat'&&'heat',state.aerial&&'photo'].filter(Boolean).join()+(cats!==usual?'&show='+cats:'')+(state.yearFrom?'':'&from=all')+(extras.has('projects')&&picked.has('never')?'&never='+(picked.size===1?'only':'1'):''); };
 function link3d(){
   // the 3D page opens on the same spot with the same land data; its zoom numbers run one lower
   const c=map.getCenter(), z=map.getZoom(), near=z>=13;
