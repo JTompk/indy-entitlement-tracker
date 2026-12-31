@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#232320">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Indy development map, simple version — IndyIMBY</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://map.indyimby.com/">
+<meta name="description" content="Every rezoning, variance, plat, tax incentive and building permit in Marion County, compiled from public records onto one live map.">
+<meta property="og:site_name" content="IndyIMBY">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Indy Entitlement Tracker">
+<meta property="og:description" content="Every rezoning, variance, plat, tax incentive and building permit in Marion County, compiled from public records onto one live map.">
+<meta property="og:image" content="https://map.indyimby.com/og-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://map.indyimby.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#232320; --paper:#FBFBF8; --accent:#FAD980; --accent-tint:#FDF2D7;
+    --blue:#2378C3;
+    --ink-soft:#6E6E68; --hairline:#E3E2DB; --card:#FBFBF8;
+    /* filing-type data colors — functional, not decorative */
+    --c-rezoning:#E9695F; --c-variance:#2378C3; --c-plat:#4F8A5B;
+    --c-devplan:#8A6FB0; --c-mod:#8A5A44; --c-commit:#8C9196; --c-other:#6B7280;
+    --gold:#E5A000;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font-family:'Fraunces',Georgia,serif;color:var(--ink);background:var(--paper);display:flex;-webkit-font-smoothing:antialiased}
+
+  #panel{width:340px;min-width:340px;height:auto;overflow-y:auto;padding:18px 20px 28px;background:var(--paper);border-right:1px solid var(--hairline)}
+  .titleblock .how{margin-top:8px}
+  .titleblock h1{font-size:23px;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+
+  .stats{display:flex;gap:28px;margin-top:18px;padding:14px 0;border-bottom:1px solid var(--hairline)}
+  .stat .num{font-family:'Jost',sans-serif;font-size:28px;font-weight:500;color:var(--blue);line-height:1;letter-spacing:-.01em}
+  .stat .lbl{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.16em;font-weight:500;color:var(--ink-soft);text-transform:uppercase;margin-top:4px}
+
+  .coverage-note{margin-top:14px;font-size:13px;color:var(--ink-soft);line-height:1.6}
+  .coverage-note summary{font-family:'Jost',sans-serif;font-size:13.5px;cursor:pointer;color:var(--ink)}
+  .coverage-note summary:hover{background:var(--accent);color:var(--ink)}
+  .coverage-note p{margin:10px 0 0}
+  .coverage-note b{color:var(--ink);font-weight:600}
+  .coverage-note a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+
+  h2{font-family:'Jost',sans-serif;font-size:14px;font-weight:600;color:var(--ink);margin:20px 0 4px;border-bottom:1px solid var(--hairline);padding-bottom:6px}
+  .filters label.row{font-family:'Jost',sans-serif;display:flex;align-items:center;gap:9px;padding:5px 2px;font-size:13px;cursor:pointer}
+  .filters label.row:hover{background:var(--accent-tint)}
+  .swatch{width:10px;height:10px;flex:none}
+  .swatch.ring{background:transparent!important;border:2px solid}
+  .count{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft)}
+  select,input[type=search]{font-family:'Jost',sans-serif;width:100%;padding:9px 10px;background:var(--paper);color:var(--ink);border:1px solid var(--hairline);border-radius:0;font-size:13.5px}
+  select:focus,input[type=search]:focus{outline:2px solid var(--ink);outline-offset:-1px}
+  input[type=checkbox]{accent-color:var(--ink);width:13px;height:13px}
+  .note{font-family:'Jost',sans-serif;font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:28px;padding-top:14px;border-top:1px solid var(--hairline)}
+  .note a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+
+  #map{flex:1;height:auto;background:#EFEEE8}
+  .leaflet-popup-content-wrapper{border-radius:0;font-family:'Jost',sans-serif;background:var(--paper);color:var(--ink);border:1px solid var(--hairline);box-shadow:0 2px 14px rgba(0,0,0,.10)}
+  .leaflet-popup-tip{background:var(--paper)}
+  .pop .case{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px;color:var(--blue)}
+  .pop .badge{display:inline-block;font-family:'Jost',sans-serif;font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:2px 7px;margin-left:6px;vertical-align:1px}
+  .pop .addr{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:15px;margin:7px 0 2px}
+  .pop .meta{font-size:12px;color:var(--ink-soft);margin-bottom:6px}
+  .pop .zoning{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--accent-tint);color:var(--ink);padding:2px 6px;display:inline-block;margin-bottom:6px}
+  .pop .summary{font-size:12.5px;line-height:1.5;max-height:110px;overflow:auto;color:var(--ink)}
+  .pop a{font-size:12px;color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .pop a:hover{background:var(--accent)}
+
+  /* ---------- heat map: view switch, legend, spot popup ---------- */
+  .tabs{display:flex;gap:22px;margin-top:10px;border-bottom:1px solid var(--hairline)}
+  .tabs button{font-family:'Jost',sans-serif;border:0;background:none;padding:0;min-height:38px;font-size:15.5px;font-weight:500;color:var(--ink-soft);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+  .tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.tabs [hidden]{display:none}
+  .viewswitch{display:flex;margin-top:16px;border:1px solid var(--ink)}
+  .viewswitch button{flex:1;min-height:38px;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;
+    color:var(--ink);background:none;border:0;border-radius:0;cursor:pointer}
+  .viewswitch button+button,.viewswitch a{border-left:1px solid var(--ink)}
+  .viewswitch a{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none}
+  .viewswitch a span{background:var(--accent);font-size:12px;padding:0 5px}
+  .viewswitch a:hover{background:var(--accent-tint)}
+  .viewswitch a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .viewswitch button:hover{background:var(--accent-tint)}
+  .viewswitch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .viewswitch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  h2:has(.pick){display:flex;justify-content:space-between;align-items:baseline}
+  .pick{letter-spacing:0;text-transform:none;white-space:nowrap}
+  #permitsThrough{font-size:12px;color:var(--ink-soft)}
+  .pick button{font-family:'Jost',sans-serif;font-size:12px;color:var(--ink);background:none;border:0;
+    padding:0 0 0 10px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .pick button:hover{background:var(--accent)}
+  /* ---------- land data: the 3D map's layers, on this one ---------- */
+  body.land:not(.dots) .fil{display:none}
+  #landBox{font-family:'Jost',sans-serif;margin-top:8px}#landBox[hidden]{display:none}
+  #landM{border-color:#C9C7BE}
+  #landIf{border:0;border-top:1px solid var(--hairline);padding:6px 0 0;margin:14px 0 0;min-width:0}#landIf[hidden]{display:none}#landIf legend{font-size:13.5px;font-weight:600;padding:0 8px 0 0}
+  #landIf label,.landkey .kinds label{display:flex;align-items:center;gap:9px;font-size:14px;min-height:30px;cursor:pointer}
+  .lead{font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin-top:14px}.lead b{color:var(--ink);font-weight:600}
+  .tally{display:grid;grid-template-columns:auto auto 1fr;gap:4px 14px;align-items:end;color:var(--ink)}.tally b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.tally span{font-size:12.5px;color:var(--ink-soft)}.tally+p{margin-top:8px}
+  .hoods{list-style:none;padding:0}.hoods button{display:grid;grid-template-columns:13px 1fr auto;gap:0 9px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hairline);padding:8px 2px;cursor:pointer;font-family:'Jost',sans-serif;color:var(--ink)}
+  .hoods button:hover{background:var(--accent-tint)}.hoods button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .hoods i{width:12px;height:12px;margin-top:4px;outline:1px solid rgba(35,35,32,.3);outline-offset:-1px}.hoods b{font-size:14px;font-weight:500}.hoods em{font-style:normal;font-size:13.5px;font-variant-numeric:tabular-nums}.hoods span{grid-column:2/-1;font-size:12px;color:var(--ink-soft)}
+  .landkey .cells{display:flex;margin-top:7px}.landkey .cells i{flex:1;height:11px}.landkey .cuts{display:flex;font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:2px}.landkey .cuts span{flex:1;text-align:right;transform:translateX(50%)}.landkey .cuts span:last-child{visibility:hidden}
+  .landkey b{display:block}.landkey .note{color:var(--ink-soft);margin-top:4px;padding:0;border:0;line-height:1.4}.landkey .here:empty{display:none}.landkey .here{color:var(--ink);font-weight:500}.landkey .kinds{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-bottom:1px solid var(--hairline);margin-bottom:8px;padding-bottom:5px}.landkey .kinds label{font-size:12.5px;gap:6px;min-height:26px}
+  .pop.land table,.pop details table{margin:4px 0 8px}.pop.land td:last-child,.pop details td:last-child{font-family:inherit;font-weight:500}
+  .pop details{border-top:1px solid var(--hairline)}.pop details:last-of-type{border-bottom:1px solid var(--hairline)}.pop summary{font-size:13px;font-weight:600;padding:6px 0;cursor:pointer}.pop details p{margin:0 0 6px!important;font-size:12.5px!important}.pop .soft{color:var(--ink-soft)}
+  .pop .shot{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 30%;background:var(--hairline)}.pop .credit,.pop .credit a{font-size:11.5px;color:var(--ink-soft)}.pop .stage{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-top:8px}
+  .pin{cursor:pointer}.pin svg{display:block}.pin:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:50%}
+  .leaflet-heat-pane{mix-blend-mode:multiply;pointer-events:none}
+  #map.heat{cursor:crosshair}
+  .heatkey{font-family:'Jost',sans-serif;background:var(--paper);color:var(--ink);border:1px solid #C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10);
+    padding:10px 14px;width:236px;font-size:12.5px;line-height:1.4}
+  .heatkey[hidden]{display:none}
+  .heatkey b{font-weight:600}
+  .heatkey .ramp{display:flex;margin:8px 0 2px}
+  .heatkey .ramp div{flex:1;font-family:'IBM Plex Mono',monospace;font-size:11px}
+  .heatkey .ramp i{display:block;height:10px;margin-bottom:3px;background-color:#E2DFDA;background-blend-mode:multiply}
+  .heatkey .here{color:var(--ink-soft);margin-top:4px}
+  @media (max-width:760px){
+    .heatkey{width:196px;padding:8px 10px}
+    .heatkey .total,.heatkey .here{display:none}
+    .heatkey .ramp{margin:6px 0 0}
+  }
+  /* ---------- find, focus, what's in view ---------- */
+  .find{position:relative;margin-top:14px}.find input{border-color:#C9C7BE;padding-right:42px;min-height:40px;font-size:14.5px}
+  .find button{position:absolute;right:1px;top:1px;width:38px;height:38px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}.find svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .wide{font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;color:var(--ink);background:none;border:1px solid #C9C7BE;border-radius:0;min-height:38px;padding:0 14px;cursor:pointer}
+  .find button:hover,.wide:hover{background:var(--accent-tint)}
+  .find button:focus-visible,.wide:focus-visible,.newest button:focus-visible,.act:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .say{font-family:'Jost',sans-serif;font-size:12.5px;line-height:1.5;margin-top:6px;color:var(--ink-soft)}
+  .say:empty{display:none}
+  .wide{width:100%;margin-top:14px}
+  .inview{font-family:'Jost',sans-serif;font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:-2px 0 6px}
+  .cats{font-family:'Jost',sans-serif;display:grid;grid-template-columns:auto auto;gap:0 6px;margin:10px -4px 0}
+  .cats label{position:relative;display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 4px;cursor:pointer;font-size:13.8px;line-height:1.2}
+  .cats label:hover{background:var(--accent-tint)}
+  .cats input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}.cats label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:-1px}
+  .cats .dot{width:12px;height:12px;border-radius:50%;flex:none}.cats .dot.pale{box-shadow:0 0 0 1px var(--hairline)}
+  .cats b{font-weight:400;white-space:nowrap}.cats .n{margin-left:auto;font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .cats .off{color:var(--ink-soft)}.cats .off .dot{opacity:.28}
+  #allBack{grid-column:1/-1;justify-self:start;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;padding:5px 0;margin-left:4px}
+  .where{font-family:'Jost',sans-serif;display:flex;align-items:center;gap:12px;margin:12px -20px 0;padding:7px 20px;border:solid var(--hairline);border-width:1px 0}
+  .where .inview{margin:0;color:var(--ink);font-size:14px;white-space:nowrap}.where b{font-weight:600}.where #area{margin:0 0 0 auto;width:auto;min-width:0;max-width:165px;height:30px;padding:0;border:0;background:none;font-size:14px;text-align:right}
+  .ends{font-family:'Jost',sans-serif;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-soft);margin-top:20px;padding-top:14px;border-top:1px solid var(--hairline)}.ends b{font-weight:500}
+  .newest{list-style:none;padding:0}
+  .newest button{display:grid;grid-template-columns:14px 1fr;column-gap:9px;width:100%;text-align:left;background:none;border:0;
+    border-bottom:1px solid var(--hairline);padding:8px 2px;cursor:pointer;font-family:'Jost',sans-serif;color:var(--ink)}
+  .newest button:hover{background:var(--accent-tint)}
+  .newest .dot{width:9px;height:9px;border-radius:50%;margin-top:5px}
+  .newest b{display:block;font-size:13.5px;font-weight:500;line-height:1.35}
+  .newest small{display:block;font-size:12px;color:var(--ink-soft);line-height:1.45}
+  .newest .soon{color:var(--ink);font-weight:500}
+  .more{margin-top:20px;border-bottom:1px solid var(--hairline)}
+  .more>summary{font-family:'Jost',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;padding:12px 0}
+  .more>summary:hover{background:var(--accent-tint)}
+  .more h2:first-of-type{margin-top:8px}
+  /* names beside the dots, and the buttons on the map */
+  .leaflet-tooltip.name{font-family:'Jost',sans-serif;font-size:12.5px;line-height:1.35;color:var(--ink);background:var(--paper);
+    border:1px solid var(--ink);border-radius:0;box-shadow:none;padding:4px 8px;white-space:normal;width:max-content;max-width:210px}
+  .leaflet-tooltip.name:before{display:none}
+  .plabel{cursor:pointer}
+  .plabel span{position:absolute;left:0;bottom:11px;transform:translateX(-50%);width:max-content;max-width:158px;
+    font-family:'Jost',sans-serif;font-size:12px;font-weight:500;line-height:15px;color:var(--ink);background:var(--paper);
+    border:1px solid var(--ink-soft);padding:3px 7px;text-align:center}
+  .plabel:hover span{background:var(--accent)}
+  .layers{font-family:'Jost',sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .layers .two{display:flex;gap:8px}.layers .seg{display:flex}.layers .seg a{display:grid;place-items:center;font-size:14px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid #C9C7BE;border-left:0;padding:0 12px;text-decoration:none;box-shadow:0 1px 5px rgba(35,35,32,.10)}.layers .seg a:hover{background:var(--accent-tint)}.layers .seg a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .layers .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);padding:0 12px;cursor:default}
+  .leaflet-bar,.leaflet-touch .leaflet-bar{border:1px solid #C9C7BE;border-radius:0;box-shadow:0 1px 5px rgba(35,35,32,.10)}.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:38px;height:38px;line-height:36px;font-size:20px!important;font-weight:400!important;color:var(--ink);background:var(--paper);border-radius:0!important;border-color:#C9C7BE}.leaflet-bar a:hover{background:var(--accent-tint)}
+  .leaflet-container .leaflet-control-attribution{font-family:'Jost',sans-serif;font-size:11px;color:var(--ink-soft);background:rgba(251,251,248,.75)}.leaflet-control-attribution a{color:var(--ink-soft)}
+  .layers button{font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid #C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10);border-radius:0;min-height:38px;padding:0 14px;cursor:pointer}
+  .layers button:hover{background:var(--accent-tint)}.layers button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .layers .box{width:250px;max-height:calc(100vh - 170px);overflow:auto;background:var(--paper);border:1px solid #C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10);padding:6px 14px}.layers [hidden]{display:none!important}
+  .layers .tick{display:flex;align-items:center;gap:9px;font-size:14px;padding:7px 0;cursor:pointer;color:var(--ink)}.layers .tick+.tick,.layers .stages+.tick{border-top:1px solid var(--hairline)}.layers input{width:16px;height:16px;margin:0}
+  .layers .key{display:flex;gap:4px;margin-left:auto}.layers .key i{width:14px;height:5px}
+  .layers .stages{padding:0 0 6px 25px}.layers .stages .tick{border:0!important;padding:3px 0;font-size:13.5px}.layers .stages em{margin-left:auto;font-style:normal;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .leaflet-top.leaflet-right{z-index:1001}
+  @media (max-width:760px){.layers .box{max-height:calc(54vh - 120px)}}
+  .act{font:inherit;font-size:12px;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}.act:hover{background:var(--accent)}
+  .pop.zone{max-height:min(400px,46vh);overflow:auto;margin-right:-8px;padding-right:8px}.pop.zone h2{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;border:0;margin:6px 0 2px;padding:0}.pop.zone h3{font-size:13px;font-weight:600;margin:10px 0 2px}.pop.zone p{margin:6px 0!important;font-size:13px;line-height:1.45}.pop.zone .now{background:var(--accent-tint);padding:8px 10px}.pop.zone .soft{font-size:12px}.pop.zone .where{font-size:12.5px;color:var(--ink-soft)}
+  .pop.zone .st{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600}.pop.zone dl{font-size:12.5px;line-height:1.4}.pop.zone dt{font-weight:600;margin-top:5px}.pop.zone dd{margin:0}
+  .fits{list-style:none;padding:0;border-top:1px solid var(--hairline)}.fits button{display:block;width:100%;text-align:left;font-family:'Jost',sans-serif;font-size:13px;line-height:1.35;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--hairline);padding:6px 7px;cursor:pointer}.fits button:hover{background:var(--accent-tint)}.fits button[aria-pressed=true]{background:var(--accent)}.fits span{display:block;font-size:12px;color:var(--ink-soft)}.fits [aria-pressed=true] span{color:var(--ink)}
+  .pop.permit{min-width:min(280px, 62vw)}
+  .pop .term{font-size:12.5px;line-height:1.45;color:var(--ink-soft);margin:3px 0 6px}
+  .pop .reads{font-weight:600;font-size:14.5px;margin:2px 0}
+  .pop .filed{color:var(--ink-soft)}
+  .pop .acts{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+  .pop table{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0 8px}
+  .pop td{padding:2px 0;vertical-align:baseline}
+  .pop td:last-child{text-align:right;font-family:'IBM Plex Mono',monospace;padding-left:14px}
+  .pop td .swatch{display:inline-block;margin-right:7px}
+
+  #empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:900;pointer-events:none}
+  #empty[hidden]{display:none}
+  #empty .card{pointer-events:auto;background:var(--paper);color:var(--ink);border:1px solid var(--ink);max-width:420px;padding:26px;font-size:14.5px;line-height:1.6}
+  #empty code{font-family:'IBM Plex Mono',monospace;background:var(--accent-tint);padding:1px 5px;font-size:12.5px}
+  #grab{display:none}
+
+  @media (max-width:760px){
+    body{flex-direction:column}
+    #panel{width:100%;min-width:0;height:auto;max-height:calc(46vh - var(--tbh));order:2;border-right:none;border-top:1px solid var(--hairline);padding:18px 20px 24px}
+    select,input[type=search]{font-size:16px}
+    #map{order:1;min-height:calc(54vh - var(--tbh));transition:min-height .28s ease}
+    #grab{display:block;margin:-8px -20px 10px;padding:10px 0 8px;cursor:grab;touch-action:none}
+    #grab span{display:block;width:44px;height:4px;margin:0 auto;background:var(--hairline);border-radius:2px}
+    #panel{transition:max-height .28s ease}
+    body.panel-big #panel{max-height:calc(72vh - var(--tbh))}
+    body.panel-big #map{min-height:calc(28vh - var(--tbh))}
+    body.map-big #map{min-height:calc(72vh - var(--tbh))}
+    body.map-big #panel{max-height:calc(28vh - var(--tbh))}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+  /* ---------- site header: identical on every page of both sites ----------
+     72px tall (64px on phones), 19px wordmark, 12.5px links. Keep in step with
+     .nav in indyimby-site/static/style.css.                                  */
+  :root{--tb:72px;--tbh:36px}
+  @media (max-width:880px){:root{--tb:64px;--tbh:32px}}
+  .topbar{position:fixed;top:0;left:0;right:0;height:var(--tb);z-index:1100;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:0 32px;background:var(--ink)}
+  .tb-wordmark{font-family:'Jost',sans-serif;font-weight:600;font-size:19px;
+    letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);white-space:nowrap}
+  .tb-wordmark span{background:var(--accent);color:var(--ink);padding:1px 5px;margin-left:3px}
+  .topbar nav{display:flex;gap:4px;flex-wrap:nowrap}
+  .topbar nav a{font-family:'Jost',sans-serif;font-size:12.5px;font-weight:500;
+    letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--paper);
+    padding:6px 10px;line-height:1.7;white-space:nowrap;transition:background .12s ease}
+  .topbar nav a:hover{background:var(--accent);color:var(--ink)}
+  .tb-menu{display:none;flex-direction:column;justify-content:center;gap:6px;
+    width:44px;height:44px;padding:10px;background:none;border:none;cursor:pointer}
+  .tb-menu span{display:block;height:1.5px;background:var(--paper);transition:transform .18s ease,opacity .18s ease}
+  .topbar.open .tb-menu span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .topbar.open .tb-menu span:nth-child(2){opacity:0}
+  .topbar.open .tb-menu span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  body{padding-top:var(--tb)}
+  html.embedded .topbar{display:none}
+  html.embedded body{padding-top:0}
+  @media (max-width:880px){
+    .topbar{padding:0 20px}
+    .tb-menu{display:flex;position:relative;z-index:2}
+    .tb-wordmark{position:relative;z-index:2}
+    .topbar nav{display:none}
+    .topbar.open nav{display:flex;position:fixed;inset:0;z-index:1;
+      flex-direction:column;justify-content:center;gap:0;background:var(--ink);
+      padding:80px 32px 48px;overflow-y:auto}
+    .topbar.open nav a{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,7.5vw,34px);
+      font-weight:500;letter-spacing:-.01em;text-transform:none;padding:14px 4px;
+      border-bottom:1px solid #535350;white-space:normal}
+    .topbar.open nav a:first-child{border-top:1px solid #535350}
+    .topbar.open nav a:hover{background:none;color:var(--accent)}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="tb-wordmark" href="https://indyimby.com">INDY<span>IMBY</span></a>
+  <button class="tb-menu" id="tbBtn" aria-expanded="false" aria-controls="tbNav" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="tbNav">
+    <a href="/">Near you</a>
+    <a href="/build">Build</a>
+    <a href="https://indyimby.com/parking/">Parking</a>
+    <a href="https://indyimby.com/digest/">This week</a>
+    <a href="https://indyimby.com/start-here/">How it works</a>
+    <a href="https://indyimby.com/about/">About</a>
+  </nav>
+</header>
+
+<aside id="panel">
+  <div id="grab" aria-hidden="true"><span></span></div>
+  <div class="titleblock">
+    <h1>What&rsquo;s proposed and being built in Indy</h1>
+    <button type="button" class="how" id="howto" data-note="dots">How to read this</button>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Map view">
+    <button type="button" id="viewDots" aria-pressed="true">Dots</button>
+    <button type="button" id="viewHeat" aria-pressed="false">Heat map</button>
+    <button type="button" id="viewLand" aria-pressed="false">Land data</button>
+  </div>
+
+  <form class="find" id="find" role="search">
+    <input type="search" id="findq" placeholder="Address or case number" aria-label="Address or case number" autocomplete="street-address" enterkeyhint="search">
+    <button type="submit" aria-label="Find"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg></button>
+  </form>
+  <div class="say" id="findsay" role="status"></div>
+  <div id="landBox" hidden></div>
+
+  <div class="cats fil" id="cats"></div>
+  <div class="fil where"><span class="inview" id="inview"></span><select id="area" aria-label="Focus on an area"><option value="">All of Marion County</option></select></div>
+
+  <h2 class="fil">Newest in view</h2>
+  <ul class="newest fil" id="newest"></ul>
+  <button type="button" class="wide fil" id="newestMore" hidden>Show more</button>
+
+  <details class="more fil" id="more">
+  <summary>More filters</summary>
+  <p class="inview"><span id="shown">0</span> records match, out of <span id="total">0</span> tracked. A case continued to a new hearing has a record for each one.</p>
+
+  <h2>Filing type — weekly agendas
+    <span class="pick"><button type="button" id="typesAll">all</button><button type="button" id="typesNone">none</button></span></h2>
+  <div class="filters" id="typeFilters"></div>
+
+  <h2>Building permits <span class="pick" id="permitsThrough"></span></h2>
+  <div class="filters" id="permitFilters"></div>
+
+  <h2>City case layers</h2>
+  <div class="filters" id="cityFilters"></div>
+
+  <h2>Board</h2>
+  <select id="boardFilter"><option value="">All boards</option></select>
+
+  <h2>When</h2>
+  <div style="display:flex;gap:8px">
+    <select id="yearFrom" style="flex:1"><option value="12m">Past 12 months</option><option value="">All years</option></select>
+    <select id="yearTo" style="flex:1"><option value="">to now</option></select>
+  </div>
+
+  <h2>Words in the filing</h2>
+  <input type="search" id="q" aria-label="Words in the filing" placeholder="Petitioner, street, use…">
+  </details>
+
+  <details class="coverage-note fil">
+    <summary>About data coverage</summary>
+    <p><b>Weekly agenda records</b> (rezonings, variances, plats, tax
+    incentives) begin <b>mid-2025</b>, when this tracker started reading
+    DMD and IHPC agendas. Years before that are <i>not</i> a complete
+    record of filings — a quiet map in 2023 means we weren't watching
+    yet, not that nothing happened.</p>
+    <p><b>City case layers</b> (approvals, variances, non-conforming
+    uses) come from MapIndy's GIS and reach back decades, but reflect
+    the city's own record-keeping, including its gaps and occasional
+    data-entry errors.</p>
+    <p><b>Building permits</b> come from the city's Accela portal, 2026
+    onward, one dot per address. The
+    city's list doesn't say whether a permit is for a new building or an
+    old one, so we read it from the lot: "likely new" means the city
+    lists the lot as vacant and maps no building there. Rebuilds after a
+    teardown can be missed. An issued permit means work is allowed, not
+    that it has started.</p>
+    <p>Coverage grows every week from here. Spot something wrong?
+    <a href="https://indyimby.com/about/">Tell us.</a></p>
+  </details>
+
+  <p class="ends"><button type="button" class="how" id="share">Share this view</button><span>Updated <b id="updated">—</b></span></p>
+  <div class="say" id="sharesay" role="status"></div>
+  <p class="note fil">Dark-outlined dots are building permits: filled once issued,
+  pale while in review, faded when closed. White-outlined dots are proposals from
+  city hearing agendas; their names are cut from the agenda wording. Locations may
+  be approximate; verify against the linked source.</p>
+</aside>
+
+<div id="map">
+  <div id="empty" hidden><div class="card">
+    <strong>No data loaded yet.</strong><br><br>
+    Run <code>python scraper/scrape.py --backfill</code> and
+    <code>python scraper/arcgis_pull.py</code>, or trigger the
+    <em>Weekly filings update</em> workflow from the Actions tab, then reload.
+  </div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="module">
+import {guide, how, termFor} from '/lib/guide.js?v=1b371c50';
+import {LAYERS, LAYER, VALUE, STAGES, ST, icon, layerRows, val, choose, usually} from '/lib/atlas.js?v=1b371c50';
+import {esc, rgb, CATS, CITY_TYPES, CAT, catOf, colorFor, PERMIT_TYPES, TT, PLAIN, nice, projectTitle, TODAY, YEAR_AGO, dayOf, distinct, HEAT_RAMP, heatPoints, heatGrid, heatNear, miles, loadFilings, heatReach, reachName as radiusName} from '/lib/filings.js?v=1b371c50';
+const AGENDA_TYPES = ["Tax incentive","DMD contract","MDC Resolution","Historic (IHPC)","Rezoning","Variance / Special Exception",
+  "Plat / Subdivision","Development Plan","Modification","Commitment / Covenant","Approval / Appeal","Other"];
+const permitsByCase = {};
+function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+
+const map = window.map = L.map('map',{minZoom:9,maxZoom:20,zoomControl:false}).setView([39.7838,-86.1520],11);
+/* Streets are drawn by the graphics card (lib/flat.js). Browsers that can't do that get the older, slower drawing. */
+const CREDIT='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> // <a href="https://protomaps.com">Protomaps</a> // Lots: IndyGIS';
+map.attributionControl.setPrefix(false).addAttribution(CREDIT); L.control.zoom({position:'bottomright'}).addTo(map);
+let flat=null, slow=null, aerialOn=false;
+const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js?v=1b371c50').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
+  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/protomaps-leaflet@5.1.0/dist/protomaps-leaflet.js'; document.head.appendChild(sc);
+  sc.onload=()=>{
+    const url='https://map.indyimby.com/data/indy.pmtiles';
+    slow={streets:protomapsL.leafletLayer({url,flavor:'light',lang:'en',maxDataZoom:15,maxZoom:19,attribution:''}),
+      photo:L.tileLayer('https://gis.indy.gov/server/rest/services/Imagery/IMAGE2026_SPRING_WebMercator/ImageServer/tile/{z}/{y}/{x}',{maxZoom:20,zIndex:0}),
+      names:protomapsL.leafletLayer({url,maxDataZoom:15,maxZoom:20,zIndex:2,paintRules:[],labelRules:protomapsL.labelRules(new Proxy({},{get:(o,k)=>/halo/.test(String(k))?'#232320':'#FBFBF8'}),'en'),attribution:''})};
+    drawGround(); done(); };
+}));
+function drawGround(){
+  if(flat) flat.photo(aerialOn);
+  else if(slow){ map[aerialOn?'removeLayer':'addLayer'](slow.streets); ['photo','names'].forEach(k=>map[aerialOn?'addLayer':'removeLayer'](slow[k])); }
+}
+
+let features = [], layerGroup = L.layerGroup().addTo(map);
+const state = { cats:new Set(), agendaTypes:new Set(), cityTypes:new Set(), permitTypes:new Set(), area:null, board:'', yearFrom:'12m', yearTo:'', q:'', view:'dots', dots:true };
+
+// Week mode: ?week=YYYY-MM-DD shows only that week's upcoming docket
+// (agenda petitions with meeting_date inside a 10-day window). Digest
+// posts link here so each Monday email gets a live map of its contents.
+const urlq = new URLSearchParams(location.search);
+const weekParam = urlq.get('week');
+// Address mode: ?at=lat,lng[&label=...] centres on a point, rings the mile around
+// it, and offers the same spot on the other two maps. The homepage sends people here.
+const spot = L.layerGroup().addTo(map);
+function showAt(la, ln, label, zoom=true){
+  spot.clearLayers();
+  const here = L.latLng(la, ln);
+  const q = showAt.q = 'at=' + la.toFixed(5) + ',' + ln.toFixed(5) + (label ? '&label=' + encodeURIComponent(label) : '');
+  L.circle(here, {radius:1609.344, color:'#232320', weight:1.6, fill:false, interactive:false}).addTo(spot);
+  const pin = L.circleMarker(here, {radius:7, weight:2, color:'#232320', fillColor:'#FAD980', fillOpacity:1}).addTo(spot);
+  pin.bindPopup('<b>' + esc(label || 'Your spot') + '</b><br>The ring is one mile out. Tap a dot to read the proposal.'
+    + '<br><a href="/build?' + q + '" target="_top">What can I build here?</a>'
+    + '<br><a href="/parking?' + q + '" target="_top">How much of this mile is parking?</a>'
+    + '<br><a href="/report?' + q + '" target="_top"><b>Full report for this address</b></a>');
+  if(zoom) map.setView(here, 14, {animate:false});     // an animated pan gets cut short by the popup opening
+  return pin;
+}
+// #map=zoom/lat/lng keeps the exact view in the address bar, so any link reopens it.
+const hashView = (/^#map=([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)/.exec(location.hash)||[]).slice(1).map(Number);
+const hasView = hashView.length===3 && hashView.every(isFinite);
+if(hasView) map.setView([hashView[1],hashView[2]], hashView[0]);
+(function(){
+  const at = urlq.get('at'); if(!at) return;
+  const [la, ln] = at.split(',').map(Number);
+  if(!isFinite(la) || !isFinite(ln)) return;
+  const pin = showAt(la, ln, (urlq.get('label') || '').slice(0, 120), !hasView);
+  if(window.self === window.top && !hasView) setTimeout(()=>pin.openPopup(), 600);
+})();
+// Embed mode: ?embed=1 hides the filter panel — used by digest post iframes.
+if(urlq.get('embed') === '1'){window.__embed=1;
+  const st = document.createElement('style');
+  st.textContent = '#panel{display:none!important}#map{left:0!important;width:100%!important}.topbar{display:none!important}body{padding-top:0!important}';
+  document.head.appendChild(st);
+  setTimeout(()=>map.invalidateSize(), 100);
+}
+if(weekParam && /^\d{4}-\d{2}-\d{2}$/.test(weekParam)){
+  const end = new Date(weekParam + 'T00:00:00Z');
+  end.setUTCDate(end.getUTCDate() + 10);
+  state.week = { from: weekParam, to: end.toISOString().slice(0,10) };
+  const b = document.createElement('div');
+  b.style.cssText = 'position:absolute;top:10px;left:50%;transform:translateX(-50%);'
+    +'z-index:1000;background:#FBFBF8;color:#232320;padding:9px 16px;'
+    +'border:1px solid #232320;font-size:13px;'
+    +"font-family:'Jost',sans-serif;letter-spacing:.02em;"
+    +'box-shadow:0 2px 14px rgba(0,0,0,.10);white-space:nowrap';
+  const embed = urlq.get('embed') === '1';
+  b.innerHTML = 'Docket for the week of <b>' + esc(weekParam) + '</b>&ensp;'
+    + '<a href="' + location.pathname + '"' + (embed ? ' target="_blank" rel="noopener"' : '')
+    + ' style="color:#232320;text-decoration-color:#FAD980;text-decoration-thickness:2px">' + (embed ? 'open full map' : 'show everything') + '</a>';
+  document.body.appendChild(b);
+}
+
+loadFilings().then(got=>{
+  const {updated}=got; features=got.features;
+  features.forEach(f=>{ if(f.properties.group==='permit') (f.properties.cases||[]).forEach(([c])=>(permitsByCase[c] ??= []).push(f.properties)); });
+  if(got.through) document.getElementById('permitsThrough').textContent =
+    'through '+new Date(got.through+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  document.getElementById('updated').textContent = updated ? updated.slice(0,10) : '—';
+  document.getElementById('total').textContent = features.length;
+  if(!features.length){document.getElementById('empty').hidden=false;}
+  // A few city records arrive with no coordinates; they can't be mapped.
+  features = features.filter(f=>f.geometry && isFinite(f.geometry.coordinates[0]) && isFinite(f.geometry.coordinates[1]));
+  buildFilters(); render(); focusCase(); loadAreas(); ready=true; link3d();
+});
+
+// Case mode: ?case=2026-ZON-076 zooms to one filing and opens its popup —
+// digest items deep-link here. If the current filters hide it, a temporary
+// marker is added so the link never lands on an empty map.
+function focusCase(want){
+  const linked = want===undefined;
+  want = (linked ? urlq.get('case')||'' : want).trim().toUpperCase();
+  if(!want) return false;
+  const f = features.filter(f=>String(f.properties.case||'').toUpperCase()===want)
+    .sort((a,b)=>(b.properties.meeting_date||'')<(a.properties.meeting_date||'')?-1:1)[0];
+  if(!f) return false;
+  openFeature(f, !(linked && hasView));
+  return true;
+}
+// Zoom to one record and open it, adding its dot if the filters have it hidden.
+function openFeature(f, zoom=true){
+  const p=f.properties, [lon,lat]=f.geometry.coordinates;
+  if(zoom) map.setView([lat,lon], Math.max(16, map.getZoom()), {animate:false});
+  let hit=null;
+  layerGroup.eachLayer(l=>{ if(!hit && l.feature===p) hit=l; });
+  if(!hit){
+    hit = L.circleMarker([lat,lon],{radius:7, weight:1.5, color:'#ffffff', fillColor:colorFor(p), fillOpacity:.9})
+      .bindPopup(()=>popup(p,[lat,lon]),POPUP);
+    hit.feature = p; hit.addTo(layerGroup);
+  }
+  setTimeout(()=>hit.openPopup(), 250);
+}
+
+function checkboxRow(container, label, count, color, ring, onToggle, checked=true){
+  const l=document.createElement('label'); l.className='row';
+  l.innerHTML=`<input type="checkbox" ${checked?'checked':''}>
+    ${color?`<span class="swatch${ring?' ring':''}" style="${ring?'border-color:'+color:'background:'+color}"></span>`:''}
+    <span>${esc(label)}</span><span class="count">${count}</span>`;
+  l.querySelector('input').addEventListener('change',e=>onToggle(e.target.checked));
+  container.appendChild(l);
+}
+
+function buildFilters(){
+  const aCounts={}, cCounts={}, pCounts={}, boards=new Set(), years=new Set();
+  features.forEach(f=>{
+    const p=f.properties;
+    const into = p.group==='city' ? cCounts : p.group==='permit' ? pCounts : aCounts;
+    into[p.type]=(into[p.type]||0)+1;
+    if(p.board) boards.add(p.board);
+    if(p.year && p.year >= 1990 && p.year <= new Date().getFullYear() + 2) years.add(p.year);
+  });
+  const tf=document.getElementById('typeFilters');
+  const order=AGENDA_TYPES.filter(t=>aCounts[t])
+    .concat(Object.keys(aCounts).filter(t=>!AGENDA_TYPES.includes(t)));
+  if(!order.length) tf.innerHTML='<span class="count">— none yet —</span>';
+  // ?show= names the categories to open with: ?show=new, ?show=proposed,incentive, or
+  // ?show=permits for all of them. Embeds without it keep to the hearing agendas.
+  const hide = new Set((urlq.get('hide')||'').split('|'));
+  const show = urlq.get('show'), PERMITS=['new','demo','existing','unclear'];
+  const want = show==='permits' ? PERMITS : show!==null ? show.split(',') : null;
+  CATS.forEach(c=>{ if(want ? want.includes(c.k) : window.__embed ? !PERMITS.includes(c.k) : c.on) state.cats.add(c.k); });
+  const present = new Set(features.filter(f=>f.properties.group!=='city').map(f=>catOf(f.properties)));
+  const box=document.getElementById('cats'), USUAL=CATS.filter(c=>c.on).map(c=>c.k), SHORT={existing:'Existing buildings',unclear:'Not clear'};
+  CATS.filter(c=>present.has(c.k)).forEach(c=>{
+    const l=document.createElement('label'); l.dataset.k=c.k;
+    l.innerHTML=`<input type="checkbox" ${state.cats.has(c.k)?'checked':''}><span class="dot${c.pale?' pale':''}" style="background:${c.color}"></span>
+      <b>${SHORT[c.k]||c.name}</b><span class="n"></span>`; l.title=c.name+': '+c.note;
+    l.querySelector('input').addEventListener('change',e=>{ choose(state.cats,c.k,USUAL); render(); });
+    box.appendChild(l);
+  });
+  box.insertAdjacentHTML('beforeend','<button type="button" class="act" id="allBack" hidden>Show all</button>'); box.lastChild.addEventListener('click',()=>{ state.cats.clear(); USUAL.forEach(k=>state.cats.add(k)); render(); box.querySelector('input').focus({preventScroll:true}); });
+  order.forEach(t=>{
+    if(!hide.has(t)) state.agendaTypes.add(t);
+    checkboxRow(tf,t,aCounts[t],'',false,
+      on=>{on?state.agendaTypes.add(t):state.agendaTypes.delete(t);render()}, !hide.has(t));
+  });
+  const pf=document.getElementById('permitFilters');
+  const pKeys=PERMIT_TYPES.filter(t=>pCounts[t]);
+  if(!pKeys.length) pf.innerHTML='<span class="count">— none yet —</span>';
+  pKeys.forEach(t=>{
+    if(!hide.has(t)) state.permitTypes.add(t);
+    checkboxRow(pf,t,pCounts[t],'',false,
+      on=>{on?state.permitTypes.add(t):state.permitTypes.delete(t);render()}, !hide.has(t));
+  });
+  const cityOn = new Set((urlq.get('city')||'').split('|'));
+  const cf=document.getElementById('cityFilters');
+  const cKeys=Object.keys(cCounts).sort();
+  if(!cKeys.length) cf.innerHTML='<span class="count">— none yet —</span>';
+  cKeys.forEach(t=>{
+    // City GIS layers (19k+ historical records) start OFF to keep the
+    // first view readable; the counts invite turning them on.
+    checkboxRow(cf,t,cCounts[t],colorFor({group:'city',type:t}),true,
+      on=>{on?state.cityTypes.add(t):state.cityTypes.delete(t);render()},cityOn.has(t));
+    if(cityOn.has(t)) state.cityTypes.add(t);
+  });
+  const bf=document.getElementById('boardFilter');
+  [...boards].sort().forEach(b=>bf.add(new Option(b,b)));
+  if(boards.has(urlq.get('board'))) bf.value=state.board=urlq.get('board');
+  bf.addEventListener('change',()=>{state.board=bf.value;render()});
+  const sorted=[...years].sort((a,b)=>b-a);
+  const yFrom=document.getElementById('yearFrom'), yTo=document.getElementById('yearTo');
+  sorted.forEach(y=>{yFrom.add(new Option(y,y));yTo.add(new Option(y,y))});
+  // Opens on the past 12 months, so the map doesn't empty out every January.
+  if(urlq.has('from')) yFrom.value=urlq.get('from')==='all'?'':urlq.get('from');
+  if(state.week) yFrom.value='';
+  if(yFrom.selectedIndex<0) yFrom.value='12m';
+  state.yearFrom=yFrom.value;
+  if(urlq.has('to')){ yTo.value=urlq.get('to'); if(yTo.selectedIndex<0) yTo.value=''; state.yearTo=yTo.value; }
+  const qBox=document.getElementById('q'); qBox.value=urlq.get('q')||''; state.q=qBox.value.toLowerCase();
+  yFrom.addEventListener('change',()=>{state.yearFrom=yFrom.value;render()});
+  yTo.addEventListener('change',()=>{state.yearTo=yTo.value;render()});
+  document.getElementById('q').addEventListener('input',e=>{
+    state.q=e.target.value.toLowerCase();render();
+  });
+}
+
+function inYears(p){
+  const y=p.year||0;
+  if(state.yearFrom==='12m'){ const d=dayOf(p); if(d ? d<YEAR_AGO : y < +YEAR_AGO.slice(0,4)) return false; }
+  else if(state.yearFrom && y < +state.yearFrom) return false;
+  return !(state.yearTo && (!y || y > +state.yearTo));
+}
+// The panel's selections. Dots and heat map both draw exactly what passes this.
+// anyCat leaves the category switches out, so switched-off rows can still show a count.
+function passes(p, anyCat){
+  if(state.week){
+    if(p.group!=='agenda') return false;
+    if(!p.meeting_date || p.meeting_date < state.week.from || p.meeting_date > state.week.to) return false;
+  }
+  if(!(p.group==='city' ? state.cityTypes : p.group==='permit' ? state.permitTypes : state.agendaTypes).has(p.type)) return false;
+  if(p.group!=='city' && !anyCat && !state.week && !state.cats.has(catOf(p))) return false;
+  if(state.area && !state.area.has(p)) return false;
+  if(state.board && p.board!==state.board) return false;
+  if(!inYears(p)) return false;
+  if(state.q){
+    const hay=`${p.case||''} ${p.address||''} ${p.summary||''} ${p.board||''}`.toLowerCase();
+    if(!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+
+function render(){
+  const list = features.filter(f=>passes(f.properties));
+  document.getElementById('shown').textContent=list.length;
+  heat.setData(state.view==='heat' ? list : null);
+  drawDots(list);
+  render.pool = distinct(features.filter(f=>f.properties.group!=='city' && passes(f.properties,true)));
+  inView(); syncURL();
+}
+
+// In heat view the dots stay off until you're close enough to read them, and
+// only the ones around the view are drawn.
+const DOTS_ZOOM = 14;
+// Thousands of SVG dots make zooming crawl; big sets go on a single canvas.
+const dotCanvas = L.canvas({padding:.5});
+// On a phone, keep popups clear of the zoom buttons.
+const POPUP = window.innerWidth<=760 ? {maxWidth:264, autoPanPaddingTopLeft:[52,8]} : {maxWidth:320};
+function drawDots(list){
+  layerGroup.clearLayers(); drawDots._list=list; drawDots._stack={};
+  drawDots._on = state.dots || state.view==='heat' && map.getZoom() >= DOTS_ZOOM;
+  if(!drawDots._on) return;
+  const area = drawDots._area = state.view==='heat' && !state.dots ? map.getBounds().pad(.5) : null;
+  const big = area || list.length > 3000;
+  const k = drawDots._k = dotScale();
+  list = list.filter(f=>f.properties.type!=='Tax incentive').concat(list.filter(f=>f.properties.type==='Tax incentive'));
+  list.forEach(f=>{
+    const p=f.properties;
+    if(area && !area.contains([f.geometry.coordinates[1],f.geometry.coordinates[0]])) return;
+    let [lon,lat]=f.geometry.coordinates;
+    // Multiple resolutions often share one site (e.g. real + personal
+    // property abatements) — fan stacked incentive markers out slightly.
+    if(p.kind==='resolution'){
+      const ck = lon.toFixed(5)+','+lat.toFixed(5);
+      const n = (drawDots._stack[ck] = (drawDots._stack[ck]||0) + 1) - 1;
+      if(n > 0){ lon += 0.0006 * n; lat += 0.0003 * n; }
+    }
+    const c=colorFor(p);
+    // Tax incentives get the walkshed "station" treatment: gold fill,
+    // ink outline, larger radius — the priority category reads first.
+    const style = p.group==='permit'
+      ? {radius:6.5, weight:1.5, color:'#232320', fillColor:c, opacity:Object.keys(p.stages).some(k=>k!=='Closed')?1:.45,
+         fillOpacity:p.stages.Issued ? .95 : p.stages['In review']||p.stages['Ready to issue'] ? .18 : .35}
+      : p.group==='city'
+      ? {radius:6, weight:2.5, color:c, fillColor:c, fillOpacity:.15}
+      : p.type==='Tax incentive'
+        ? {radius:10, weight:1.5, color:'#232320', fillColor:c, fillOpacity:.95}
+        : {radius:7, weight:1.5, color:'#ffffff', fillColor:c, fillOpacity:.9};
+    if(big) style.renderer=dotCanvas;
+    const full=style.radius; style.radius*=k;
+    const mk=L.circleMarker([lat,lon],style).bindPopup(()=>popup(p,[lat,lon]),POPUP);
+    if(HOVERS) mk.bindTooltip(()=>'<b>'+esc(projectTitle(p))+'</b>'+(p.address?'<br>'+esc(nice(p.address)):''),{className:'name',direction:'top',offset:[0,-8],opacity:1});
+    mk.feature=p; mk._full=full; mk._line=style.weight; if(dotScale()<1) mk.setStyle({weight:style.weight*.55}); mk.addTo(layerGroup);
+  });
+}
+// Smaller dots at county scale, full size up close, in embeds and for one week's docket.
+const dotScale = () => window.__embed||state.week ? 1 : map.getZoom()<12 ? .56 : map.getZoom()<13 ? .75 : 1;
+map.on('zoomend',()=>{
+  const k=dotScale(); if(k===drawDots._k) return;
+  drawDots._k=k; layerGroup.eachLayer(l=>{ if(l._full) { l.setRadius(l._full*k); l.setStyle({weight:l._line*(k<1?.55:1)}); } });
+});
+
+/* ---------- heat map ----------
+   Shades every spot by how many of the selected cases fall within a set distance
+   of it: a mile at county scale, then half, then a quarter as you zoom in.
+   A case is counted ONCE. The data holds one record per agenda appearance, so a
+   rezoning continued ten times has ten records; counting records would map
+   continuances. A case that covers several parcels is split across them.       */
+const heat = (function(){
+  const RGB=HEAT_RAMP.map(rgb);
+  let pts=null, nCases=0, noun='case', rule='', grids={}, cur=null;
+
+  map.createPane('heat').style.zIndex=350;
+  const canvas=L.DomUtil.create('canvas','leaflet-zoom-hide',map.getPane('heat'));
+  canvas.style.position='absolute';
+
+  const radius = () => heatReach(map.getZoom());
+
+  function setData(list){
+    grids={}; cur=null;
+    if(!list){ pts=null; draw(); return; }
+    const some = g => list.some(f=>(f.properties.group==='permit')===g);
+    const mixed = some(true) && some(false);
+    noun = mixed ? 'filing' : some(true) ? 'permit site' : 'case';
+    rule = mixed ? ' selected: cases once, permits once per address.'
+      : some(true) ? ' selected. Permits at one address count once.' : ' selected, each counted once.';
+    const h=heatPoints(list); pts=h.pts; nCases=h.n;
+    draw();
+  }
+
+  // One county-wide grid per distance, so colours hold still while you pan.
+  const gridFor = r => grids[r] ||= heatGrid(pts,r);
+  function draw(){
+    const on=!!pts;
+    canvas.style.display=on?'':'none'; key(on);
+    if(!on) return;
+    const g=cur=gridFor(radius()), size=map.getSize(), k=Math.min(window.devicePixelRatio||1,2);
+    const w=canvas.width=Math.round(size.x*k), h=canvas.height=Math.round(size.y*k);
+    canvas.style.width=size.x+'px'; canvas.style.height=size.y+'px';
+    L.DomUtil.setPosition(canvas,map.containerPointToLayerPoint([0,0]));
+    const ctx=canvas.getContext('2d'), img=ctx.createImageData(w,h), d=img.data;
+    const cut=g.steps.map(n=>n-.5);
+    const lng0=map.containerPointToLatLng([0,0]).lng, dl=(map.containerPointToLatLng([size.x,0]).lng-lng0)/w;
+    for(let y=0;y<h;y++){
+      const gy=(g.N-map.containerPointToLatLng([0,y/k]).lat)/g.dy, j=Math.floor(gy), fy=gy-j;
+      if(j<0||j>=g.ny-1) continue;
+      for(let x=0;x<w;x++){
+        const gx=(lng0+x*dl-g.W)/g.dx, i=Math.floor(gx), fx=gx-i;
+        if(i<0||i>=g.nx-1) continue;
+        const o=j*g.nx+i, a=g.v[o], b=g.v[o+1], c=g.v[o+g.nx], e=g.v[o+g.nx+1];
+        const val=(a+(b-a)*fx)*(1-fy)+(c+(e-c)*fx)*fy;
+        if(val<cut[0]) continue;
+        let s=0; while(s<cut.length-1 && val>=cut[s+1]) s++;
+        const q=(y*w+x)*4, rgb=RGB[s];
+        d[q]=rgb[0]; d[q+1]=rgb[1]; d[q+2]=rgb[2]; d[q+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+  }
+
+  // Exact count around one spot: distinct cases, by filing type.
+  const near = (ll,r) => heatNear(pts||[],ll.lng,ll.lat,r);
+
+  const ctl=L.control({position:'bottomleft'}); let box;
+  ctl.onAdd=()=>{ box=L.DomUtil.create('div','heatkey'); box.hidden=true; L.DomEvent.disableClickPropagation(box); return box; };
+  ctl.addTo(map);
+  const plural = n => n.toLocaleString('en-US')+' '+noun+(n===1?'':'s');
+  const touch = window.matchMedia('(hover:none)').matches;
+  const HINT = touch ? 'Tap the map for a count.' : 'Click the map for a breakdown.';
+  function key(on){
+    box.hidden=!on; if(!on) return;
+    if(!nCases){ box.innerHTML='<b>No cases match.</b> Switch on a category or widen the dates.'; return; }
+    const g=gridFor(radius());
+    box.innerHTML='<b>'+noun[0].toUpperCase()+noun.slice(1)+'s within '+radiusName(g.r)+'</b><div class="ramp">'
+      + g.steps.map((n,i)=>'<div><i style="background-image:linear-gradient('+HEAT_RAMP[i]+','+HEAT_RAMP[i]+')"></i>'+n+(i===g.steps.length-1?'+':'')+'</div>').join('')
+      + '</div><div class="total">'+plural(nCases)+rule+'</div><div class="here">'+HINT+'</div>';
+  }
+  map.on('mousemove',e=>{
+    if(!pts||!cur||touch) return;
+    const el=box.querySelector('.here'); if(el) el.textContent='Here: '+plural(near(e.latlng,cur.r).size)+'. Click for a breakdown.';
+  });
+  map.on('mouseout',()=>{ const el=box.querySelector('.here'); if(el) el.textContent=HINT; });
+  map.on('click',e=>{
+    if(!pts||!cur||map.getZoom()>=16) return;   // up close, a tap picks the lot
+    const seen=near(e.latlng,cur.r), by=new Map();
+    seen.forEach(p=>{ const k=p.group==='permit'?CAT[catOf(p)].name:p.type, t=by.get(k)||{n:0,p}; t.n++; by.set(k,t); });
+    const rows=[...by].sort((a,b)=>b[1].n-a[1].n).map(([t,o])=>
+      '<tr><td><span class="swatch" style="background:'+colorFor(o.p)+'"></span>'+esc(t)+'</td><td>'+o.n+'</td></tr>').join('');
+    // Permits get counted here even when they're switched off on the map.
+    const also=new Map();
+    features.forEach(f=>{
+      const p=f.properties; if(p.group!=='permit' || state.cats.has(catOf(p)) || !state.permitTypes.has(p.type) || !inYears(p)) return;
+      const [x,y]=f.geometry.coordinates;
+      if(miles(x,y,e.latlng.lng,e.latlng.lat)<=cur.r) also.set(catOf(p),(also.get(catOf(p))||0)+1);
+    });
+    const alsoRows=[...also].sort((a,b)=>b[1]-a[1]).map(([t,n])=>
+      '<tr><td><span class="swatch" style="background:'+CAT[t].color+'"></span>'+esc(CAT[t].name)+'</td><td>'+n+'</td></tr>').join('');
+    L.popup({maxWidth:300}).setLatLng(e.latlng).setContent('<div class="pop"><div class="addr">'+plural(seen.size)
+      +' within '+radiusName(cur.r)+'</div>'+(rows?'<table>'+rows+'</table>':'')
+      +(alsoRows?'<div class="meta" style="margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--hairline)">Building permits, not on the map now</div><table>'+alsoRows+'</table>':'')
+      +'<a href="/report?at='+e.latlng.lat.toFixed(5)+','+e.latlng.lng.toFixed(5)+'" target="_top">Full report for this spot</a></div>').openOn(map);
+  });
+  map.on('moveend resize',draw);
+  return {setData};
+})();
+map.on('moveend',()=>{
+  if(state.view!=='heat' || state.dots || !drawDots._list) return;
+  const want = map.getZoom()>=DOTS_ZOOM;
+  if(drawDots._on !== want || (want && !drawDots._area.contains(map.getBounds()))) drawDots(drawDots._list);
+});
+
+// Link straight to it with ?view=heat (works with &embed=1 for posts).
+function setView(v, redraw=true, dots=v==='dots'){
+  state.view=v; state.dots=dots; document.body.classList.toggle('dots',dots); if(typeof layerTicks==='function') layerTicks();
+  document.getElementById('viewDots').setAttribute('aria-pressed',v==='dots');
+  document.getElementById('viewHeat').setAttribute('aria-pressed',v==='heat');
+  document.getElementById('viewLand').setAttribute('aria-pressed',v==='land'); document.body.classList.toggle('land',v==='land'); showLand();
+  document.getElementById('map').classList.toggle('heat',v==='heat');
+  if(!redraw) return;
+  map.closePopup(); render();
+}
+// On phones, a tap in the panel expands it over the map; switching views shouldn't.
+['click','focusin'].forEach(ev=>document.querySelector('.tabs').addEventListener(ev,e=>e.stopPropagation()));
+document.getElementById('viewDots').addEventListener('click',()=>setView('dots'));
+document.getElementById('viewHeat').addEventListener('click',()=>setView('heat'));
+document.getElementById('viewLand').addEventListener('click',()=>setView('land'));
+/* Land data, rapid transit and major projects: the 3D map's layers. lib/atlas.js holds what both maps show. */
+let land2d=null, landUI=null, landAsk=null, pins=null; const extras=new Set((urlq.get('with')||'').split(',').filter(Boolean));
+const landCode=()=>landAsk||(landAsk=import('/lib/land2d.js?v=1b371c50').then(m=>land2d=m).catch(e=>{ landAsk=null; throw e; }));
+async function showLand(){
+  if(state.view!=='land'){ if(landUI) landUI.show(false); return; }
+  try{ await landCode(); await ground; }catch(e){ console.warn(e); return; }
+  if(!landUI){ if(!landUI&&!showLand.read){ showLand.read=true; const m=val.m; if(!land2d.readToken(location.search)) val.m=m; } landUI=land2d.landView({L,map,flat:()=>flat,changed:()=>{ layerTicks(); syncURL(); },pickArea:n=>{ const sel=document.getElementById('area'), o=[...sel.options].find(o=>o.text===n); if(o){ sel.value=o.value; sel.dispatchEvent(new Event('change')); } }}); }
+  landUI.show(state.view==='land'); layerTicks(); syncURL();
+}
+const picked=new Set(STAGES.filter(s=>urlq.get('never')==='only'?s.hide:!s.hide||urlq.get('never')==='1').map(s=>s.k));           // project stages that show
+async function extra(k,on){ on?extras.add(k):extras.delete(k); await ground; if(k==='transit'&&flat) flat.rail(on);
+  if(k==='trees'&&flat){ flat.trees(on); if(on&&map.getZoom()<16) map.setZoom(16); }
+  if(k==='projects'){ if(on){ const m=await landCode(); pins=pins||await m.projectLayer({L,map,POPUP,stages:picked}); layerTicks(); } if(pins) map[extras.has(k)?'addLayer':'removeLayer'](pins); } syncURL(); }
+map.on('click',e=>{ if(state.view==='land'&&landUI&&!landUI.close()) landUI.area(e.latlng); });
+if(['heat','land'].includes(urlq.get('view')) && !urlq.get('case')) setTimeout(()=>setView(urlq.get('view'),ready,urlq.get('dots')==='1'));
+else if(urlq.get('dots')==='0') setTimeout(()=>setView('dots',ready,false));
+function setAllTypes(on){
+  document.querySelectorAll('#typeFilters input').forEach(i=>{i.checked=on});
+  state.agendaTypes=new Set(on ? features.filter(f=>f.properties.group==='agenda').map(f=>f.properties.type) : []);
+  render();
+}
+document.getElementById('typesAll').addEventListener('click',()=>setAllTypes(true));
+document.getElementById('typesNone').addEventListener('click',()=>setAllTypes(false));
+
+map.on('popupopen', async e=>{
+  const src=e.popup._source, p=src&&src.feature;
+  if(!p || p.group!=='city' || p.address || p._parcelTried) return;
+  p._parcelTried=true;
+  try{
+    const ll=src.getLatLng();
+    const u='https://gis.indy.gov/server/rest/services/MapIndy/MapIndyProperty/MapServer/10/query'
+      +'?geometry='+ll.lng+','+ll.lat+'&geometryType=esriGeometryPoint&inSR=4326'
+      +'&spatialRel=esriSpatialRelIntersects&outFields=PARCEL_C,STNUMBER,PRE_DIR,FULL_STNAME,ESTSQFT&returnGeometry=false&f=json';
+    const j=await (await fetch(u)).json();
+    const a=(j.features&&j.features[0]&&j.features[0].attributes)||{};
+    const addr=[a.STNUMBER,a.PRE_DIR,a.FULL_STNAME].filter(x=>x&&String(x).trim()).join(' ');
+    const label=addr||(a.PARCEL_C?('Parcel '+a.PARCEL_C):null);
+    if(label){
+      p.address=String(label);
+      e.popup.setContent(popup(p));
+    }
+  }catch(err){/* parcel service unavailable — popup stays as-is */}
+});
+
+// New building or work on an old one? The permit list doesn't say, so this reads
+// it from the lot (scraper/permits.py): a reading, and worded as one.
+const READS = {new:'Likely a new building', existing:'Likely work on an existing building', unclear:'New or existing: not clear from city records'};
+const demoStage = p => p.stages['In review'] ? 'Demolition under review' : p.stages.Issued||p.stages['Ready to issue'] ? 'Demolition permitted' : 'Demolition permit closed out';
+function lotLine(p){
+  const l=p.lot; if(!l) return '';
+  if(p.reads==='demolition') return l.is ? 'City records list '+l.is+' on this lot'+(l.building?', the building assessed at $'+l.building.toLocaleString('en-US'):'')+'.' : '';
+  if(p.reads==='new') return 'The city lists this as '+(l.is||'vacant land')+' and maps no building here.';
+  const worth = l.building ? 'assessed at $'+l.building.toLocaleString('en-US') : '';
+  if(p.reads==='existing') return 'City records show '+(l.is||'a building')+' here'+(worth?', the building '+worth:'')+'.';
+  if(l.mapped) return 'The city lists this as '+(l.is||'vacant land')+', but its map shows a building here.';
+  return (l.is?'City records show '+l.is+' here':'City records show this lot')+(worth?', with improvements '+worth:', with no building value on file')+'.';
+}
+const lotSize = l => !l||!l.sqft ? '' : l.sqft>=43560 ? (l.sqft/43560).toFixed(1)+' acres' : l.sqft.toLocaleString('en-US')+' sq ft';
+const ACA = 'https://aca-prod.accela.com/INDY/Cap/CapHome.aspx?module=Permits&TabName=Permits';
+
+function permitPopup(p, ll){
+  const day = d => new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const stages = ['Issued','Ready to issue','In review','Closed'].filter(k=>p.stages[k]).map(k=>p.stages[k].toLocaleString('en-US')+' '+k.toLowerCase()).join(' // ');
+  const addr = nice(p.address), num = p.permits[0][1];
+  const at = ll ? 'at='+ll[0].toFixed(5)+','+ll[1].toFixed(5)+'&label='+encodeURIComponent(addr) : '';
+  return `<div class="pop permit">
+    <span class="badge" style="background:${colorFor(p)};margin-left:0">${esc(p.type.replace(' permits',''))} permit${p.count===1?'':'s'}</span>
+    <div class="addr">${esc(addr)}</div>
+    <div class="reads">${p.reads==='demolition'?demoStage(p):READS[p.reads]||READS.unclear}</div>
+    <div class="term">${esc(termFor(p))}</div>
+    <div class="summary">${esc(lotLine(p))}</div>
+    <table>
+      ${p.count>1?`<tr><td>${p.count} permits</td><td>${stages}</td></tr>`:''}
+      ${p.permits.slice(0,3).map(([d,n,s])=>`<tr><td>${/^extension/i.test(s)?'Issued, time extended':esc(s)}<br><span class="filed">filed ${day(d)}</span></td><td>${esc(n)}</td></tr>`).join('')}
+      ${p.count>3?`<tr><td colspan="2" style="text-align:left">and ${p.count-3} earlier</td></tr>`:''}
+      ${lotSize(p.lot)?`<tr><td>Lot size</td><td>${lotSize(p.lot)}</td></tr>`:''}
+    </table>
+    ${p.cases.length?`<div class="summary">Also filed here: ${p.cases.map(([c,t])=>`<a href="?case=${encodeURIComponent(c)}">${esc(c)}</a> (${esc(t)})`).join(', ')}</div>`:''}
+    <div class="acts"><a href="${ACA}" target="_blank" rel="noopener" data-copy="${esc(num)}">Copy ${p.count>1?'latest ':''}number and open Accela</a>
+      ${at?`<a href="/build?${at}">What this lot allows</a><a href="/report?${at}">Report for this mile</a>`:''}</div>
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest && e.target.closest('a[data-copy]'); if(!a) return;
+  if(navigator.clipboard) navigator.clipboard.writeText(a.dataset.copy).then(()=>{a.textContent='Copied '+a.dataset.copy+'. Paste it into Record Number.'}).catch(()=>{});
+});
+
+function popup(p, ll){
+  if(p.group==='permit') return permitPopup(p, ll);
+  const built = (permitsByCase[p.case]||[]).map(b=>{
+    const st = b.stages.Issued ? 'issued' : b.stages['Ready to issue'] ? 'ready to issue' : b.stages['In review'] ? 'in review' : 'closed';
+    return `${b.type.replace(' permits','')} permit ${st}`;
+  }).join(', ');
+  const zoning = p.zoning_from&&p.zoning_to
+    ? `<div class="zoning">${esc(p.zoning_from)} → ${esc(p.zoning_to)}</div>` : '';
+  const meta=[p.board,p.meeting_date,
+    p.township?`${esc(p.township)} Twp`:null,
+    p.council_district?`Council #${p.council_district}`:null
+  ].filter(Boolean).join(' · ');
+  const link = p.agenda_url
+    ? `<a href="${esc(p.agenda_url)}" target="_blank" rel="noopener">View agenda PDF →</a>`
+    : (p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">City GIS layer →</a>`:'');
+  return `<div class="pop">
+    <span class="case">${esc(p.case||'')}</span>
+    <span class="badge" style="background:${colorFor(p)}">${esc(p.type)}</span>
+    <div class="addr">${esc(p.address||'')}</div>
+    <div class="reads">${esc(projectTitle(p))}</div>
+    ${termFor(p)?`<div class="term">${esc(termFor(p))}</div>`:''}
+    <div class="meta">${meta}</div>
+    ${zoning}
+    ${built?`<div class="meta"><b>Building permits at this address:</b> ${esc(built)}</div>`:''}
+    <div class="summary">${esc(p.summary||'')}</div>
+    <div class="acts">${link}${ll&&p.group==='agenda'?`<a href="/report?at=${ll[0].toFixed(5)},${ll[1].toFixed(5)}${p.address?'&label='+encodeURIComponent(nice(p.address)):''}" target="_top">Report for this mile</a>`:''}</div>
+  </div>`;
+}
+
+/* ---------- what's in view: live counts and the newest list ---------- */
+const HOVERS = window.matchMedia('(hover:hover)').matches;
+let ready = false;
+let newestN = 5;
+function inView(){
+  if(!render.pool) return;
+  const b=map.getBounds(), here={}, all={}, list=[];
+  render.pool.forEach(f=>{
+    const k=catOf(f.properties), c=f.geometry.coordinates;
+    all[k]=(all[k]||0)+1;
+    if(!b.contains([c[1],c[0]])) return;
+    here[k]=(here[k]||0)+1;
+    if(state.cats.has(k) || state.week) list.push(f);
+  });
+  document.querySelectorAll('#cats label').forEach(l=>{
+    const k=l.dataset.k, on=state.cats.has(k);
+    l.classList.toggle('off',!on); l.querySelector('input').checked=on;
+    l.querySelector('.n').textContent=(here[k]||0).toLocaleString('en-US');
+  });
+  const back=document.getElementById('allBack'); if(back) back.hidden=usually(state.cats,CATS.filter(c=>c.on).map(c=>c.k));
+  document.getElementById('inview').innerHTML='<b>'+list.length.toLocaleString('en-US')+'</b> in view'+(state.yearFrom==='12m'?', past year':'');
+
+  const d=f=>dayOf(f.properties);
+  list.sort((x,y)=>{                       // hearings still ahead first, soonest first; then newest
+    const a=d(x), c=d(y), sa=a>=TODAY&&x.properties.group==='agenda', sc=c>=TODAY&&y.properties.group==='agenda';
+    return sa!==sc ? (sa?-1:1) : a===c ? 0 : (sa ? a<c : a>c) ? -1 : 1;
+  });
+  const ul=document.getElementById('newest'); ul.textContent='';
+  const day=s=>s?new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(s.slice(0,4)!==TODAY.slice(0,4)?{year:'numeric'}:{})}):'';
+  list.slice(0,newestN).forEach(f=>{
+    const p=f.properties, li=document.createElement('li'), when=d(f), soon=p.group==='agenda'&&when>=TODAY;
+    li.innerHTML=`<button type="button"><span class="dot" style="background:${colorFor(p)}"></span><span><b>${esc(projectTitle(p))}</b>
+      <small>${p.address?esc(nice(p.address).slice(0,60))+'<br>':''}${when?`<span class="${soon?'soon':''}">${p.group==='permit'?'filed ':soon?'hearing ':'heard '}${soon&&when===TODAY?'today':day(when)}</span>`:''}</small></span></button>`;
+    li.firstChild.addEventListener('click',e=>{ e.stopPropagation(); showMap(); openFeature(f); });
+    ul.appendChild(li);
+  });
+  if(!list.length) ul.innerHTML='<li class="inview">Nothing in this part of the map. Zoom out or switch on another category.</li>';
+  document.getElementById('newestMore').hidden = list.length<=newestN || newestN>=50;
+  drawLabels(drawDots._on===false?[]:list);
+}
+document.getElementById('newestMore').addEventListener('click',()=>{ newestN+=10; inView(); });
+// On a phone, hand the screen back to the map.
+function showMap(){
+  if(!window.matchMedia('(max-width:760px)').matches) return;
+  document.activeElement && document.activeElement.blur();
+  document.body.classList.remove('panel-big'); document.body.classList.add('map-big');
+  map.invalidateSize({animate:false}); setTimeout(()=>map.invalidateSize(),330);
+}
+
+/* ---------- project names on the map ----------
+   Up close, proposals carry their names. Newest go first and none may overlap;
+   the rest still answer to a hover or a tap.                                    */
+const labels = L.layerGroup().addTo(map);
+let labelsOn = true; try{ labelsOn = localStorage.getItem('labels')!=='off'; }catch(e){}
+function drawLabels(list){
+  labels.clearLayers();
+  if(!labelsOn || window.__embed || map.getZoom()<14) return;
+  const size=map.getSize(), boxes=[], max=size.x<600?6:16;
+  const hits=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  if(size.x>=600) boxes.push([size.x-130,0,size.x,96]);
+  boxes.push([0,0,56,90]);
+  for(const f of list){
+    if(boxes.length>=max+2) break;
+    const p=f.properties;
+    if(p.group==='permit' && p.count<5) continue;
+    let t=projectTitle(p); if(PLAIN.has(t)) continue;       // "Variance" on its own tells no one anything
+    if(t.length>46) t=t.slice(0,44).replace(/\s+\S*$/,'')+'…';
+    const ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]], q=map.latLngToContainerPoint(ll);
+    const w=Math.min(160,t.length*6.4+18), h=Math.ceil(t.length*6.4/140)*15+8;
+    const box=[q.x-w/2-3,q.y-h-15,q.x+w/2+3,q.y-8];
+    if(box[0]<0||box[1]<0||box[2]>size.x||q.y>size.y||boxes.some(b=>hits(b,box))) continue;
+    boxes.push(box);
+    L.marker(ll,{icon:L.divIcon({className:'plabel',html:'<span>'+esc(t)+'</span>',iconSize:[0,0]}),keyboard:false})
+      .on('click',()=>openFeature(f,false)).addTo(labels);
+  }
+}
+
+/* ---------- aerial photos: the city's own, spring 2026 ---------- */
+const PHOTO='Aerials: City of Indianapolis, spring 2026';
+function setAerial(on){
+  state.aerial=on;
+  aerialOn=on; drawGround(); map.attributionControl[on?'addAttribution':'removeAttribution'](PHOTO);
+  layerTicks(); syncURL();
+}
+let linesOn=true, layerBox=null;
+const layerOn=k=>k==='dots'?state.dots:k==='heat'?state.view==='heat':k==='names'?labelsOn:k==='lots'?linesOn:k==='photo'?!!state.aerial:LAYER[k]?state.view==='land'&&(k==='value'?VALUE.includes(val.m):val.m===LAYER[k]):extras.has(k);
+function layerTicks(){ if(!layerBox) return; const now=state.view==='land'?val.m:state.view==='heat'?'heat':state.dots?'dots':picked.size===1&&picked.has('never')?'never':'projects'; document.getElementById('howto').dataset.note=now; if(ready&&tour) tour.follow(now); layerBox.querySelectorAll('[data-l]').forEach(c=>{ c.checked=layerOn(c.dataset.l); });
+  const st=layerBox.querySelector('.stages'); st.hidden=!extras.has('projects'); st.innerHTML=STAGES.map(q=>`<label class="tick"><input type="checkbox" data-st="${q.k}" ${picked.has(q.k)?'checked':''}>${icon(q,16)}${q.name}<em>${pins?pins.count(q.k):''}</em></label>`).join(''); }
+function setLayer(k,on){
+  if(k==='dots'){ state.dots=on; document.body.classList.toggle('dots',on); render(); }
+  else if(k==='heat') setView(on?'heat':'dots',true,on?state.dots:true);
+  else if(LAYER[k]){ if(!on) setView('dots'); else{ if(!(k==='value'&&VALUE.includes(val.m))) val.m=LAYER[k]; setView('land',true,state.view==='dots'?false:state.dots); } }
+  else if(k==='names'){ labelsOn=on; try{ localStorage.setItem('labels',on?'on':'off'); }catch(e){} if(on&&map.getZoom()<14) map.setZoom(14); else inView(); }
+  else if(k==='lots'){ linesOn=on; if(flat) flat.lines(on); if(on&&map.getZoom()<LOT_ZOOM) map.setZoom(17); }
+  else if(k==='photo') setAerial(on);
+  else extra(k,on).catch(()=>extras.delete(k)).then(layerTicks);
+  layerTicks(); syncURL(); }
+const btns = L.control({position:'topright'});
+btns.onAdd = ()=>{
+  const d=L.DomUtil.create('div','layers'); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+  d.innerHTML='<div class="two"><button type="button" id="layersBtn" aria-expanded="false">Layers</button><button type="button" data-guide>Guide</button></div><div class="box" hidden>'+layerRows(layerOn).replace(/(data-l="projects"[^]*?<\/label>)/,'$1<div class="stages" hidden></div>')+'</div>'; layerBox=d.lastChild; const b=d.querySelector('#layersBtn');
+  b.addEventListener('click',()=>{ layerBox.hidden=!layerBox.hidden; b.setAttribute('aria-expanded',!layerBox.hidden); });
+  document.addEventListener('pointerdown',e=>{ if(!d.contains(e.target)){ layerBox.hidden=true; b.setAttribute('aria-expanded',false); } });
+  layerBox.addEventListener('change',e=>{ const c=e.target; if(c.dataset.l) setLayer(c.dataset.l,c.checked); if(c.dataset.st){ picked[c.checked?'add':'delete'](c.dataset.st); if(pins) pins.sift(); syncURL(); } });
+  // these need the graphics card
+  ground.then(()=>{ if(flat) return; document.getElementById('viewLand').hidden=true; ['value','potential','walk','whatif','transit','lots','trees'].forEach(k=>{ layerBox.querySelector(`[data-l="${k}"]`).parentNode.hidden=true; }); });
+  layerTicks(); extras.forEach(k=>extra(k,true).catch(()=>{})); return d;
+};
+if(!window.__embed) btns.addTo(map);
+
+/* ---------- select a lot: tap the ground when zoomed in, or arrive with ?lot=lat,lng ---------- */
+const LOT_ZOOM=16; let lotShape=null, lotTurn=0, lotKey='';
+map.createPane('lot').style.zIndex=395;
+async function selectLot(la, ln, address){
+  const me=++lotTurn, [m,A]=await Promise.all([import('/lib/lots.js?v=1b371c50'),landCode()]), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
+  clearLot(); if(!lot) return;
+  const shape=r=>{ if(lotShape) map.removeLayer(lotShape); lotShape=L.polygon(r.map(q=>q.map(([x,y])=>[y,x])),{pane:'lot',color:'#232320',weight:2.6,fillColor:'#FAD980',fillOpacity:.45,interactive:false}).addTo(map); };
+  shape(lot.rings); lotKey=lot.lat.toFixed(6)+','+lot.lng.toFixed(6);
+  const here=()=>features.filter(f=>f.properties.group!=='city').filter(f=>{ const [x,y]=f.geometry.coordinates; return Math.hypot((x-lot.lng)*280600,(y-lot.lat)*364600)<Math.max(60,Math.sqrt(lot.sqft||4000)*.62); });
+  const html=f=>{ const cell=(k,v)=>v?'<tr><td>'+k+'</td><td>'+v+'</td></tr>':'', usd=v=>v?'$'+v.toLocaleString('en-US'):'', q='at='+lot.lat.toFixed(5)+','+lot.lng.toFixed(5)+(lot.address?'&label='+encodeURIComponent(lot.address):''), seen=new Set(), list=f?here().sort((a,b)=>dayOf(a.properties)<dayOf(b.properties)?1:-1).filter(x=>{ const k=x.properties.case; return !seen.has(k)&&seen.add(k); }).slice(0,4):[];
+    return '<div class="pop"><div class="addr" style="margin-top:0">'+esc(lot.address||'No street address')+'</div><div class="summary">'+(f?esc(f.use||''):'Looking up the city’s record…')+'</div><table>'+cell('Lot size',m.size(lot.sqft))+(f?cell('Zoning',esc(f.zoning))+cell('Land, assessed',usd(f.land))+cell('Building, assessed',usd(f.building)):'')+(lot.sold?cell('Last sale',usd(lot.sold.price)+', '+new Date(Math.floor(lot.sold.on/100),lot.sold.on%100-1,15).toLocaleDateString('en-US',{month:'short',year:'numeric'})):'')+cell('Parcel number',esc(lot.id))+'</table>'
+      +(f&&f.plain?'<div class="term">'+esc(f.plain)+'</div>':'')+(f&&f.failed?'<div class="summary">The city’s records aren’t answering. Try again in a minute.</div>':'')
+      +(list.length?'<div class="summary">Filed here: '+list.map(x=>{ const p=x.properties; return p.group==='permit'?esc(projectTitle(p)):'<a href="?case='+encodeURIComponent(p.case)+'">'+esc(p.case)+'</a>'; }).join(', ')+'</div>':'')
+      +A.indexes(lot,state.view==='land'?A.val.m:'')+'<div class="acts"><button type="button" class="act" data-zone>What the zoning allows</button><a href="/report?'+q+'">Report for this mile</a></div></div>'; };
+  const pop=lotPopup=L.popup({...POPUP}).setLatLng([Math.max(...lot.rings[0].map(p=>p[1])),lot.lng]).setContent(html(null)).openOn(map);
+  pop.on('remove',()=>{ if(lotPopup===pop) clearLot(); });
+  pop.getElement()&&pop.getElement().addEventListener('toggle',()=>pop._adjustPan(),true);
+  const f=await m.lotFacts(lot); f.plain=await import('/lib/zoning.js?v=1b371c50').then(z=>z.zoneLine(f.zoning)).catch(()=>''); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
+  pop.getElement()?.addEventListener('click',e=>{ if(!e.target.closest('[data-zone]')) return; if(lotShape) lotShape.setStyle({fill:false}); const at='at='+lot.lat.toFixed(5)+','+lot.lng.toFixed(5)+(lot.address?'&label='+encodeURIComponent(lot.address):'');
+    A.zoneView({L,map,lot,popup:pop,links:'<div class="acts"><a href="/build?'+at+'">The full lot study</a></div>'}); });
+}
+let lotPopup=null;
+function clearLot(){ lotPopup=null; lotKey=''; if(lotShape){ map.removeLayer(lotShape); lotShape=null; } }
+if(!window.__embed){
+  map.on('click',e=>{ if(state.view==='heat'&&map.getZoom()<LOT_ZOOM||map.getZoom()<LOT_ZOOM) return; selectLot(e.latlng.lat,e.latlng.lng); });
+  const at=(urlq.get('lot')||'').split(',').map(Number); if(at.length===2&&at.every(isFinite)&&at[0]){ if(!hasView) map.setView(at,18,{animate:false}); selectLot(at[0],at[1]); }
+}
+
+/* ---------- focus on one neighborhood, council district or township ---------- */
+let areaLayer=null;
+function loadAreas(){
+  if(window.__embed && !urlq.get('area')) return;
+  fetch('data/places.json').then(r=>r.json()).then(list=>{
+    const sel=document.getElementById('area'), groups={};
+    list.forEach((a,i)=>{
+      if(!groups[a.g]){ groups[a.g]=document.createElement('optgroup'); groups[a.g].label=a.g; sel.appendChild(groups[a.g]); }
+      groups[a.g].appendChild(new Option(a.n,i));
+    });
+    sel.addEventListener('change',()=>{ setArea(sel.value===''?null:list[sel.value]); showMap(); });
+    const i=list.findIndex(a=>a.n===urlq.get('area'));
+    if(i>=0){ sel.value=i; setArea(list[i], !hasView); }
+  }).catch(()=>{ document.getElementById('area').hidden=true; });
+}
+function setArea(a, zoom=true){
+  if(areaLayer){ map.removeLayer(areaLayer); areaLayer=null; }
+  if(!a){ state.area=null; if(zoom) map.setView([39.7838,-86.1520],11); render(); return; }
+  let s=90,n=-90,w=180,e=-180;
+  a.r.forEach(r=>r.forEach(([y,x])=>{ if(y<s)s=y; if(y>n)n=y; if(x<w)w=x; if(x>e)e=x; }));
+  const inside=(x,y)=>{
+    let c=false;
+    a.r.forEach(r=>{ for(let i=0,j=r.length-1;i<r.length;j=i++) if((r[i][0]>y)!==(r[j][0]>y) && x<(r[j][1]-r[i][1])*(y-r[i][0])/(r[j][0]-r[i][0])+r[i][1]) c=!c; });
+    return c;
+  };
+  state.area=new Set(); state.area.name=a.n;
+  features.forEach(f=>{ const [x,y]=f.geometry.coordinates; if(x>=w&&x<=e&&y>=s&&y<=n&&inside(x,y)) state.area.add(f.properties); });
+  areaLayer=L.layerGroup([
+    L.polygon([[[38,-88],[38,-84],[42,-84],[42,-88]],...a.r],{stroke:false,fillColor:'#FBFBF8',fillOpacity:.62,interactive:false}),
+    L.polygon(a.r,{color:'#232320',weight:2,fill:false,interactive:false})]).addTo(map);
+  areaLayer.eachLayer(l=>l.bringToBack());
+  if(zoom) map.fitBounds([[s,w],[n,e]],{padding:[18,18],animate:false});
+  render();
+}
+
+/* ---------- find an address or a case ---------- */
+async function findAddress(q){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),7000);
+  try{
+    const j=await (await fetch('https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer/findAddressCandidates'
+      +'?outSR=4326&maxLocations=6&outFields=Addr_type,StAddr&f=json&SingleLine='+encodeURIComponent(q),{signal:ctl.signal})).json();
+    const ok=(j.candidates||[]).filter(c=>c.score>=85).sort((a,b)=>b.score-a.score)[0];
+    return ok ? {lat:+ok.location.y, lng:+ok.location.x, label:nice(ok.attributes.StAddr||String(ok.address).split(',')[0])} : null;
+  }finally{ clearTimeout(t); }
+}
+document.getElementById('find').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const q=document.getElementById('findq').value.trim(), say=document.getElementById('findsay');
+  if(!q) return;
+  say.textContent='';
+  if(/^\d{4}-[a-z0-9]{1,4}-\d+[a-z]?$/i.test(q)){
+    if(focusCase(q)) showMap(); else say.textContent='No case with that number is on the map.';
+    return;
+  }
+  say.textContent='Looking…';
+  try{
+    const hit=await findAddress(q);
+    if(!hit){ say.textContent='Couldn’t find that address in Marion County. Try the street number and name.'; return; }
+    say.textContent=''; showMap(); showAt(hit.lat,hit.lng,hit.label).openPopup(); syncURL();
+  }catch(err){ say.textContent='The city’s address lookup isn’t answering. Try again in a minute.'; }
+});
+
+/* ---------- the guide: questions to start from, and a plain note for each layer (lib/guide.js) ---------- */
+const tour=window.__embed?null:guide({host:document.getElementById('map'),at:{left:'10px',top:'10px'},first:!location.search&&!hasView,
+  done:k=>{ if(k==='x'&&window.matchMedia('(max-width:760px)').matches){ document.body.classList.remove('map-big'); document.getElementById('landIf').scrollIntoView({block:'center'}); } },
+  act:async(k,q)=>{
+    if(k==='address'){ const hit=await findAddress(q); if(!hit) return {wrong:'Couldn’t find that address in Marion County. Try the street number and name.'}; if(state.view!=='dots'||!state.dots) setView('dots'); showMap(); showAt(hit.lat,hit.lng,hit.label); syncURL(); return {note:'near'}; }
+    map.closePopup(); spot.clearLayers(); showAt.q=''; showMap(); if(k!=='projects'&&k!=='never'&&extras.has('projects')) await extra('projects',false); if(k==='projects'||k==='never'){ setView('dots',true,false); picked.clear(); STAGES.forEach(s=>{ if(!!s.hide===(k==='never')) picked.add(s.k); }); await extra('projects',true); if(pins) pins.sift(); map.setView([39.7690,-86.1580],14,{animate:false}); layerTicks(); return; }
+    map.setView([39.7838,-86.1520],11,{animate:false}); if(k==='heat') setView('heat'); else{ val.m=k; val.by='lot'; setView('land'); } layerTicks(); }});
+
+map.on('popupopen',()=>tour&&tour.hide());
+
+/* ---------- the address bar always holds the view, and Share copies it ---------- */
+let openCase = urlq.get('case') || '';
+function viewURL(){
+  const u=new URL(location.origin+location.pathname), set=(k,v)=>{ if(v) u.searchParams.set(k,v); };
+  if(state.week) set('week',urlq.get('week'));
+  if(showAt.q) new URLSearchParams(showAt.q).forEach((v,k)=>set(k,v));
+  set('case',openCase); set('lot',lotKey);
+  const cats=CATS.map(c=>c.k).filter(k=>state.cats.has(k)).join(','), usual=CATS.filter(c=>c.on).map(c=>c.k).join(',');
+  if(cats!==usual) u.searchParams.set('show',cats);
+  set('view',state.view!=='dots'&&state.view); if(state.view==='land'&&land2d){ u.searchParams.set('value',land2d.token()); if(land2d.val.m==='x'&&land2d.val.if) u.searchParams.set('if',land2d.val.if); } set('with',[...extras].join(',')); if(extras.has('projects')&&picked.has('never')) set('never',picked.size===1?'only':'1'); if(state.dots!==(state.view==='dots')) set('dots',state.dots?'1':'0'); set('base',state.aerial&&'aerial'); set('area',state.area&&state.area.name);
+  const off=[...document.querySelectorAll('#typeFilters label, #permitFilters label')].filter(l=>!l.querySelector('input').checked).map(l=>l.children[1].textContent);
+  set('hide',off.join('|')); set('city',[...state.cityTypes].join('|'));
+  set('board',state.board); set('to',state.yearTo); set('q',state.q);
+  if(state.yearFrom!=='12m' && !state.week) u.searchParams.set('from',state.yearFrom||'all');
+  const c=map.getCenter();
+  u.hash='map='+(+map.getZoom().toFixed(2))+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5);
+  return u.href.replace(/%2C/g,',');
+}
+const land3d=()=>{ const usual=CATS.filter(c=>c.on).map(c=>c.k).join(), city=CITY_TYPES.filter(c=>state.cityTypes.has(c.type)).map(c=>c.k), cats=CATS.map(c=>c.k).filter(k=>state.cats.has(k)).concat(city).join();
+  return (state.view==='land'&&land2d?'&value='+land2d.token()+(val.m==='x'&&val.if?'&if='+val.if:''):'')+'&on='+[...['projects','trees'].filter(k=>extras.has(k)),state.dots&&'dots',state.view==='heat'&&'heat',state.aerial&&'photo'].filter(Boolean).join()+(cats!==usual?'&show='+cats:'')+(state.yearFrom?'':'&from=all')+(extras.has('projects')&&picked.has('never')?'&never='+(picked.size===1?'only':'1'):''); };
+function link3d(){
+  // the 3D page opens on the same spot with the same land data; its zoom numbers run one lower
+  const c=map.getCenter(), z=map.getZoom(), near=z>=13;
+  const to=document.getElementById('view3d'); if(to) to.href='/3d#map='+(near?Math.min(18.5,z-1):Math.max(9.6,z-1)).toFixed(2)+'/'+c.lat.toFixed(5)+'/'+c.lng.toFixed(5)+(near?'/-24/56':'/0/45')+land3d();
+}
+function syncURL(){
+  if(!ready || window.__embed) return;
+  link3d();
+  clearTimeout(syncURL.t);
+  syncURL.t=setTimeout(()=>{ try{ history.replaceState(null,'',viewURL()); }catch(e){} },250);
+}
+map.on('moveend',()=>{ clearTimeout(inView.t); inView.t=setTimeout(inView,60); syncURL(); });
+map.on('popupopen',e=>{ const p=e.popup._source&&e.popup._source.feature; openCase=p&&p.group!=='permit'&&p.case||''; syncURL(); });
+map.on('popupclose',()=>{ openCase=''; syncURL(); });
+document.getElementById('share').addEventListener('click',async()=>{
+  const url=viewURL(), say=document.getElementById('sharesay');
+  try{ history.replaceState(null,'',url); }catch(e){}
+  if(!HOVERS && navigator.share){ try{ await navigator.share({title:'IndyIMBY development map',url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); say.textContent='Link copied. It opens this exact view.'; }
+  catch(e){ say.textContent='Copy the link from the address bar. It opens this exact view.'; }
+  setTimeout(()=>{ say.textContent=''; },6000);
+});
+if(urlq.get('base')==='aerial' && !window.__embed) setAerial(true);
+['find','share'].forEach(id=>document.getElementById(id).addEventListener('click',e=>e.stopPropagation()));
+
+/* ---------- mobile: reciprocal map/panel expansion ---------- */
+(function(){
+  if(window.__embed) return;
+  const mq=window.matchMedia('(max-width:760px)');
+  const panel=document.getElementById('panel'), mapEl=document.getElementById('map');
+  if(!panel||!mapEl) return;
+  let t;
+  function settle(){clearTimeout(t);t=setTimeout(()=>{try{map.invalidateSize()}catch(e){}},320)}
+  function panelBig(){
+    if(!mq.matches) return;
+    if(document.body.classList.contains('panel-big')) return;
+    document.body.classList.remove('map-big');
+    document.body.classList.add('panel-big'); settle();
+  }
+  function mapBig(){
+    if(!mq.matches) return;
+    if(document.body.classList.contains('map-big')) return;
+    document.body.classList.remove('panel-big');
+    document.body.classList.add('map-big'); settle();
+  }
+  function panelDefault(){
+    if(!mq.matches) return;
+    if(!document.body.classList.contains('panel-big')) return;
+    document.body.classList.remove('panel-big'); settle();
+  }
+  /* panel grows on click/focus (after the tap resolves — no mid-tap layout shift) */
+  panel.addEventListener('click',panelBig);
+  panel.addEventListener('focusin',panelBig);
+  /* bottom-sheet gestures: swipe up anywhere on the panel to expand,
+     swipe down from the top of its scroll to tuck it back */
+  let sy=null, st=0;
+  panel.addEventListener('touchstart',e=>{sy=e.touches[0].clientY; st=panel.scrollTop;},{passive:true});
+  panel.addEventListener('touchmove',e=>{
+    if(sy===null||!mq.matches) return;
+    const dy=e.touches[0].clientY-sy;
+    if(dy<-12) panelBig();
+    else if(dy>18 && st<=0) panelDefault();
+  },{passive:true});
+  panel.addEventListener('touchend',()=>{sy=null},{passive:true});
+  /* scrolling the panel implies using it */
+  panel.addEventListener('scroll',panelBig,{passive:true});
+  /* grabber tap toggles */
+  const grab=document.getElementById('grab');
+  if(grab) grab.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(document.body.classList.contains('panel-big')) panelDefault(); else panelBig();
+  });
+  /* map grows on touch (it's the top element — nothing above it moves) */
+  ['touchstart','mousedown'].forEach(ev=>mapEl.addEventListener(ev,mapBig,{passive:true}));
+})();
+</script>
+<script>
+(function(){
+  if(window.self!==window.top){document.documentElement.classList.add('embedded');return;}
+  var tb=document.getElementById('topbar'),btn=document.getElementById('tbBtn');
+  if(!tb||!btn)return;
+  function set(open){
+    tb.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open);
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.style.overflow=open?'hidden':'';
+  }
+  btn.addEventListener('click',function(){set(!tb.classList.contains('open'))});
+  tb.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
+</body>
+</html>

@@ -22,8 +22,9 @@ extracts each petition, geocodes it, and republishes the map.
    Petitions that fail to geocode land in `data/unmatched.json` for manual
    review — nothing is silently dropped.
 4. **Publish** — everything is written to `docs/data/filings.geojson`, which
-   GitHub Pages serves alongside `docs/index.html`, a Leaflet map with filters
-   for filing type, board, year, and free-text search.
+   GitHub Pages serves alongside `docs/index.html`, the map (flat or in 3D).
+   `docs/classic.html` is a simple 2D version for devices that can't draw it, and
+   the weekly email's map picture is taken from it.
 5. **Automate** — `.github/workflows/update.yml` runs the whole thing every
    Monday at 6 AM Eastern and commits the result. 
 

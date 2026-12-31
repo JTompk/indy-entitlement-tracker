@@ -25,11 +25,12 @@ Env for --push:
 
 import argparse
 import html as htmlmod
+import http.server
 import json
 import os
-import subprocess
+import re
 import sys
-import time
+import threading
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -194,21 +195,48 @@ def render_schematic(upcoming, cats, out_path, px=552, scale=2):
     im.save(out_path, optimize=True)
 
 
+class DocsHandler(http.server.SimpleHTTPRequestHandler):
+    """docs/ as GitHub Pages serves it. The streets and lots are single big files the map
+    reads a piece at a time, and Python's own file server can't send a piece."""
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=str(ROOT / "docs"), **k)
+
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        want = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+        path = Path(self.translate_path(self.path))
+        if not want or not path.is_file():
+            return super().do_GET()
+        size, first = path.stat().st_size, int(want[1])
+        last = min(int(want[2] or size - 1), size - 1)
+        if first > last:
+            return self.send_error(416)
+        with path.open("rb") as f:
+            f.seek(first)
+            body = f.read(last - first + 1)
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(str(path)))
+        self.send_header("Content-Range", f"bytes {first}-{last}/{size}")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
 def screenshot_map(today, out_path, lookahead):
-    """Screenshot the live docket map (served from docs/ locally so the
-    data is this run's, basemap fetched from map.indyimby.com)."""
+    """Screenshot the docket on the simple 2D map (served from docs/ locally so the
+    data is this run's). It needs no graphics card, which the main map does."""
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
         print("[email] playwright not installed — skipping screenshot")
         return False
-    port = 8765
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port),
-                            "--directory", str(ROOT / "docs"), "--bind", "127.0.0.1"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), DocsHandler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
-        time.sleep(1.5)
-        url = f"http://127.0.0.1:{port}/index.html?week={today}&embed=1"
+        url = f"http://127.0.0.1:{srv.server_port}/classic.html?week={today}&embed=1"
         with sync_playwright() as p:
             b = p.chromium.launch()
             pg = b.new_page(viewport={"width": 1104, "height": 640}, device_scale_factor=2)
@@ -226,7 +254,7 @@ def screenshot_map(today, out_path, lookahead):
         print(f"[email] screenshot failed: {e}")
         return False
     finally:
-        srv.terminate()
+        srv.shutdown()
 
 
 # --------------------------------------------------------------- html --
