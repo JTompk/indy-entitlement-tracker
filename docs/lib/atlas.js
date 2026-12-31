@@ -22,6 +22,10 @@ export const ST=Object.fromEntries(STAGES.map(s=>[s.k,s]));
 export const icon=(s,px=24)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.4" fill="${s.c}"/>${s.d}</svg>`;
 export const LINES={red:{name:'Red Line',c:'#C8102E'},purple:{name:'Purple Line',c:'#7A3FA0'},blue:{name:'Blue Line',c:'#1666B0'}};
 
+// the one list of layers, in the order both maps show it
+export const LAYERS=[['projects','Major projects'],['dots','Filings and permits'],['names','Names of filings'],['heat','Heat map of filings'],['value','Property value'],['potential','Development potential'],['walk','15-minute city'],['whatif','What if: change the zoning'],['transit','Rapid transit'],['lots','Lot lines'],['trees','Trees'],['photo','Aerial photo']];
+export const layerRows=on=>LAYERS.map(([k,n])=>`<label class="tick"><input type="checkbox" data-l="${k}" ${on(k)?'checked':''}>${n}${k==='transit'?'<span class="key">'+Object.values(LINES).map(l=>`<i style="background:${l.c}"></i>`).join('')+'</span>':''}</label>`).join('');
+
 /* ---------- the layers ---------- */
 export const RAMP=['#E3EFD9','#B4DABD','#70BDAF','#3292A0','#1F6488','#1D3766'], WARM=['#FBEDCB','#F6CF86','#EDA457','#D97538','#B04A26','#74291A'], PLUM=['#F0E8F3','#D8C1E0','#B991C9','#9462AF','#6D3B8D','#451E61'];
 export const short=v=>'$'+(v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1000?Math.round(v/1000)+'K':v), per=v=>'$'+(v<10?v.toFixed(2):n0(Math.round(v)));

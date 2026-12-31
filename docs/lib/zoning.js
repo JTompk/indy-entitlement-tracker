@@ -1,6 +1,7 @@
 /* What the zoning allows on one lot: the shape a building has to fit inside, and the uses.
    The math and the standards are the Build page's own (lot-yield.js, data/dimensional.json, data/use_matrix.json).
-   This file gathers the lot's surroundings from the city and sorts the answer for the 3D map.                    */
+   This file gathers the lot's surroundings from the city and puts the answer in words, for both maps.                          */
+import {esc, n0} from './atlas.js?v=d7e5277e';
 const SVC='https://gis.indy.gov/server/rest/services/MapIndy/Zoning/MapServer/', FIELDS='PARCEL_C,STNUMBER,FULL_STNAME,ESTSQFT,PROPERTY_SUB_CLASS_DESCRIPTION';
 const J=f=>fetch(location.origin+'/data/'+f).then(r=>r.json());
 let ready=null, M=null, D=null, LY=null;
@@ -44,3 +45,16 @@ export async function zoningAt(lng,lat,street){
   out.fits=LY.menu(lot,raw,ctx,D,M.uses,u=>classify(raw,u)==='P',opts).filter(m=>m.s.parked.gfa>1&&m.s.parked.units!==0).map(({use,s})=>({id:use.id,label:use.label,homes:s.parked.units,word:s.unitWord,sf:s.parked.gfa,floors:s.floors.n,stalls:s.parking.exempt?0:s.parking.unknown?null:s.parked.stalls,slabs:slabs(s),group:use.group}));
   return out;
 }
+
+export const district=z=>String(z||'').trim().replace(/^D(?=[APS\d])/,'D-').replace(/^C(?=[S\d])/,'C-').replace(/^(I|MU|SU|HD|CBD|PK|UQ|SZ)(?=\d)/,'$1-');
+// the panel beside the blue shape; x is {label, z: the answer above, fit: which use is drawn, or -1}
+export function zoneHTML(x,links){ const z=x.z, name=esc(x.label||'This lot'); if(!z) return `<div class="d"><h2>${name}</h2><p>${x.failed?'The city’s zoning map isn’t answering. Try again in a minute.':'Reading the lot, its neighbors and the zoning…'}</p></div>`;
+    if(z.none) return `<div class="d"><h2>${name}</h2><p>There’s no lot at this spot. It may be street or river. Click inside a lot and try again.</p></div>`;
+    const cap=z.feet&&!z.open, f=z.floors, pct=z.area&&Math.round(z.ground/z.area*100), n=v=>v===2.5?'2½':v, groups=l=>{ const g={}; l.forEach(u=>(g[u.group]=g[u.group]||[]).push(u.label)); return '<dl>'+Object.entries(g).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v.map(esc).join(', ')}</dd>`).join('')+'</dl>'; }, fold=(t,l)=>l.length?`<details><summary>${t} (${l.length})</summary>${groups(l)}</details>`:'';
+    return `<div class="d"><div class="st"><i style="width:16px;height:16px;background:#2378C3;opacity:.75"></i>What the zoning allows</div><h2>${name}</h2><div class="where">Zoned ${esc(district(z.district))}${z.name?', '+esc(z.name):''}</div>`
+      +(z.special?`<p class="now">${esc(z.special.replace(/ — /g,': ').replace(/\.$/,''))}.</p><p class="soft">Districts like this follow their own approved plan, so there’s no standard shape to draw.</p>`
+      :`<p class="now">${cap?`A new building can be up to <b>${Math.round(z.feet)} feet</b> tall, about ${n(f.max)} ${f.max===1?'floor':'floors'}`:`There’s <b>no height limit</b> in feet. The shape is drawn at ${Math.round(z.feet)} feet`}, and can cover up to <b>${pct}%</b> of the lot.</p><p class="soft">The blue shape on the map is the space a new building has to stay inside.${z.historic?' This is a historic district, so the city’s preservation commission also has to approve new buildings and can set its own limits.':''}</p>
+        ${z.fits.length?`<h3>See what fits</h3><ul class="fits"><li><button type="button" data-fit="-1" aria-pressed="${x.fit<0}">Just the limits</button></li>${z.fits.map((m,i)=>`<li><button type="button" data-fit="${i}" aria-pressed="${x.fit===i}">${esc(m.label)}<span>${m.homes!=null?n0(m.homes)+' '+(m.homes===1?m.word.replace(/s$/,''):m.word)+', ':n0(Math.round(m.sf/100)*100)+' sq ft, '}${n(m.floors)} ${m.floors===1?'floor':'floors'}${m.stalls?', '+n0(m.stalls)+' parking '+(m.stalls===1?'space':'spaces'):m.stalls===0?', no parking required':''}</span></button></li>`).join('')}</ul>`:''}`)
+      +(z.uses?`<h3>Uses allowed</h3>${z.uses.P.some(u=>u.group==='Housing')?'':'<p style="margin-top:6px">No kind of housing is allowed here by right.</p>'}${z.uses.P.length?groups(z.uses.P):'<p class="soft">None in the standard table.</p>'}${fold('Needs a public hearing first',z.uses.S)}${fold('Only in a building empty 5 years or more',z.uses.V)}${fold('Only beside a main use',z.uses.A)}${fold('Not allowed',z.uses.N)}`:'')
+      +(z.rules?`<details><summary>The rules behind the shape</summary><table style="margin-top:0">${z.rules.map(q=>`<tr><td>${esc(q.label)}</td><td>${esc(q.value)}</td></tr>`).join('')}</table>${z.flags.length?z.flags.map(t=>`<p class="soft" style="margin-top:8px">${esc(t)}</p>`).join(''):''}</details>`:'')
+      +links+`<p class="soft">A first look, not a zoning ruling. Rules are from the ordinance in effect since March 2, 2026. Homes average 800 square feet, and parking is laid out on the surface. Past variances, commitments, flood rules and downtown design review aren’t checked.</p></div>`; }
