@@ -564,7 +564,7 @@ $('layersBox').innerHTML=layerRows(k=>on[k]);
 const box4=k=>$('layersBox').querySelector(`[data-l="${k}"]`);
 const layering=o=>{ $('layersBox').hidden=!o; $('layersBtn').setAttribute('aria-expanded',o); document.body.classList.toggle('layering',o); };
 $('layersBtn').addEventListener('click',()=>{ const o=$('layersBox').hidden; if(o){ if(tour) tour.hide(); if(SMALL.matches) sheet(false); } layering(o); });
-document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#layers'))layering(false); });
+let shutAt=-1e4; document.addEventListener('pointerdown',e=>{ if(e.target.closest('#layers')||$('layersBox').hidden) return; shutAt=performance.now(); layering(false); });     // the tap that closes the menu does only that
 $('layersBox').addEventListener('change',e=>{ const k=e.target.dataset.l, yes=e.target.checked; if(LAYER[k]) landLayer(k,yes); else{ if(k==='transit') railSet=yes; if(k==='names') try{ localStorage.setItem('labels',yes?'on':'off'); }catch(x){} flip(k,yes); if(k==='heat'||k==='dots'){ asked(); legend(); } sync(); } });
 function landLayer(k,yes){ if(yes&&!(k==='value'&&VALUE.includes(val.m))) val.m=LAYER[k]; flip('value',yes); if(tab==='V'){ if(!yes) return pick('F'); options(); switches(); draw(); } legend(); sync(); }
 const ticks=()=>Object.entries(LAYER).forEach(([k,m])=>{ const c=box4(k); if(c) c.checked=on.value&&(k==='value'?VALUE.includes(val.m):val.m===m); });
@@ -667,7 +667,7 @@ async function lotPage(lng,lat,b,address,from){
 // an older city record often has no address: name the lot it sits on
 function openFiling(f){ show('filing',f); if(f.a||f.near) return; const me=hop; lotAt(...f.at).then(l=>{ if(!l) return; f.near='At '+(l.address||'parcel '+l.id); if(me===hop&&open&&open.x===f) $('one').querySelector('.where').textContent=f.near; }).catch(()=>{}); }
 if(map){
-  map.on('click',e=>{
+  map.on('click',e=>{ if(performance.now()-shutAt<700) return;
     const p=[e.point.x,e.point.y], b=[[p[0]-5,p[1]-5],[p[0]+5,p[1]+5]], hit=map.queryRenderedFeatures(b,{layers:['pins','dots','stops'].filter(id=>map.getLayer(id))})[0]; hop++;
     if(hit){ const i=hit.properties.i; return hit.layer.id==='pins'?show('project',P[i]):hit.layer.id==='dots'?openFiling(drawn[i]):show('station',T.stations[i]); }
     if(pinned&&map.queryRenderedFeatures(b,{layers:['here']}).length) return show('place',pinned);
