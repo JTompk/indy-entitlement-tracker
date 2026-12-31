@@ -25,7 +25,7 @@
 <style>
   :root{--ink:#232320;--paper:#FBFBF8;--accent:#FAD980;--accent-tint:#FDF2D7;--blue:#2378C3;--ink-soft:#6E6E68;--hairline:#E3E2DB;--tb:72px}
   *{box-sizing:border-box;margin:0}
-  html,body{height:100%}
+  html,body{height:100%;overflow:hidden}
   body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--paper);padding-top:var(--tb);-webkit-font-smoothing:antialiased}
   #map{position:absolute;inset:var(--tb) 0 0 384px;background:#E3E8E6}
   button{font-family:'Jost',sans-serif;font-size:14px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;min-height:38px;padding:0 13px;cursor:pointer}
@@ -38,7 +38,7 @@
   #side{position:absolute;z-index:6;inset:var(--tb) auto 0 0;width:384px;background:var(--paper);border-right:1px solid var(--ink);display:flex;flex-direction:column}
   #side a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
   #side a:hover{background:var(--accent)}
-  .top{padding:18px 20px 14px;border-bottom:1px solid var(--hairline)}
+  .top{padding:18px 20px 14px}.top.head{padding-bottom:0}.top.ctl{padding-top:0;border-bottom:1px solid var(--hairline)}.tabs{margin-bottom:0}
   .top .how{margin-left:auto;white-space:nowrap}
   .top h1{font-family:'Fraunces',Georgia,serif;font-size:23px;font-weight:500;letter-spacing:-.012em;line-height:1.15;display:flex;align-items:center;gap:9px;white-space:nowrap}
   .beta{font-family:'Jost',sans-serif;font-size:12px;font-weight:600;background:var(--accent);padding:2px 7px;letter-spacing:0}
@@ -56,7 +56,7 @@
   .keys .more{grid-column:1/-1;display:flex;gap:18px}.keys .more button{font-size:13.5px;font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
   .tick{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
   .say{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:6px}.say:empty{display:none}
-  .count{display:flex;align-items:center;gap:14px;padding:8px 20px;font-size:14px;border-bottom:1px solid var(--hairline)}
+  .count{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;align-items:center;gap:14px;padding:8px 20px;font-size:14px;border-bottom:1px solid var(--hairline)}
   .count>span{white-space:nowrap}.count b{font-weight:600;font-variant-numeric:tabular-nums}.count .tick{margin-left:auto;white-space:nowrap}.count select{width:auto;max-width:150px;height:30px;padding:0;border:0;background:none;font-size:14px;text-align:right}
   .scroll{flex:1;overflow:auto;overscroll-behavior:contain}
   .list{list-style:none;padding:0}
@@ -86,7 +86,7 @@
   :is(#bar,#nav) button,#legend,#layers>div{border-color:#C9C7BE;box-shadow:0 1px 5px rgba(35,35,32,.10)}#bar button[aria-pressed=true]{border-color:var(--ink)}
   #bar{position:absolute;z-index:5;top:calc(var(--tb) + 14px);right:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
   #layers{position:relative}#layers>div{position:absolute;top:44px;right:0;width:246px;background:var(--paper);border:1px solid #C9C7BE;padding:8px 14px}
-  #layers .tick{padding:7px 0}#layers .tick+.tick{border-top:1px solid var(--hairline)}
+  #layers>div{max-height:calc(100vh - var(--tb) - 90px);max-height:calc(100dvh - var(--tb) - 90px);overflow:auto;overscroll-behavior:contain}#layers .tick{padding:7px 0}#layers .tick+.tick{border-top:1px solid var(--hairline)}
   #layers .key{display:flex;gap:4px;margin-left:auto}#layers .key i{width:14px;height:5px}
   #nav{position:absolute;z-index:5;right:14px;bottom:40px;display:flex;flex-direction:column}
   #nav button{width:40px;min-height:40px;padding:0;display:grid;place-items:center;margin-bottom:-1px}#nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#nav #home{margin-top:9px}#nav button[hidden]{display:none}
@@ -132,11 +132,11 @@
     #week{left:10px;right:10px;max-width:none;top:calc(var(--tb) + 58px)}
     #map{inset:var(--tb) 0 118px 0}
     #side{inset:auto 0 0 0;width:auto;height:118px;border:0;border-top:1px solid var(--ink)}
-    #side.half{height:56vh} body.half #map{bottom:56vh} body.half :is(#nav,#busy,#legend){display:none}
+    #side.half{height:64vh;height:64dvh} body.half #map{bottom:64vh;bottom:64dvh} body.half :is(#nav,#busy,#legend){display:none}
     #link{margin-right:96px}
     #grab{display:block;position:absolute;right:12px;top:14px;z-index:2;min-height:36px}
-    .top{padding:16px 16px 12px}.top h1{font-size:19.5px}.count,.foot,.bar,.list button{padding-left:16px;padding-right:16px}.d{padding:14px 16px 24px}
-    #side:not(.half) .top :is(.find,.say,.keys,.pair,fieldset,select){display:none}#side:not(.half) .top .how{display:none!important} #side:not(.half) .count{display:none}.beta{display:none}
+    .top{padding:16px 16px 12px}.top.ctl{padding-top:0}.foot{padding-top:7px;padding-bottom:8px}#layers .tick{padding:5px 0}#layers>div{padding:5px 14px;max-height:calc(100vh - var(--tb) - 180px);max-height:calc(100dvh - var(--tb) - 180px)}body.layering #legend{display:none!important}body.half #layers>div{max-height:calc(36vh - var(--tb) - 62px);max-height:calc(36dvh - var(--tb) - 62px)}.top h1{font-size:19.5px}.count,.foot,.bar,.list button{padding-left:16px;padding-right:16px}.d{padding:14px 16px 24px}
+    #side:not(.half) :is(.scroll,.foot){display:none}#side:not(.half) .top .how{display:none!important}.beta{display:none}
     input[type=search],select{font-size:16px}
     #legend{left:10px;bottom:128px;width:200px;padding:8px 11px;font-size:13px} #pop{width:100vw;height:100dvh;border:0} #pop header{padding-left:14px}
     #bar{left:auto;right:10px;top:calc(var(--tb) + 10px)} #nav{right:10px;bottom:158px} #busy{left:50%;bottom:130px}
@@ -172,9 +172,12 @@
 <aside id="side" aria-label="What’s on the map">
   <button type="button" id="grab" aria-expanded="false">Open list</button>
   <div class="view" id="vList" style="display:contents">
-    <div class="top">
+    <div class="top head">
       <h1>What’s being built in Indy</h1>
       <div class="tabs"><div role="tablist"><button type="button" role="tab" id="tabF" aria-selected="true">Filings</button><button type="button" role="tab" id="tabP" aria-selected="false">Projects</button><button type="button" role="tab" id="tabV" aria-selected="false">Land data</button></div><button type="button" class="how" id="howto" data-note="dots">How to read this</button></div>
+    </div>
+    <div class="scroll" id="scroll">
+      <div class="top ctl">
       <form class="find" id="find" role="search"><input type="search" id="q" placeholder="Search a project or address" aria-label="Search a project or address" enterkeyhint="search"><button aria-label="Search"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg></button></form>
       <div class="say" id="say" role="status"></div>
       <select id="stage" aria-label="Measure" hidden></select>
@@ -182,9 +185,10 @@
       <div class="pair" id="filingBar"><div class="seg" id="how2" role="group" aria-label="Show filings as"><button type="button" id="asDots">Dots</button><button type="button" id="asHeat">Heat map</button></div><select id="area" aria-label="Focus on an area"><option value="">All of Marion County</option></select></div>
       <fieldset id="ifs" hidden><legend>What if the city allowed…</legend><label class="tick"><input type="checkbox" value="1">No parking minimums</label><label class="tick"><input type="checkbox" value="2">Up to four homes on house lots</label><label class="tick"><input type="checkbox" value="4">Homes on commercial land</label><label class="tick"><input type="checkbox" value="8">Apartments near rapid transit</label></fieldset>
       <div class="keys" id="keys" role="group" aria-label="Click one to hide or show it"></div>
-    </div>
+      </div>
     <div class="count"><span id="count"></span><label class="tick"><input type="checkbox" id="inview">In view</label><select id="sort" aria-label="Sort by"></select><select id="since" aria-label="When"><option value="12m">Past 12 months</option><option value="all">All years</option></select></div>
-    <div class="scroll" id="scroll"><ul class="list" id="list"></ul></div>
+      <ul class="list" id="list"></ul>
+    </div>
     <div class="foot"><button type="button" id="csv">Download list</button><button type="button" id="share">Share this view</button><button type="button" id="about">About and sources</button></div>
   </div>
   <div class="view" id="vOne" style="display:contents" hidden>
@@ -217,12 +221,12 @@
 <script type="module">
 import * as maplibregl from '/lib/maplibre-gl.mjs';
 import {Protocol, layers, namedFlavor} from '/lib/map3d-deps.js';
-import {CityLayer} from '/lib/city3d.js?v=1b371c50';
-import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=1b371c50';
-import {CATS, CITY_TYPES, catOf, PERMIT_TYPES, colorFor, nice, projectTitle, permitReads, permitStages, lotLine, ACCELA, miles, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=1b371c50';
-import {guide, how, termFor} from '/lib/guide.js?v=1b371c50';
-import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=1b371c50';
-import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows, choose, usually} from '/lib/atlas.js?v=1b371c50';
+import {CityLayer} from '/lib/city3d.js?v=7906a49a';
+import {lotAt, lotFacts, size, under} from '/lib/lots.js?v=7906a49a';
+import {CATS, CITY_TYPES, catOf, PERMIT_TYPES, colorFor, nice, projectTitle, permitReads, permitStages, lotLine, ACCELA, miles, PLAIN, dayOf, distinct, TODAY, YEAR_AGO, loadFilings, loadCity, heatPoints, heatGrid, heatNear, heatPicture, heatReach, reachName, heatRamp} from '/lib/filings.js?v=7906a49a';
+import {guide, how, termFor} from '/lib/guide.js?v=7906a49a';
+import {zoningAt, zoneHTML, zoneLine} from '/lib/zoning.js?v=7906a49a';
+import {esc, n0, money, STAGES, ST, icon, LINES, VAL, NOW, val, homesIf, flipRule, about, shade, worth, paint, token, readToken, land, need, total, inRing, hexagons, areaOf, VSORT, lead, sub, homes, ruleTable, indexes, VALUE_NOTE, table, areaTable, ramp, measures, rgb, per, VALUE, LAYER, change, moved, kinds, GROUND, LAYERS, layerRows, choose, usually} from '/lib/atlas.js?v=7906a49a';
 maplibregl.setWorkerUrl(new URL('/lib/maplibre-gl-worker.mjs',location.href).href);
 const $=id=>document.getElementById(id), phone=matchMedia('(max-width:760px)').matches, home=location.origin;
 const protocol=new Protocol(); maplibregl.addProtocol('pmtiles',protocol.tile);
@@ -492,7 +496,7 @@ $('link').addEventListener('click',async()=>{ try{ await navigator.clipboard.wri
 const sheet=o=>{ $('side').classList.toggle('half',o); document.body.classList.toggle('half',o); if(map&&SMALL.matches) map.resize(); $('grab').textContent=o?'Show map':'Open list'; $('grab').setAttribute('aria-expanded',o); };
 $('grab').addEventListener('click',()=>sheet(!$('side').classList.contains('half')));
 
-function goTo(x,kind){ if(!map) return; stop(); if(kind==='hood') return map.fitBounds(x.box,{padding:SMALL.matches?20:70,maxZoom:15.4,pitch:map.getPitch(),bearing:map.getBearing(),duration:city.still?0:1700}); const big=kind==='project'&&SH[x.shape]&&SH[x.shape].build, tall=big?Math.max(...SH[x.shape].build.map(b=>b.h)):0;
+function goTo(x,kind){ if(!map) return; stop(); if(kind==='hood') return map.fitBounds(x.box,{padding:SMALL.matches?20:70,maxZoom:15.4,pitch:map.getPitch(),bearing:map.getBearing(),duration:city.still?0:1700}); const way=kind==='project'&&(SH[x.shape]||{}).way; if(way){ const xs=way.map(q=>q[0]), ys=way.map(q=>q[1]); return map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:SMALL.matches?24:80,maxZoom:14,pitch:three?40:0,bearing:map.getBearing(),duration:city.still?0:1900}); } const big=kind==='project'&&SH[x.shape]&&SH[x.shape].build, tall=big?Math.max(...SH[x.shape].build.map(b=>b.h)):0;
   map.flyTo({center:x.at,zoom:x.line?13.2:kind==='filing'&&!three?Math.max(15.4,map.getZoom()):Math.max(16.3,Math.min(map.getZoom(),17.2))-(tall>50?.2:0),pitch:three?Math.max(52,map.getPitch()):0,bearing:map.getBearing(),duration:city.still?0:1900}); }
 function stop(){ map&&map.stop(); }
 
@@ -558,8 +562,9 @@ const on={projects:false,dots:true,names:true,heat:false,value:false,transit:thr
 const linked=asLinked(); try{ on.names=localStorage.getItem('labels')!=='off'; }catch(e){}
 $('layersBox').innerHTML=layerRows(k=>on[k]);
 const box4=k=>$('layersBox').querySelector(`[data-l="${k}"]`);
-$('layersBtn').addEventListener('click',()=>{ const o=$('layersBox').hidden; $('layersBox').hidden=!o; $('layersBtn').setAttribute('aria-expanded',o); });
-document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#layers')){ $('layersBox').hidden=true; $('layersBtn').setAttribute('aria-expanded',false); } });
+const layering=o=>{ $('layersBox').hidden=!o; $('layersBtn').setAttribute('aria-expanded',o); document.body.classList.toggle('layering',o); };
+$('layersBtn').addEventListener('click',()=>{ const o=$('layersBox').hidden; if(o){ if(tour) tour.hide(); if(SMALL.matches) sheet(false); } layering(o); });
+document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#layers'))layering(false); });
 $('layersBox').addEventListener('change',e=>{ const k=e.target.dataset.l, yes=e.target.checked; if(LAYER[k]) landLayer(k,yes); else{ if(k==='transit') railSet=yes; if(k==='names') try{ localStorage.setItem('labels',yes?'on':'off'); }catch(x){} flip(k,yes); if(k==='heat'||k==='dots'){ asked(); legend(); } sync(); } });
 function landLayer(k,yes){ if(yes&&!(k==='value'&&VALUE.includes(val.m))) val.m=LAYER[k]; flip('value',yes); if(tab==='V'){ if(!yes) return pick('F'); options(); switches(); draw(); } legend(); sync(); }
 const ticks=()=>Object.entries(LAYER).forEach(([k,m])=>{ const c=box4(k); if(c) c.checked=on.value&&(k==='value'?VALUE.includes(val.m):val.m===m); });
@@ -600,6 +605,9 @@ if(map) Promise.all([loaded,main,J('transit.json').then(t=>{ T=t; }).catch(()=>{
   map.addLayer({id:'area-mask',type:'fill',source:'area',filter:['==',['get','m'],1],paint:{'fill-color':'#FBFBF8','fill-opacity':.62}},below); map.addLayer({id:'area-line',type:'line',source:'area',filter:['==',['get','m'],0],paint:{'line-color':'#232320','line-width':2}},below);
   map.addLayer({id:'site-fill',type:'fill',source:'sites',paint:{'fill-color':['get','c'],'fill-opacity':['case',['get','on'],.42,.26]}},below);
   map.addLayer({id:'site-line',type:'line',source:'sites',paint:{'line-color':['get','c'],'line-width':['case',['get','on'],3.4,1.8]}},below);
+  // a highway that was never built: a dashed line from afar, its lanes up close
+  map.addSource('ways',{type:'geojson',data:fc([])});
+  map.addLayer({id:'ways',type:'line',source:'ways',layout:{'line-join':'round'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],9,['case',['get','on'],3.4,2],14,['case',['get','on'],7,4.5]],'line-dasharray':[2.4,1],'line-offset':['interpolate',['linear'],['zoom'],9,['*',2.4,['get','o']],14,['*',6,['get','o']]],'line-opacity':['interpolate',['linear'],['zoom'],14.6,.95,15.6,0]}},below);
   map.addLayer({id:'lot-fill',type:'fill',source:'lot',paint:{'fill-color':'#FAD980','fill-opacity':.6}},below);
   map.addLayer({id:'lot-line',type:'line',source:'lot',paint:{'line-color':'#232320','line-width':2.6}},below);
   map.addLayer({id:'shell-fill',type:'fill',source:'shell',paint:{'fill-color':['get','c'],'fill-opacity':.38}},below); map.addLayer({id:'shell-line',type:'line',source:'shell',paint:{'line-color':['get','c'],'line-width':2}},below);
@@ -638,12 +646,13 @@ function refilter(){
   city.set('projects',forms(false),true); city.set('ghosts',forms(true),.72,false); city.solids.ghosts.pick=true;
   showProjects();
 }
-function showProjects(){ const yes=on.projects; ['pins','pin-ring','site-fill','site-line'].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',yes?'visible':'none')); ['projects','ghosts'].forEach(k=>{ if(city.solids[k]) city.solids[k].hide=!yes; }); city.paint(yes?(refilter.list||[]).filter(p=>p.k).map(p=>[p.k,pale(rgb(ST[p.stage].c),.34)]):[]); }
+function showProjects(){ const yes=on.projects; ['pins','pin-ring','site-fill','site-line','ways'].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',yes?'visible':'none')); ['projects','ghosts'].forEach(k=>{ if(city.solids[k]) city.solids[k].hide=!yes; }); city.paint(yes?(refilter.list||[]).filter(p=>p.k).map(p=>[p.k,pale(rgb(ST[p.stage].c),.34)]):[]); }
 const ringOf=({lng,lat,r})=>Array.from({length:65},(_,i)=>{ const a=i/32*Math.PI; return [lng+Math.cos(a)*r/69.172/Math.cos(39.78*Math.PI/180),lat+Math.sin(a)*r/69]; });
 function mark(){                                  // sites, pins and the outlined lot, with the open one brought forward
   if(!map||!map.getSource('projects')) return; const list=refilter.list||P, cur=open&&open.kind==='project'?open.x:null;
   map.getSource('projects').setData(fc(list.map(p=>box('Point',p.at,{i:p.i,n:p.name,s:p.stage,on:p===cur,w:(p===cur?1e5:0)+(p.stage==='never'?120:0)+(p.cost||0)+(p.homes||0)/5,z:(p.cost||0)>390?1.12:(p.cost||0)>70||p.homes>250?.92:.76}))));
   map.getSource('sites').setData(fc(list.flatMap(p=>((SH[p.shape]||{}).site||[]).map(r=>box('Polygon',r.map(q=>[...q,q[0]]),{i:p.i,c:ST[p.stage].c,on:p===cur})))));
+  const ways=list.filter(p=>(SH[p.shape]||{}).way); map.getSource('ways').setData(fc(ways.map(p=>box('LineString',SH[p.shape].way,{i:p.i,c:ST[p.stage].c,on:p===cur,o:ways.length>1?(p.id==='i-165'?-1:1):0}))));
   const zn=open&&open.kind==='zone'?open.x:null, l=open&&open.kind==='lot'?open.x:null, r=zn?zn.z&&zn.z.rings:l&&(l.facts&&l.facts.rings||l.rings); envelope(zn);
   const hd=open&&open.kind==='hood'?open.x.rings:open&&open.kind==='area'?[open.x.ring]:open&&open.kind==='spot'?[ringOf(open.x)]:open&&open.kind==='place'?[ringOf({...open.x,r:1})]:pinned?[ringOf({...pinned,r:1})]:[]; const o2=open&&(open.kind==='filing'||open.kind==='place')?open:null; map.getSource('here').setData(fc([...(pinned?[box('Point',pinned.at,{own:true})]:[]),...(o2?[box('Point',o2.x.at,{own:o2.kind==='place'})]:[])])); dotted(); map.getSource('hood').setData(fc(hd.map(q=>box('Polygon',[q])))); map.getSource('lot').setData(fc(r?[box('Polygon',r)]:[]));
   city.select(cur?(cur.k?0:16000000+cur.i):l&&l.b?l.b.id:open&&open.kind==='building'?open.x.id:0);
@@ -668,7 +677,7 @@ if(map){
     const g=city.pick(...p); if(g&&g.extra!=null) return g.extra>=100000?show('station',T.stations[g.extra-100000]):show('project',P[g.extra]);
     if(g&&extra.has(g.id)) return show('project',extra.get(g.id));
     if(g) return lotPage(g.lng,g.lat,g);
-    const s=map.getLayer('site-fill')&&map.queryRenderedFeatures(p,{layers:['site-fill']})[0]; if(s) return show('project',P[s.properties.i]);
+    const s=map.getLayer('site-fill')&&(map.queryRenderedFeatures(p,{layers:['site-fill']})[0]||map.getZoom()<15.4&&map.queryRenderedFeatures(b,{layers:['ways']})[0]); if(s) return show('project',P[s.properties.i]);
     if(EMBED||!three&&map.getZoom()<14.6){ if(open) back(); return; }        // from this far out a click isn't about one lot
     lotPage(e.lngLat.lng,e.lngLat.lat);
   });

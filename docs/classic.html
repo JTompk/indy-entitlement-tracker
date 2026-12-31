@@ -373,9 +373,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
-import {guide, how, termFor} from '/lib/guide.js?v=1b371c50';
-import {LAYERS, LAYER, VALUE, STAGES, ST, icon, layerRows, val, choose, usually} from '/lib/atlas.js?v=1b371c50';
-import {esc, rgb, CATS, CITY_TYPES, CAT, catOf, colorFor, PERMIT_TYPES, TT, PLAIN, nice, projectTitle, TODAY, YEAR_AGO, dayOf, distinct, HEAT_RAMP, heatPoints, heatGrid, heatNear, miles, loadFilings, heatReach, reachName as radiusName} from '/lib/filings.js?v=1b371c50';
+import {guide, how, termFor} from '/lib/guide.js?v=7906a49a';
+import {LAYERS, LAYER, VALUE, STAGES, ST, icon, layerRows, val, choose, usually} from '/lib/atlas.js?v=7906a49a';
+import {esc, rgb, CATS, CITY_TYPES, CAT, catOf, colorFor, PERMIT_TYPES, TT, PLAIN, nice, projectTitle, TODAY, YEAR_AGO, dayOf, distinct, HEAT_RAMP, heatPoints, heatGrid, heatNear, miles, loadFilings, heatReach, reachName as radiusName} from '/lib/filings.js?v=7906a49a';
 const AGENDA_TYPES = ["Tax incentive","DMD contract","MDC Resolution","Historic (IHPC)","Rezoning","Variance / Special Exception",
   "Plat / Subdivision","Development Plan","Modification","Commitment / Covenant","Approval / Appeal","Other"];
 const permitsByCase = {};
@@ -387,7 +387,7 @@ const map = window.map = L.map('map',{minZoom:9,maxZoom:20,zoomControl:false}).s
 const CREDIT='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> // <a href="https://protomaps.com">Protomaps</a> // Lots: IndyGIS';
 map.attributionControl.setPrefix(false).addAttribution(CREDIT); L.control.zoom({position:'bottomright'}).addTo(map);
 let flat=null, slow=null, aerialOn=false;
-const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js?v=1b371c50').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
+const ground = (document.createElement('canvas').getContext('webgl2') ? import('/lib/flat.js?v=7906a49a').then(m=>{ flat=m.flatLayer(L).addTo(map); }) : Promise.reject()).catch(()=>new Promise(done=>{
   const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/protomaps-leaflet@5.1.0/dist/protomaps-leaflet.js'; document.head.appendChild(sc);
   sc.onload=()=>{
     const url='https://map.indyimby.com/data/indy.pmtiles';
@@ -794,7 +794,7 @@ document.getElementById('viewHeat').addEventListener('click',()=>setView('heat')
 document.getElementById('viewLand').addEventListener('click',()=>setView('land'));
 /* Land data, rapid transit and major projects: the 3D map's layers. lib/atlas.js holds what both maps show. */
 let land2d=null, landUI=null, landAsk=null, pins=null; const extras=new Set((urlq.get('with')||'').split(',').filter(Boolean));
-const landCode=()=>landAsk||(landAsk=import('/lib/land2d.js?v=1b371c50').then(m=>land2d=m).catch(e=>{ landAsk=null; throw e; }));
+const landCode=()=>landAsk||(landAsk=import('/lib/land2d.js?v=7906a49a').then(m=>land2d=m).catch(e=>{ landAsk=null; throw e; }));
 async function showLand(){
   if(state.view!=='land'){ if(landUI) landUI.show(false); return; }
   try{ await landCode(); await ground; }catch(e){ console.warn(e); return; }
@@ -1022,7 +1022,7 @@ if(!window.__embed) btns.addTo(map);
 const LOT_ZOOM=16; let lotShape=null, lotTurn=0, lotKey='';
 map.createPane('lot').style.zIndex=395;
 async function selectLot(la, ln, address){
-  const me=++lotTurn, [m,A]=await Promise.all([import('/lib/lots.js?v=1b371c50'),landCode()]), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
+  const me=++lotTurn, [m,A]=await Promise.all([import('/lib/lots.js?v=7906a49a'),landCode()]), lot=await m.lotAt(ln,la,address); if(me!==lotTurn) return;
   clearLot(); if(!lot) return;
   const shape=r=>{ if(lotShape) map.removeLayer(lotShape); lotShape=L.polygon(r.map(q=>q.map(([x,y])=>[y,x])),{pane:'lot',color:'#232320',weight:2.6,fillColor:'#FAD980',fillOpacity:.45,interactive:false}).addTo(map); };
   shape(lot.rings); lotKey=lot.lat.toFixed(6)+','+lot.lng.toFixed(6);
@@ -1035,7 +1035,7 @@ async function selectLot(la, ln, address){
   const pop=lotPopup=L.popup({...POPUP}).setLatLng([Math.max(...lot.rings[0].map(p=>p[1])),lot.lng]).setContent(html(null)).openOn(map);
   pop.on('remove',()=>{ if(lotPopup===pop) clearLot(); });
   pop.getElement()&&pop.getElement().addEventListener('toggle',()=>pop._adjustPan(),true);
-  const f=await m.lotFacts(lot); f.plain=await import('/lib/zoning.js?v=1b371c50').then(z=>z.zoneLine(f.zoning)).catch(()=>''); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
+  const f=await m.lotFacts(lot); f.plain=await import('/lib/zoning.js?v=7906a49a').then(z=>z.zoneLine(f.zoning)).catch(()=>''); if(me!==lotTurn||lotPopup!==pop) return; if(f.rings) shape(f.rings); pop.setContent(html(f)); syncURL();
   pop.getElement()?.addEventListener('click',e=>{ if(!e.target.closest('[data-zone]')) return; if(lotShape) lotShape.setStyle({fill:false}); const at='at='+lot.lat.toFixed(5)+','+lot.lng.toFixed(5)+(lot.address?'&label='+encodeURIComponent(lot.address):'');
     A.zoneView({L,map,lot,popup:pop,links:'<div class="acts"><a href="/build?'+at+'">The full lot study</a></div>'}); });
 }

@@ -1,6 +1,6 @@
 /* Filings and permits, for both maps: the categories and their colors, a short plain name for each case, one entry per case,
    and the heat map's counting. The data comes from the weekly and daily scrapers.                                          */
-import {esc, rgb} from './atlas.js?v=1b371c50';
+import {esc, rgb} from './atlas.js?v=7906a49a';
 export {esc, rgb};
 // older records from the city's own map layers
 export const CITY_TYPES=[{k:'approvals',type:'Approvals (city)',name:'Approvals',color:'#E9695F'},{k:'legal',type:'Legal Non-Conforming Use (city)',name:'Legal non-conforming uses',color:'#2378C3'},{k:'variances',type:'Zoning Variances (city)',name:'Zoning variances',color:'#4F8A5B'}];

@@ -1,5 +1,5 @@
 /* Works out the shapes of one square of the city at a time, away from the page's own thread. See lib/city3d.js. */
-import {buildTile} from './city3d.js?v=1b371c50';
+import {buildTile} from './city3d.js?v=7906a49a';
 import {PMTiles, VectorTile, Pbf} from './map3d-deps.js';
 let src, towers, marks;
 onmessage=async({data:q})=>{
