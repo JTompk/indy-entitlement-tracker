@@ -1,6 +1,6 @@
 /* The welcome and the plain-language notes, the same on both maps. Each page says how to answer a question on its own map
    (act); the questions, the notes and the city's terms in everyday words live here.                                      */
-import {esc} from './atlas.js?v=c2c424e1';
+import {esc} from './atlas.js?v=eef3f25a';
 
 export const NOTES={
   near:{title:'What’s near this address',see:'The ring reaches one mile from the spot you picked. Each dot is something filed with the city.',read:'Click a dot to see what it is and when the hearing is. If the date is still ahead, you can speak at it or write in.',mind:'A permit means building is allowed. It doesn’t mean work has started.'},

@@ -103,3 +103,7 @@ export const table=r=>{ const t=r.filter(q=>q[1]); return t.length?'<table>'+t.m
 export const areaTable=a=>table([['15-minute index',a.w!=null&&a.w+' of 100'],['Homes that could fit',val.m==='x'&&n0(a.x||0)+(val.if&&a.t?', from '+n0(JSON.parse(a.t)[0])+' today':'')],['Development potential',a.g!=null&&a.g+' of 100'],['All property',a.r&&per(a.r)+' per sq ft of lot'],['Land alone',a.q&&per(a.q)+' per sq ft of lot'],['Median house sale',a.p&&'$'+n0(a.p)],['House sales since 2024',n0(a.sold)],['Lots counted',n0(a.lots)]]);
 export const ramp=(area,close)=>{ const v=VAL[val.m]; return `<b>${area&&v.area||v.name}</b>${area&&v.areaUnit||v.unit}<div class="cells">${v.ramp.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="cuts">${(area&&v.cutsArea||v.cuts).map((c,i)=>`<span>${v.cut(c,i)}</span>`).join('')}<span>0</span></div>${area&&close?'<div class="note">Zoom in to see single lots.</div>':''}`; };
 export const measures=()=>['Property value','Indexes','What if'].map(g=>`<optgroup label="${g}">`+Object.entries(VAL).filter(q=>q[1].group===g).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('')+'</optgroup>').join('');
+
+/* ---------- the color key is the filter: from the usual view a click shows only that kind, after that clicks add or remove ---------- */
+export const usually=(set,usual)=>set.size===usual.length&&usual.every(k=>set.has(k));
+export function choose(set,k,usual){ if(usually(set,usual)) set.clear(), set.add(k); else set.has(k)?set.delete(k):set.add(k); if(!set.size) usual.forEach(u=>set.add(u)); }
