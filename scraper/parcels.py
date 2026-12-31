@@ -217,7 +217,10 @@ def areas(facts, sold, place, index):
     shapes = [Polygon([(q[1], q[0]) for q in r]).buffer(0) for p in nb for r in p["r"]]
     owner = [i for i, p in enumerate(nb) for _ in p["r"]]
     tree = STRtree(shapes)
-    N = [dict(land=0, total=0, sf=0, lots=0, av=[], now=[], was=[], ratio=[], w=[], gs=0, ga=0, fit=0, open=0, people=0, near=0) for _ in nb]
+    N = [dict(land=0, total=0, sf=0, lots=0, av=[], now=[], was=[], ratio=[], w=[], gs=0, ga=0, open=0, people=0, near=0) for _ in nb]
+    # homes that could fit on empty lots and parking lots under each mix of the four "what if" switches:
+    # 1 no parking minimums, 2 four homes on house lots, 4 homes on commercial land, 8 apartments near rapid transit
+    IH, IN, houses = defaultdict(lambda: [0] * 16), [[0] * 16 for _ in range(len(nb) + 1)], [0] * (len(nb) + 1)
     HX = defaultdict(lambda: [[], 0, 0])                     # per hexagon: 15-minute scores, potential times acres, acres
     counted = set()
 
@@ -234,6 +237,14 @@ def areas(facts, sold, place, index):
             counted.add((x, y))
             ac = place[k][2] / 43560
             HX[h][0].append(ix["w"])
+            at = len(nb) if n is None else n
+            houses[at] += ix.get("o", 0)
+            if ix.get("k") in ("e", "p") and any(c in ix for c in "ABCDEFGH"):
+                for b in range(16):
+                    use = "A" + "B" * (b & 1) + ("C" + "D" * (b & 1)) * (b >> 1 & 1) + ("E" + "F" * (b & 1)) * (b >> 2 & 1) + ("G" + "H" * (b & 1)) * (b >> 3 & 1)
+                    m = max(ix.get(c, 0) for c in use)
+                    IH[h][b] += m
+                    IN[at][b] += m
             for o in [HX[h]] + ([N[n]] if n is not None else []):
                 if "g" in ix:
                     if o is HX[h]:
@@ -242,7 +253,6 @@ def areas(facts, sold, place, index):
                         o["gs"] += ix["g"] * ac; o["ga"] += ac
                         if ix["k"] in "ep":
                             o["open"] += ac
-                            o["fit"] += ix["c"] or 0
             if n is not None:
                 N[n]["w"].append(ix["w"])
         if n is not None and own and cls in HOUSE:
@@ -274,14 +284,18 @@ def areas(facts, sold, place, index):
     hexes = [[*corner(*h), round(t / sf, 1), round(l / sf, 2), med(p, 4), len(p), c, *ring(h)] for h, (t, l, sf, c, p) in H.items() if sf > 60000]
     hoods = [{"n": p["n"], "r": round(o["total"] / o["sf"], 1), "q": round(o["land"] / o["sf"], 2), "p": med(o["now"]), "was": med(o["was"], 15) if len(o["now"]) >= 15 else None, "sold": len(o["now"]),
               "av": med(o["av"]), "ratio": round(statistics.median(o["ratio"]), 2) if len(o["ratio"]) >= 15 else None, "total": round(o["total"]), "lots": o["lots"],
-              "w": round(statistics.mean(o["w"])) if o["w"] else None, "g": round(o["gs"] / o["ga"]) if o["ga"] else None, "fit": o["fit"], "open": round(o["open"]),
+              "w": round(statistics.mean(o["w"])) if o["w"] else None, "g": round(o["gs"] / o["ga"]) if o["ga"] else None, "fit": IN[nb.index(p)][0], "open": round(o["open"]),
               "near": round(o["near"] / o["people"], 3) if o["people"] >= 200 else None}
              for p, o in zip(nb, N) if o["sf"]]
     county = [p for _, p, d, h in sold if h and d > one]
     before = [p for _, p, d, h in sold if h and two < d <= one]
+    if lots_ix:
+        cells = {corner(*h): v for h, v in IH.items()}
+        json.dump({"county": [sum(v[b] for v in IN) for b in range(16)], "houses": sum(houses), "hoods": {p["n"]: [*v, c] for p, v, c in zip(nb, IN, houses)},
+                   "hexes": [cells.get((x[0], x[1]), 0) if any(cells.get((x[0], x[1]), [0])) else 0 for x in hexes]}, open(OUT.parent / "whatif.json", "w"), separators=(",", ":"))
     people = sum(b[2] for b in blocks) or 1
     json.dump({"walk": {"w": round(sum(b[2] * b[3] for b in blocks) / people), "near": round(sum(b[2] for b in blocks if b[4] >= 8) / people, 3), "all": round(sum(b[2] for b in blocks if b[4] == 10) / people, 3)},
-               "fit": sum(o["fit"] for o in N), "open": round(sum(o["open"] for o in N)), "through": end, "size": size, "hexes": hexes, "hoods": hoods, "county": {
+               "fit": sum(v[0] for v in IN), "open": round(sum(o["open"] for o in N)), "through": end, "size": size, "hexes": hexes, "hoods": hoods, "county": {
         "p": med(county), "was": med(before), "sold": len(county), "total": sum(f[5] for f in facts),
         "r": round(sum(f[5] for f in facts) / sum(f[3] for f in facts if f[5]), 1), "q": round(sum(f[4] for f in facts) / sum(f[3] for f in facts if f[5]), 2)}},
         open(OUT.parent / "value_areas.json", "w"), separators=(",", ":"))
@@ -388,7 +402,7 @@ def main(work):
         w.finalize({"tile_type": TileType.MVT, "tile_compression": Compression.GZIP, "min_zoom": Z, "max_zoom": Z,
                     "min_lon_e7": lng(min(xs)), "max_lon_e7": lng(max(xs) + 1), "min_lat_e7": lat(max(ys) + 1), "max_lat_e7": lat(min(ys)),
                     "center_zoom": Z, "center_lon_e7": -861580000, "center_lat_e7": 397685000},
-                   {"attribution": "Lots: IndyGIS", "vector_layers": [{"id": "lots", "fields": {"i": "String", "a": "String", "s": "Number", "r": "Number", "q": "Number", "x": "Number", "p": "Number", "d": "Number", "w": "Number", "t": "String", "g": "Number", "h": "String", "k": "String", "y": "Number", "u": "Number", "c": "Number", "z": "String"}}]})
+                   {"attribution": "Lots: IndyGIS", "vector_layers": [{"id": "lots", "fields": {"i": "String", "a": "String", "s": "Number", "o": "Number", **{c: "Number" for c in "ABCDEFGH"}, "r": "Number", "q": "Number", "x": "Number", "p": "Number", "d": "Number", "w": "Number", "t": "String", "g": "Number", "h": "String", "k": "String", "y": "Number", "u": "Number", "c": "Number", "z": "String"}}]})
     print(f"[lots] {len(lots):,} lots in {len(tiles):,} tiles, {OUT.stat().st_size / 1e6:.1f} MB")
 
 

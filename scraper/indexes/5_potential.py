@@ -15,12 +15,13 @@ from shapely import STRtree,points
 from shapely.geometry import Polygon,Point,shape
 import os,pathlib
 D=str(pathlib.Path(__file__).resolve().parents[2]/'docs/data')+'/';LOTS=os.environ.get('LOTS','../lots')
-d=pickle.load(open('lots15.pkl','rb'));n=len(d['rows']);b=np.load('built.npz');cls=json.load(open('cls.json'));fl=json.load(open('flags.json'))
-use=np.empty(n,object);allow=np.zeros(n);homes=np.full(n,np.nan);floors=np.zeros(n);zone=np.empty(n,object)
+d=pickle.load(open('lots15.pkl','rb'));n=len(d['rows']);b=dict(np.load('built.npz'));cls=json.load(open('cls.json'));fl=json.load(open('flags.json'))
+IF=np.zeros((n,8),int);use=np.empty(n,object);allow=np.zeros(n);homes=np.full(n,np.nan);floors=np.zeros(n);zone=np.empty(n,object)
 for w in(0,1):
     for l in open(f'cap_{w}.txt'):
         q=l.rstrip('\n').split('\t');i=int(q[0]);zone[i]=q[1]
         if len(q)>4 and q[3]:use[i]=q[3];a_=float(q[2] or 0);allow[i]=float(q[4])*(min(1,b['sf'][i]/a_) if a_ else 1);homes[i]=round(float(q[5])*(min(1,b['sf'][i]/a_) if a_ else 1)) if q[5] else np.nan;floors[i]=float(q[6] or 0)
+        if len(q)>7:a_=float(q[2] or 0);IF[i]=[int(float(v or 0)*(min(1,b['sf'][i]/a_) if a_ else 1)) for v in q[7].split(',')]
 ids=[r[0] for r in d['rows']];C=np.array([cls.get(i,'') for i in ids])
 land=np.zeros(n);tot=np.zeros(n);V={}
 assert glob.glob(LOTS+'/raw_values/*.json'),'set LOTS to the folder scraper/parcels.py works in'
@@ -57,9 +58,13 @@ for g in sorted(glob.glob(LOTS+'/raw/*.json')):
         G=q.get('geometry')
         if G and G['coordinates']:L.append(shape(G))
 LT=STRtree(np.array(L,object));new=np.zeros(n,bool);new[np.unique(LT.query(points(np_),predicate='within')[1])]=True
-out(on|new,'build');out(np.array([z in(None,'','ERR') for z in zone]),'street');dim=json.load(open(D+'dimensional.json'))['districts'];bare={k.replace('-','') for k in dim};std=lambda z:any((z or '').replace('-','').upper()==q or (z or '').replace('-','').upper().startswith(q) for q in bare)
-ST={z:std(z) for z in set(zone)};out(np.array([u is None and not ST[z] for u,z in zip(use,zone)]),'special');out((use==None)|(allow<800),'nofit');out(np.array([c[:1]=='6' for c in C])&~((cover<250)&(sf<43560)),'public');out(np.array([c[:1]=='8' or c=='' for c in C]),'utility');out(C=='550','condo');out((cover<250)&(tot-land>50000)&~((park>.5*sf)&(tot-land<20*sf)),'unmapped')          # paving alone can be worth that much on a surface lot
+out(on|new,'build');out(np.array([z in(None,'','ERR') for z in zone]),'street');
+dim=json.load(open(D+'dimensional.json'))['districts'];bare={k.replace('-','') for k in dim};std=lambda z:any((z or '').replace('-','').upper()==q or (z or '').replace('-','').upper().startswith(q) for q in bare)
+ST={z:std(z) for z in set(zone)};out(np.array([u is None and not ST[z] for u,z in zip(use,zone)]),'special');
+tiny=np.array([x is None for x in why])&((use==None)|(allow<800))   # nothing fits today, but a rule change might
+out(np.array([c[:1]=='6' for c in C])&~((cover<250)&(sf<43560)),'public');out(np.array([c[:1]=='8' or c=='' for c in C]),'utility');out(C=='550','condo');out((cover<250)&(tot-land>50000)&~((park>.5*sf)&(tot-land<20*sf)),'unmapped')          # paving alone can be worth that much on a surface lot
 out((tot<500)&(C!='640'),'shared');out(sf<1500,'small');out(flood>.5*sf,'flood')
+changeable=np.array([x is None for x in why]);out(tiny,'nofit')
 ok=np.array([x is None for x in why])
 
 R36='0123456789abcdefghijklmnopqrstuvwxyz';ten=((m[:,:9]<=15).sum(1)+(m[:,9]<=15));out={}
@@ -68,6 +73,10 @@ for i,r in enumerate(d['rows']):
     q={'w':int(round(d['s'][i])),'n':int(ten[i]),'t':''.join(R36[min(35,int(round(x)))] for x in m[i])}
     if why[i] is None:q.update(g=int(round(S[i])),h=''.join(R36[int(round(x))] for x in(p1[i],p2[i],p3[i],p4[i],p5[i])),k={'homes':'h','empty':'e','parking':'p'}.get(kind[i],'b'),y=int(round(room[i]/100)),u=UID.index(use[i]),c=int(homes[i]) if homes[i]==homes[i] else None)
     else:q['z']={'build':'b','street':'s','special':'d','nofit':'n','public':'p','utility':'u','condo':'c','small':'m','unmapped':'w','shared':'h','flood':'f'}[why[i]]
+    if changeable[i] and IF[i].any():                       # most homes: A today, B without parking minimums; C D house lots, E F commercial land, G H near transit
+        v=IF[i].tolist();q['k']={'homes':'h','empty':'e','parking':'p'}.get(kind[i],'b')
+        q.update({'ABCDEFGH'[j]:v[j] for j in range(8) if v[j]>max([v[0]*(j>0)]+([v[j-1]] if j%2 else []))})
+        if house[i] and v[2]>max(have[i],v[0]):q['o']=1     # a lot with a house on it that could add homes
     out[f'{r[0]}|{r[1]:.6f}']=q
 bl,mb,pb=pickle.load(open('blocks15.pkl','rb'));pop=np.array([v[2] for v in bl]);full=(mb[:,:9]<=15).sum(1)+(mb[:,9]<=15)
 json.dump({'lots':out,'blocks':[[round(v[0],6),round(v[1],6),v[2],int(round(p_.sum())),int(f_)] for v,p_,f_ in zip(bl,pb,full)]},open('indexes.json','w'),separators=(',',':'))

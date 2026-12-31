@@ -5,6 +5,13 @@
 
 The weights are at the top of each script. These are IndyIMBY's own screens. They are not the Proformus Urban Place Score.
 
+## The "what if" zoning switches
+
+`4_capacity.js` also counts the homes each lot could hold today and under four changes, each with and without parking
+minimums: up to four homes on house lots, homes on commercial land, and D-9 apartments near rapid transit. The rules are at
+the top of that file. `scraper/parcels.py` adds the counts to the lots and writes the totals for every combination to
+`docs/data/whatif.json`. Totals count empty lots and parking lots only. They're ceilings on paper, not forecasts.
+
 ## Running them (by hand, once or twice a year; about 30 minutes)
 
     mkdir work && cd work

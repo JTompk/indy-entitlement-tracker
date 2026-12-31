@@ -39,3 +39,6 @@ if __name__=='__main__':
     print('people',pop.sum(),'mean',(sb*pop).sum()/pop.sum(),'within 15 min of >=8:',pop[full>=8].sum()/pop.sum(),'all 10',pop[full==10].sum()/pop.sum(),{NAMES[i]:round(float(pop[mb[:,i]<=15].sum()/pop.sum()),3) for i in range(11)})
     o=np.argsort(sb);cw=np.cumsum(pop[o])/pop.sum();print('people percentiles',[round(float(sb[o][np.searchsorted(cw,q)])) for q in(.05,.1,.25,.5,.75,.9,.95,.99)])
     pickle.dump((bl,mb,pb),open('blocks15.pkl','wb'))
+    # for the "what if" switches: lots within a 10-minute walk of a Red, Purple or coming Blue Line station
+    sn,so=K.snap([K.XY(q[:2]) for t in T['stations'] for q in t['p']]);R=K.near(K.ptr,K.dst,K.ww,K.n,sn,so,1,30.)[:,0]
+    ln,lo=K.snap([K.XY(r[1:]) for r in rows]);d10=np.min([np.where(ln[:,z]>=0,R[ln[:,z]]+lo[:,z],99) for z in(0,1)],0);json.dump((d10<=10).astype(int).tolist(),open('near.json','w'));print('near rapid transit',int((d10<=10).sum()))
