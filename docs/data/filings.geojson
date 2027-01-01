@@ -70472,7 +70472,4919 @@
     "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-33e42464f7e146f5b4f4782765048b27.pdf",
     "ingested": "2026-12-23"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.155024,
+     39.765894
+    ]
+   },
+   "properties": {
+    "kind": "resolution",
+    "case": "2027-A-001",
+    "title": "2027-A-001 Approves Preliminary Economic Revitalization Area for Virginia Avenue Mixed Use LLC, located at 21 Virginia Avenue, Council District #18, Center Town",
+    "summary": "2027-A-001 Approves Preliminary Economic Revitalization Area for Virginia Avenue Mixed Use LLC, located at 21 Virginia Avenue, Council District #18, Center Township. (Recommend approval of six (6) years real property tax abatement.) 5. 2026-E-001 Authorizes the Department of Metropolitan Development to utilize TIF Revenues from the Consolidated Redevelopment Allocation Area to provide funding to the Arts Council of Indianapolis, Inc. (dba Indy Arts Council) for capital improvements for the Artsgarden in an amount not-to-exceed $1,000,000. PLANNING: 6. 2026-P-008 (For Public Hearing) Amends a s",
+    "address": "21 Virginia Avenue",
+    "dollars": 1000000,
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "type": "Tax incentive",
+    "year": 2027,
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.198938,
+     39.862101
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-084",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6014 MICHIGAN ROAD",
+    "township": "Washington",
+    "council_district": 2,
+    "zoning_from": "C-3",
+    "zoning_to": "I-1",
+    "summary": "2026-ZON-084 | 6014 Michigan Road Washington Township, Council District #2 AREC, by Sahithya Cheruku Rezoning of 5.62 acres from the I-2 district, D-2 district and C-3 district to the I-1 district to provide for a mini- warehouse / self-storage facility. 11.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.149309,
+     39.739229
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-098",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "2105 SOUTH EAST STREET",
+    "township": "Center",
+    "council_district": 19,
+    "zoning_from": "C-1",
+    "zoning_to": "D-5",
+    "summary": "2026-ZON-098 | 2105 South East Street Center Township, Council District #19 Truepillar LLC, by Joe Calderon Rezoning of 0.12 acre from the C-1 district to the D-5 district for residential development. 12.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.09205,
+     39.752364
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-104",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "1123 TEMPERANCE AVENUE",
+    "township": "Center",
+    "council_district": 19,
+    "zoning_from": "I-2",
+    "zoning_to": "D-4",
+    "summary": "2026-ZON-104 | 1123 Temperance Avenue Center Township, Council District #19 LaShona Carroll Rezoning of 0.265-acres from the I-2 district to D-4 district to legally establish a single-family dwelling and accessory structure. 13.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.126787,
+     39.868604
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-105",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "2015 BROAD RIPPLE AVENUE",
+    "township": "Washington",
+    "council_district": 7,
+    "zoning_from": "D-5",
+    "zoning_to": "MU-2",
+    "summary": "2026-ZON-105 | 2015 Broad Ripple Avenue Washington Township, Council District #7 Keely and Gregory Phelps, by Michael Rabinowitch of Dinsmore & Shohl LLP Rezoning of 0.134-acres from the D-5 district to the MU-2 district. 14.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.117478,
+     39.768231
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-109",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "2705 E WASHINGTON STREET",
+    "township": "Center",
+    "council_district": 18,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-109 | 2705 E Washington Street Center Township, Council District #18 Goodnews Ministries, by Tim Dunlop Rezoning of 0.59 acre from I-3 (TOD) to SU-7 (TOD) to allow for the operation of a charitable not-for-profit thrift store use. 15.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.042201,
+     39.724739
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-112",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "7211 E TROY AVENUE",
+    "township": "Franklin",
+    "council_district": 20,
+    "zoning_from": "C-3",
+    "zoning_to": "D-5",
+    "summary": "2026-ZON-112 | 7211 E Troy Avenue Franklin Township, Council District #20 Filogonio Soriano Ocampo, by Josh Smith Rezoning of 0.22 acre from C-3 to D-5 to allow for single-family residential uses. 16.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.13005,
+     39.715234
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-114",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "3505 AND 3605 SOUTH STATE AVENUE",
+    "township": "Perry",
+    "council_district": 19,
+    "zoning_from": "D-4",
+    "zoning_to": "D-8",
+    "summary": "2026-ZON-114 | 3505 and 3605 South State Avenue Perry Township, Council District #19 Shelby Holdings, LLC, by Kim and Mark Crouch Rezoning of 1.02 acres from the D-4 district to the D-8 district to provide for residential development. 17.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130598,
+     39.756784
+    ]
+   },
+   "properties": {
+    "case": "2026-CZN-853",
+    "year": 2026,
+    "prefix": "CZN",
+    "type": "Rezoning",
+    "address": "743 SOUTH STATE AVENUE",
+    "township": "Center",
+    "council_district": 18,
+    "zoning_from": "C-3",
+    "zoning_to": "D-8",
+    "summary": "2026-CZN-853 | 743 South State Avenue Center Township, Council District #18 Jason Blankenship, by Mark and Kim Crouch Rezoning of 0.09-acre from the C-3 district to the D-8 district to provide for residential uses. PETITIONS OF NO APPEAL (RECOMMENDED FOR DENIAL): 19.",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.082609,
+     39.683159
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-075",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "5820 SOUTH EMERSON AVENUE",
+    "township": "Perry",
+    "council_district": 24,
+    "zoning_from": "C-3",
+    "zoning_to": "C-4",
+    "summary": "2026-ZON-075 | 5820 South Emerson Avenue Perry Township, Council District #24 RCP Development LLC, by Joseph D. Calderon Rezoning of 2.15 acres from the C-3 district to the C-4 district to provide for commercial uses. Petitions for Public Hearing PETITIONS FOR PUBLIC HEARING: 20. REZONING PETITION RECOMMENDED FOR APPROVAL BY HEARING EXAMINER, APPEAL FILED BY REMONSTRATOR:",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.247567,
+     39.670561
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-039",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6501 MANN ROAD",
+    "township": "Decatur",
+    "council_district": 21,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-ZON-039 (Amended) | 6501 Mann Road Decatur Township, Council District #21 Kittle Property Group, by Joseph D. Calderon Rezoning of 28.506 acres from the SU-1 (FF) (FW) and D-A (FF) (FW) district to the D-7 (FF) (FW) district to provide for a multi-family residential development. 21. REZONING PETITION RECOMMENDED FOR APPROVAL BY HEARING EXAMINER, APPEAL FILED BY REMONSTRATOR:",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158553,
+     39.668697
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-070",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6650 SOUTH MERIDIAN STREET",
+    "township": "Perry",
+    "council_district": 22,
+    "zoning_from": "D-A",
+    "zoning_to": "SU-1",
+    "summary": "2026-ZON-070 | 6650 South Meridian Street Perry Township, Council District #22 Faith Assembly of God Indianapolis, Inc., by Joseph D. Calderon Rezoning of 5.0 acres from the D-A district to the SU-1 district to provide for religious uses. 22. REZONING PETITION RECOMMENDED FOR APPROVAL BY HEARING EXAMINER, APPEAL FILED BY REMONSTRATOR:",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158553,
+     39.668697
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-079",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "6650 SOUTH MERIDIAN STREET",
+    "township": "Perry",
+    "council_district": 22,
+    "zoning_from": "D-A",
+    "zoning_to": "SU-1",
+    "summary": "2026-ZON-079 | 6650 South Meridian Street Perry Township, Council District #22 Immanuel Mizo Methodist Church, by Andi Metzel Rezoning of 8.68 acres from the D-A district to the SU-1 district to provide for religious uses. Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of the proposals are available for examination prior to the hearing by emailing planneroncall@indy.gov. Written objections to a proposal are encouraged to be filed via email at planneroncall@indy.gov before the hearing and such obje",
+    "board": "Metropolitan Development Commission",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.157225,
+     39.853161
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-067",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "5548 NORTH MERIDIAN STREET",
+    "township": "Washington",
+    "council_district": 7,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-067 | 5548 North Meridian Street Washington Township, Council District #7, zoned D-2 (MSPA Primary) Mark Demerly Variance of development standards of the Consolidated Zoning and Subdivision Ordinance to permit an addition to existing two car garage with a 12-foot side setback (minimum 15 feet permitted). Petition to be withdrawn PETITIONS REQUESTING TO BE CONTINUED: 1.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.129694,
+     39.90388
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-063",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "8158 BRENT AVENUE",
+    "township": "Washington",
+    "council_district": 2,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-063 | 8158 Brent Avenue Washington Township, Council District #2, zoned D-S Chester O'Neil IV & Katherine M. Broshears, by INDYZA. J (Justin Kingen) Variances of Development Standards of the Consolidated Zoning and Subdivision Ordinance to allow for the construction of a detached garage that encroaches into the minimum northeastern side yard setback (15 feet required), and to allow a reduced aggregate side yard setback (35 feet required). **Petitioner to request continuance and transfer to the January 12, 2027 hearing of BZA Division 2. 2.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.198041,
+     39.752255
+    ]
+   },
+   "properties": {
+    "case": "2026-UV1-030",
+    "year": 2026,
+    "prefix": "UV1",
+    "type": "Variance / Special Exception",
+    "address": "1121 S SHEFFIELD AVENUE",
+    "township": "Wayne",
+    "council_district": 17,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV1-030 | 1121 S Sheffield Avenue Wayne Township, Council District #17, zoned D-5 Andrew Harrill Variance of Use of the Consolidated Zoning and Subdivision Ordinance to legally establish a detached single- family dwelling as a second primary dwelling built on the same lot as a two-family dwelling (not permitted). Staff requesting continuance to the February 2, 2027, BZA I hearing. 3.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.251306,
+     39.754248
+    ]
+   },
+   "properties": {
+    "case": "2026-UV1-033",
+    "year": 2026,
+    "prefix": "UV1",
+    "type": "Variance / Special Exception",
+    "address": "851 MANHATTAN AVENUE",
+    "township": "Wayne",
+    "council_district": 17,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV1-033 | 851 Manhattan Avenue Wayne Township, Council District #17, zoned D-5 (F-W) (TOD) Sweet Home Rentals LLC, by Virinia Morfin Sarceno Variance of use and development standards of the Consolidated Zoning and Subdivision Ordinance to operate a mobile food trailer (not permitted). **Staff to request continuance to the February 2, 2027 hearing. 4.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.063452,
+     39.675219
+    ]
+   },
+   "properties": {
+    "case": "2026-UV1-036",
+    "year": 2026,
+    "prefix": "UV1",
+    "type": "Variance / Special Exception",
+    "address": "6423 SOUTH ARLINGTON AVENUE",
+    "township": "Franklin",
+    "council_district": 24,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV1-036 | 6423 South Arlington Avenue Franklin Township, Council District #24, zoned D-A Lori Combs, by David Dearing Variance of Use and Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for the operation of a construction contractor (not permitted) with outdoor fuel dispensing tank and the parking of commercial vehicles including an excavator, trailer, and dump/utility truck (not permitted), with deficient public parking (1 space per 1000 square feet required), gravel surface for parking and maneuvering areas (not permitted), and with a fence with a 6",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.280882,
+     39.823188
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-059",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "6925 W 38TH STREET",
+    "township": "Wayne",
+    "council_district": 5,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-059 | 6925 W 38th Street Wayne Township, Council District #5, zoned PK-2 Julia Huber Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to allow a 12-foot beacon incidental sign in the PK-2 zoning district. (Maximum height permitted for incidental signs is 8 feet). 6.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.154783,
+     39.856647
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-068",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "5685 N PENNSYLVANIA STREET",
+    "township": "Washington",
+    "council_district": 7,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-068 | 5685 N Pennsylvania Street Washington Township, Council District #7, zoned D-4 Matthew Bradley and Susan P. Nixon by Justin Kingen Variance of development standards of the Consolidated Zoning and Subdivision Ordinance to permit a new garage (replacing the existing garage) to be located 17 feet from the rear (east) property line (20-foot minimum rear yard setback required in a compact lot) and to permit the adjoining covered structure (pergola) to be located 2 feet from the rear (east) property line (5-foot minimum rear yard setback for a minor residential feature). 7.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.12776,
+     39.78135
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-069",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "1844 EAST 10TH STREET",
+    "township": "Center",
+    "council_district": 13,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-069 | 1844 East 10th Street Center Township, Council District #13, zoned MU-2 10th Street Warehouse LLC, by INDYZA Inc. (Justin Kingen) Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to allow a dumpster enclosure located in the front yard (not permitted), with deficient screening (opaque screening required on all sides, including gates and doors). 8.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.212562,
+     39.801735
+    ]
+   },
+   "properties": {
+    "case": "2026-UV1-027",
+    "year": 2026,
+    "prefix": "UV1",
+    "type": "Variance / Special Exception",
+    "address": "2450 LAFAYETTE ROAD",
+    "township": "Wayne",
+    "council_district": 11,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV1-027 (Amended) | 2450 Lafayette Road Wayne Township, Council District #11, zoned C-4 Jorge Gonzales Variance of Use and Development Standards of the Consolidated Zoning and Subdivision Ordinance to provide for the operation of an existing automobile repair with outdoor storage of inoperable vehicles (not permitted) and encroachment into the required rear transitional yard setback (minimum 20 feet setback requirement), without minimum off-street parking and ADA parking (minimum of four off-street parking space required and one ADA space required). PETITIONS FOR PUBLIC HEARING (Transferr",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.052751,
+     39.659913
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-062",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "7434 TROON DRIVE",
+    "township": "Franklin",
+    "council_district": 25,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-062 | 7434 Troon Drive Franklin Township, Council District #25, zoned D-3 Ryan Kesler and Caroline Kesler Variance of Development Standards of the Consolidated Zoning and Subdivision Ordinance to permit a 6-foot tall fence within a front yard (maximum 3.5-foot height permitted). 10.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.199627,
+     39.77022
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-065",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "288 N PERSHING AVENUE",
+    "township": "Wayne",
+    "council_district": 18,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-065 | 288 N Pershing Avenue Wayne Township, Council District #18, zoned D-5 David Dearing Variance of development standards of the Consolidated Zoning and Subdivision Ordinance to provide for a 6- foot-tall fence with greater than 30 percent opacity in the front yard (maximum height of 3.5 feet permitted in the front yard). 12.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.132101,
+     39.741231
+    ]
+   },
+   "properties": {
+    "case": "2026-DV1-066",
+    "year": 2026,
+    "prefix": "DV1",
+    "type": "Variance / Special Exception",
+    "address": "1545 VAN BUREN STREET",
+    "township": "Center",
+    "council_district": 19,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-DV1-066 | 1545 Van Buren Street Center Township, Council District #19, zoned D-10 GSS LLC, by Misha Rabinowitch Variance of Use and Development Standards of the Consolidated Zoning and Subdivision Ordinance to permit a floor area ratio (FAR) of 0.70 (maximum 0.60 FAR permitted) for the construction of multi-family dwellings. 13.",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.289527,
+     39.758305
+    ]
+   },
+   "properties": {
+    "case": "2026-UV1-035",
+    "year": 2026,
+    "prefix": "UV1",
+    "type": "Variance / Special Exception",
+    "address": "7330 W HENRY STREET",
+    "township": "Wayne",
+    "council_district": 17,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-UV1-035 | 7330 W Henry Street Wayne Township, Council District #17, zoned D-5 Everardo Hernandez Nava Variance of use and development standards of the Consolidated Zoning and Subdivision Ordinance to provide for the storage of commercial vehicles including an enclosed storage shipping container (not permitted) and to legally establish a 6-foot wooden perimeter fence (3.5-foot permitted in the front yard). Additional Business: **The addresses of the proposals listed above are approximate and should be confirmed with the Division of Planning. Copies of the proposals are available for examin",
+    "board": "BZA I",
+    "meeting_date": "2027-01-05",
+    "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-cc9f7454610043aab8fb8aa149f1964a.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148908,
+     39.772097
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-327",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "334 NORTH EAST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-327 (LS) RIGHT OF WAY AT 334 NORTH EAST STREET Page 35 AKA 396 NORTH EAST ST Withdrawn COLBY TONEY Install new pole with small cell wireless equipment in right of way",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.77875
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-378",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "812 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-378 (WP) & 812 WOODRUFF PLACE EAST DRIVE continue to February 3, 2027 Page 37",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.155926,
+     39.790011
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-431",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1741 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-431 (HMP) 1741 NORTH PENNSYLVANIA STREET continue to February 3, 2027 Page 39 KYLIE OLIVARES Retain reconstructed balcony and relocated light fixture VI. EXPEDITED CASES",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.078206,
+     39.770471
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-387",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5302 EAST WASHINGTON STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-387 (IRV) & 5302 EAST WASHINGTON STREET Page 41",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.129949,
+     39.778563
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-443",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "799 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-443 (WP) 799 WOODRUFF PLACE MIDDLE DRIVE Page 47 MELISSA IANNUCCI Submittal Page 147 Construct new house, detached garage and in-ground pool",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.069762,
+     39.764946
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-462",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5722 OAK AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-462 (IRV) 5722 OAK AVENUE Page 57 JEFFREY COWSERT Submittal Page 158 Construct sunroom addition",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15592,
+     39.789586
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-247",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1707 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-247 1707 NORTH PENNSYLVANIA STREET Page 63 AMENDED (HMP) & CARROLL BILBREY Submittal Page 171",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.156797,
+     39.811302
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-486",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "3060 NORTH MERIDIAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-486 (DA) 3060 NORTH MERIDIAN STREET Page 77 ANDREA KENT Demolish detached garage VII. APPLICATIONS TO BE HEARD (CONTINUED) NONE VIII. APPLICATIONS TO BE HEARD (NEW) NONE IX. PRELIMINARY REVIEW NONE X. APPLICATIONS TO BE HEARD \u2013 WORK STARTED WITHOUT APPROVAL",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.14447,
+     39.760274
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "763 FLETCHER AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 763 FLETCHER AVENUE Page 85 AMENDED II (FP) JASON BLANKENSHIP Submittal Page 177 Amend previously approved plans for design of house under construction",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.136125,
+     39.777841
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-430",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1310 EAST ST CLAIR STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-430 (CH) & 1310 EAST ST CLAIR STREET Page 111",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.778777
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-466",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "812 AKA 814 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-466 (WP) 812 AKA 814 WOODRUFF PLACE EAST DRIVE Page 133 ELIZABETH ROBERTS Submittal Page 197 Alter front porch XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-December 31, 2026 Pending Reappointment Anjanette Sivilich Indianapolis City-County Council February ",
+    "board": "IHPC",
+    "meeting_date": "2027-01-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5626/01-06-27_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138049,
+     39.780197
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-475",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "965 STILLWELL ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-475 (CH) 965 STILLWELL ST. TAELOR CARMINE Install fountain and hardscaping",
+    "board": "IHPC",
+    "meeting_date": "2026-12-22",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5622/12-22-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.14447,
+     39.760274
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "763 FLETCHER AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 763 FLETCHER AVENUE continue to January 6, 2027 P a g e 5 9 AMENDED II (FP) JASON BLANKENSHIP Amend previously approved plans for design of house under construction",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 EAST LOUISIANA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": "I4",
+    "zoning_to": "D-8",
+    "summary": "2026-COA-111 (FP) 501 & 555 EAST LOUISIANA STREET AND 304 & 306 SOUTH Page 61 COLLEGE AVENUE continue to January 6, 2027 RICK HAHN Construct townhome project, rezone from C7 and I4 to D-8 with Variance of Development Standards for lot size",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.77875
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-378",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "812 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-378 (WP) & 812 WOODRUFF PLACE EAST DRIVE continue to January 6, 2027 Page 63",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.156469,
+     39.76393
+    ]
+   },
+   "properties": {
+    "case": "2024-COA-226",
+    "year": 2024,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "230 SOUTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2024-COA-226 230 SOUTH PENNSYLVANIA STREET Page 65 AMENDMENT 2 (WD) & JENNIFER MILLIKEN Submittal Page 369",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.078206,
+     39.770471
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-387",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5302 EAST WASHINGTON STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-387 (IRV) & 5302 EAST WASHINGTON STREET Page 75",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.161155,
+     39.768535
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-420",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "143 WEST MARKET STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-420 (MCD) 143 WEST MARKET STREET Page 81 ANNE SCHNEIDER Submittal Page 389 Demolish elevator overrun",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.129949,
+     39.778563
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-443",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "799 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-443 (WP) 799 WOODRUFF PLACE MIDDLE DRIVE Page 89 MELISSA IANNUCCI Submittal Page 404 Construct new house, detached garage and in-ground pool VII. APPLICATIONS TO BE HEARD (CONTINUED)",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148908,
+     39.772097
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-327",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "334 NORTH EAST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-327 (LS) RIGHT OF WAY AT 334 NORTH EAST STREET Page 97 AKA 396 NORTH EAST ST Submittal Page 416 COLBY TONEY Install new pole with small cell wireless equipment in right of way",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.146049,
+     39.773754
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-372",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "631 EAST MICHIGAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-372 (LS) 631 EAST MICHIGAN STREET Page 105 SAMUEL DEVINE Submittal Page 431 Land Use Change in HP-1, demolish 2 historic accessory structures, expand parking lot, repair masonry, repair/replace existing doors & windows, alter openings, install awning, sliding doors, dumpster enclosure, fencing, bike rack, and signage VIII. APPLICATIONS TO BE HEARD (NEW)",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.06969,
+     39.768996
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-365",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5730 JULIAN AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-365 (IRV) 5730 JULIAN AVENUE Page 131 LANI FERGUSON Submittal Page 474 Retain painted porch",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.155926,
+     39.790011
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-431",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1741 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-431 (HMP) 1741 NORTH PENNSYLVANIA STREET Page 137 KYLIE OLIVARES Submittal Page 478 Retain reconstructed balcony and relocated light fixture XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-December 31, 2026 Anjanette Sivilich Indianapolis City-County Council F",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5591/12-2-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 E. LOUISIANA STREET",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 (FP) Amended II Property Address: 501/555 E. Louisiana Street & 304/306 S. College Avenue Historic Area: Fletcher Place Township: Center Council District: 18 Applicant: Jason Blankenship Owner: Jason Blankenship Request: Amend approved plans for single-family house; construct detached 1-story garage and a rear deck. Staff Recommendation: Continue to January 6, 2027 IHPC hearing Staff Reviewer: Emily Jarzen Case At-A-Glance: More time is needed for determinations on setbacks and a drainage plan. REQUEST Staff is recommending a continuance to January 6, 2027 in order for additional ",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 E. LOUISIANA STREET",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": "I-4",
+    "zoning_to": "D-8",
+    "summary": "2026-COA-111 (FP) Property Address: 501/555 E. Louisiana Street & 304/306 S. College Avenue Historic Area: Fletcher Place Township: Center Council District: 18 Applicant: Buckingham Properties Owner: Indiana Farm Bureau Request: Construct townhomes, rezone from C-7 & I-4 to D-8, Variances of Development Standards Staff Recommendation: Continue to January 6, 2027 IHPC hearing Staff Reviewer: Emily Jarzen Case At-A-Glance: The application is for a townhome development. This site is a split site, with part of it being outside of the historic district. The rezoning and variance cases will be carri",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.77875
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-378",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "812 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-378 (WP) & 812 WOODRUFF PLACE EAST DRIVE continue to January 6, 2027 Page 63",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.77875
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-015",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "812 WOODRUFF PLACE",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-015 Property Address: 812 Woodruff Place East Drive Historic Area: Woodruff Place Township: Center Council District: 13 Applicant: Andrew Wert Owner: Kai Holdings LLC Request: Variance of Development Standards to allow less lot width than required Staff Recommendation: Continue to the January 2027 hearing Staff Reviewer: Shelbi Long Case At-A-Glance: The owner is seeking to split the lot which has two houses on it. Splitting the lot will leave the new southern lot with less lot width than is permitted by the zoning code. BACKGROUND OF PROPERTY The violation work has not yet been corre",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.078206,
+     39.770471
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-099",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "5302 EAST WASHINGTON AVENUE",
+    "township": "Irvington",
+    "council_district": null,
+    "zoning_from": "D-8",
+    "zoning_to": "C-1",
+    "summary": "2026-ZON-099 Property Address: 5302 East Washington Avenue Historic Area: Irvington Township: Warren Council District: 14 Applicant: Taquetta Johnson Owner: Tots R Us Daycare Ministries INC Request: Rezone from D-8 to C-1 and for work started without approval including the creation of new door openings and installation of new signage Staff Recommendation: Approval Staff Reviewer: Shelbi Long Case At-A-Glance: The request is to rezone to allow for a daycare. The above work was completed on the property without approval but seems appropriate for the building. The structure is non-contributing. B",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.161155,
+     39.768535
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-420",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "143 W MARKET ST",
+    "township": "Circle",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-420 (MCD) Property Address: 143 W Market St. Historic Area: Monument Circle Township: CENTER Council District: 12 Applicant: Anne Schneider Owner: One Forty Three LLC ATTN: Karl F Berron Request: Demolish elevator overrun Staff Recommendation: Approval Staff Reviewer: Caroline Emenaker Case At-A-Glance: This request is to demolish the existing elevator overrun. BACKGROUND OF PROPERTY The subject property was constructed in 1928, originally the Hotel Harrison. When the hotel vacated the building, it was turned primarily into office spaces. A large 1970\u2019s remodel included replacement wi",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.129949,
+     39.778563
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-443",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "799 WOODRUFF PLACE",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-443 (WP) Property Address: 799 Woodruff Place Middle Drive Historic Area: Woodruff Place Township: Center Council District: 13 Applicant: Melissa Iannucci, Trade Design Studio Owner: Anusha Janardhana Request: Construct house, detached garage & in-ground pool Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: The request is for construction of a single-family house and garage. Staff is recommending approval of the project. The design and massing are appropriate for the immediate context and the larger district. BACKGROUND OF PROPERTY The subject lot is the n",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148908,
+     39.772097
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-327",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "334 NORTH EAST STREET",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-327 (LS) Property Address: Right of Way to the east of 334 North East Street (AKA 396 North East Street) Historic Area: Lockerbie Square Township: Center Council District: 13 Applicant: Colby Toney Owner: City of Indianapolis Request: Install new pole with small cell wireless equipment Staff Recommendation: Defer to Commission Staff Reviewer: Shelbi Long Case At-A-Glance: The request is to install an additional pole in the right of way to mount new small cell wireless equipment. Such installations are typically a staff level review, however the neighborhood has expressed concerns abou",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.146083,
+     39.773755
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-372",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "627 E. MICHIGAN STREET",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-372 Property Address: 627-631 E. Michigan Street Historic Area: Lockerbie Square Township: Center Council District: 17 Applicant: Samuel Devine Owner: Brent Benge Request: Change of use in Lockerbie Square HP-1 district from drapery service to retail; demolish accessory structure, restore storefront, alter openings, signage, and site improvements. Staff Recommendation: APPROVAL Staff Reviewer: Morgan Marmolejo Case At-A-Glance: This is a change of use in Lockerbie Square HP-1 BACKGROUND OF PROPERTY The subject property is the location of the former Reed Drapery Service that closed in ",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.06969,
+     39.768996
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-365",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5730 JULIAN AVE",
+    "township": "Irvington",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-365 (IRV) Property Address: 5730 Julian Ave Historic Area: IRVINGTON Township: WARREN Council District: 14 Applicant: Lani Ferguson Owner: Lani Ferguson Request: Retain painted chimney Staff Recommendation: Approval of a Certificate of Authorization with Changes Staff Reviewer: Caroline Emenaker Case At-A-Glance: This request is to retain the painted chimney that was done without approval. Staff is recommending approval of a certificate of authorization. BACKGROUND OF PROPERTY The subject property is the site of a two-story single-family dwelling which was constructed in 1925 accordin",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.155926,
+     39.790011
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-431",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1741 NORTH PENNSYLVANIA STREET",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-431 (HMP) 1741 NORTH PENNSYLVANIA STREET Page 137 KYLIE OLIVARES Submittal Page 478 Retain reconstructed balcony and relocated light fixture XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-December 31, 2026 Anjanette Sivilich Indianapolis City-County Council F",
+    "board": "IHPC",
+    "meeting_date": "2026-12-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5591/dec2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.17007,
+     39.778959
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-459",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "849 CAMP ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-459 (RP) 849 CAMP ST JASON WOLFE Construct detached garage",
+    "board": "IHPC",
+    "meeting_date": "2026-12-01",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5595/12-1-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.159895,
+     39.765334
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-449",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "123 S ILLINOIS ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-449 (WD) 123 S ILLINOIS ST. REBECCA HARLIN Masonry repairs, including limited replacement of terracotta units with GFRC",
+    "board": "IHPC",
+    "meeting_date": "2026-11-24",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5590/11-24-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.150879,
+     39.784733
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-388",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1320 N NEW JERSEY ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-388 (ONS) 1320 N NEW JERSEY ST MICHAEL MACEK WSWA install new side fa\u00e7ade window opening II. APPLICATIONS TO BE HEARD (NEW)",
+    "board": "IHPC",
+    "meeting_date": "2026-11-10",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5585/11-10-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.073553,
+     39.775027
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-421",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "509 N RITTER AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-421 (IRV) 509 N RITTER AVE JASON YAZELL Install 13\u2019x15\u2019 aluminum pergola",
+    "board": "IHPC",
+    "meeting_date": "2026-11-10",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5585/11-10-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.16515,
+     39.774222
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-241",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "401 EAST MICHIGAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-241 (CAMA) 401 EAST MICHIGAN STREET Page 15 CRAIG MINCE \u2013 ATHENAEUM FOUNDATION INC Update Commission on violation PUBLIC HEARING V. REQUEST TO WITHDRAW OR CONTINUE APPLICATIONS",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.77875
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-378",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "812 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-378 (WP) & 812 WOODRUFF PLACE EAST DRIVE continue to December 2, 2026 Page 17",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.150647,
+     39.774027
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-339",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "502 NORTH NEW JERSEY STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-339 (CAMA) 502 NORTH NEW JERSEY STREET Page 19 &",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15229,
+     39.79664
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-354",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "2153 NORTH ALABAMA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-354 (HMP) 2153 NORTH ALABAMA STREET & 312 EAST 22ND STREET Page 23 &",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.129949,
+     39.77851
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-366",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "795 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-366 (WP) 795 WOODRUFF PLACE MIDDLE DRIVE Page 33 MELISSA IANNUCCI Submittal Page 247 Rehab house including alter porch and openings, remove shed, install pool and fencing, demolish rear south addition, construct new addition/porch, demolish and reconstruct rear addition and remove chimney",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148251,
+     39.772841
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-382",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "531 EAST VERMONT STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-382 (LS) 531 EAST VERMONT STREET Page 45 NEIL HOERSTMAN Submittal Page 253 Construct detached carriage house with living space",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15578,
+     39.77814
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-018",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "817 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-018 817 NORTH PENNSYLVANIA STREET Page 55 AMENDMENT 1 (SJ) ASHLEY DANIELSON Submittal Page 273 Amend new construction plans",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.136895,
+     39.781183
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-395",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1227 EAST 10TH STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-395 (CH) 1227 EAST 10TH STREET Page 63 DINA COX Submittal Page 292 Demolish rear addition and construct new addition, repair foundation, alter openings and porch, install new windows, fiber cement siding and new trim, new doors, transoms and posts, replace roof, remove insulbrick & wood siding VII. APPLICATIONS TO BE HEARD (CONTINUED)",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 EAST LOUISIANA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": "I4",
+    "zoning_to": "D-8",
+    "summary": "2026-COA-111 (FP) 501 & 555 EAST LOUISIANA STREET AND 304 & 306 SOUTH Page 75 COLLEGE AVENUE Submittal Page 307 RICK HAHN Construct townhome project, rezone from C7 and I4 to D-8 with Variance of Development Standards for lot size",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148908,
+     39.772097
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-327",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "334 NORTH EAST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-327 (LS) RIGHT OF WAY AT 334 NORTH EAST STREET Page 115 AKA 396 NORTH EAST ST Submittal Page 354 COLBY TONEY Install new pole with small cell wireless equipment in right of way",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.238937,
+     39.882425
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-332",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "4630 WEST 71ST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-332 (NA) 4630 WEST 71ST STREET Page 123 DIAZ INVESTMENT LLC Submittal Page 369 Construct rear, two story addition, replace siding, soffit, roof windows and doors, remove enclosed front porch, construct rear yard deck VIII. APPLICATIONS TO BE HEARD (NEW)",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138391,
+     39.774898
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-369",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "543 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-369 (CH) 543 DORMAN STREET (AKA 547 DORMAN STREET) Page 133 JOHN CROSS Submittal Page 385 Construct two-story, single-family house and carriage house",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138391,
+     39.774948
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-370",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "545 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-370 (CH) & 545 DORMAN STREET (AKA 547 DORMAN STREET) Page 153",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138389,
+     39.774994
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-371",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "547 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-371 (CH) & 547 DORMAN STREET Page 171",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.146049,
+     39.773754
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-372",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "631 EAST MICHIGAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-372 (LS) 631 EAST MICHIGAN STREET Page 179 SAMUEL DEVINE Submittal Page 440 Land Use Change in HP-1, demolish 2 historic accessory structures, expand parking lot, repair masonry, repair/replace existing doors & windows, alter openings, install awning, sliding doors, dumpster enclosure, fencing, bike rack, and signage rehtegot draeh eb ot IX. PRELIMINARY REVIEW NONE X. APPLICATIONS TO BE HEARD \u2013 WORK STARTED WITHOUT APPROVAL",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.14447,
+     39.760274
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "763 FLETCHER AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 763 FLETCHER AVENUE Page 199 AMENDED II (FP) JASON BLANKENSHIP Submittal Page 456 Amend previously approved plans for design of house under construction",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.06969,
+     39.768996
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-365",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5730 JULIAN AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-365 (IRV) 5730 JULIAN AVENUE Page 225 LANI FERGUSON Submittal Page 462 Retain painted porch XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-December 31, 2026 Anjanette Sivilich Indianapolis City-County Council February 5, 2024-December 31, 2027 Annie Lear Indi",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5573/agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.16515,
+     39.774222
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-241",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "401 EAST MICHIGAN STREET",
+    "township": "Avenue",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-241 (CAMA) Property Address: 401 East Michigan Street Historic Area: Chatham Arch \u2013 Massachusetts Avenue Township: Center Council District: 12 Applicant: Craig Mince \u2013 Athenaeum Foundation Inc. Owner: Athenaeum Foundation Inc. Staff Recommendation: Update Commission Staff Reviewer: Shelbi Long Case At-A Glance: Fundraising is necessary to properly repair the entire wall. The owner has requested approval to permit the wall to be reconstructed with altered joint sizes to counteract the lean while they begin fundraising. CASE BACKGROUND AND UPDATE IHPC staff has been working with the Ath",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.77875
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-378",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "812 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-378 (WP) & 812 WOODRUFF PLACE EAST DRIVE continue to December 2, 2026 Page 17",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130098,
+     39.77875
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-015",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "812 WOODRUFF PLACE",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-015 Property Address: 812 Woodruff Place East Drive Historic Area: Woodruff Place Township: Center Council District: 13 Applicant: Andrew Wert Owner: Kai Holdings LLC Request: Variance of Development Standards to allow less lot width than required Staff Recommendation: Continue to the December 2026 hearing. Staff Reviewer: Shelbi Long Case At-A-Glance: The owner is seeking to split the lot which has two houses on it. Splitting the lot will leave the new southern lot with less lot width than is permitted by the zoning code. BACKGROUND OF PROPERTY It has been determined that the propert",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.150647,
+     39.774027
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-011",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "502 NORTH NEW JERSEY STREET",
+    "township": "Avenue",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-011 Property Address: 502 North New Jersey Street Historic Area: Chatham Arch \u2013 Massachusetts Avenue Township: Center Council District: 12 Applicant: Justin Kingen Owner: MURAT TEMPLE ASSN INC % SFX BROADCASTING INC Request: Install fencing on the west and east side of the building and for a Variance of Development Standards for fencing taller than permitted. Staff Recommendation: Approval Staff Reviewer: Shelbi Long Case At-A-Glance: The proposed new fencing is taller than permitted by the zoning code and the historic area plan. The applicant has withdrawn the New Jersey Street side ",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15229,
+     39.79664
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-016",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "2153 N. ALABAMA STREET",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-016 Property Address: 2153 N. Alabama Street & 312 E. 22nd Street Historic Area: Herron-Morton Place Township: Center Council District: 13 Applicant: Brian Tuohy for Dunnhaven Homes Owner: Herman & John Williams Request: Construct two-family house & detached garage Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: This application is for construction of a single-family house with an in-law suite, and construction of a detached garage. A clear-sight triangle variance for the front porch is also being sought. Staff is recommending approval of the application.",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.129948,
+     39.778459
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-366",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "791 WOODRUFF PLACE",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-366 (WP) Property Address: 791 Woodruff Place Middle Drive Historic Area: Woodruff Place Township: Center Council District: 13 Applicant: Melissa Iannucci, Trade Design Studio Owner: Arthur Haan Request: Demolition of additions; reconstruction of rear 2-story additions; construction of a south side addition and porch; alteration of openings; alteration of the front porch; chimney removal and construction of an in-ground pool. Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: Staff is recommending approval of the project as proposed. This is part of an overa",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148251,
+     39.772841
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-382",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "531 E VERMONT ST",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-382 (LS) Property Address: 531 E Vermont St. Historic Area: Lockerbie Square Township: CENTER Council District: Applicant: Neil Hoerstman Owner: Joby Norris Request: Construct detached carriage house with living space Staff Recommendation: Approval Staff Reviewer: Caroline Emenaker Case At-A-Glance: This request is to construct a new detached carriage house with a second floor living space. BACKGROUND OF PROPERTY The subject property is the site of two-story dwelling built in 1972 and was the first new construction house in the district. It is a brick side-gable home. In 1996 the owne",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15578,
+     39.77814
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-018",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "817 NORTH PENNSYLVANIA STREET",
+    "township": "Joseph",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-018 (FP) AMENDED Property Address: 817 North Pennsylvania Street Historic Area: St. Joseph Township: Center Council District: 12 Applicant: Ashley Danielson Owner: Buckingham 815 LLC Request: Amend approved plans for new construction design Staff Recommendation: Approval Staff Reviewer: Shelbi Long Case At-A Glance: In March 2026 the IHPC approved the demolition of the existing, non- contributing structure on site and the construction of a new four- story building. The design has since been updated. BACKGROUND OF PROPERTY The subject property contains two, one story, office buildings ",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.136895,
+     39.781183
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-395",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1227 E. 10TH STREET",
+    "township": "Home",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-395 (CH) Property Address: 1227 E. 10th Street Historic Area: Cottage Home Township: Center Council District: 13 Applicant: Dina Cox Owner: Same as Above Request: Make repairs & alterations to historic house, demolish rear addition build new addition. Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: This project includes demolition of the existing rear addition and construction of a new addition. Repair work on the house will include bracing and jacking it up to repair the foundation, which is in very poor condition. Work on the house includes replacement ",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 E. LOUISIANA STREET",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": "I-4",
+    "zoning_to": "D-8",
+    "summary": "2026-COA-111 (FP) Property Address: 501/555 E. Louisiana Street & 304/306 S. College Avenue Historic Area: Fletcher Place Township: Center Council District: 18 Applicant: Ryan Gallmeyer, Buckingham Properties Owner: Indiana Farm Bureau Request: Construction of townhomes and for rezoning from C-7 & I-4 to D-8, with variances of development standards. Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: No changes were submitted since the October hearing. Therefore, the body of the staff report has not changed from October. This site is a split site, with part of it bein",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148908,
+     39.772097
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-327",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "334 NORTH EAST STREET",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-327 (LS) Property Address: Right of Way to the east of 334 North East Street (AKA 396 North East Street) Historic Area: Lockerbie Square Township: Center Council District: 13 Applicant: Colby Toney Owner: City of Indianapolis Request: Install new pole with small cell wireless equipment Staff Recommendation: Defer to Commission Staff Reviewer: Shelbi Long Case At-A-Glance: The request is to install an additional pole in the right of way to mount new small cell wireless equipment. Such installations are typically a staff level review, however the neighborhood has expressed concerns abou",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.238937,
+     39.882422
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-332",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "4630 W 71ST ST",
+    "township": "Augusta",
+    "council_district": null,
+    "zoning_from": "D-3",
+    "zoning_to": "C-1",
+    "summary": "2026-COA-332 (NA) Property Address: 4630 W 71ST ST Historic Area: NEW AUGUSTA Township: PIKE Council District: 1 Applicant: Raul Diaz Owner: Diaz Investment LLC Request: Build a second-story addition Staff Recommendation: Split into Part A and B; Withdraw A/ Approve B Staff Reviewer: Caroline Emenaker Case At-A-Glance: The request is to split the application into an A and B: Part A is to alter the windows, doors, siding, soffits, roof, and removal of the front entry/porch on the existing building Part B is to construct a rear second-story addition/expansion. Part A is to be withdrawn and the C",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138391,
+     39.774898
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-369",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "543 DORMAN STREET",
+    "township": "Home",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-369 Property Address: 543 Dorman Street (AKA 547 Dorman St) Historic Area: Cottage Home Township: Center Council District: 13 Applicant: John Cross Owner: RD Construction & Holding LLC Request: Construct single-family house and detached carriage house with living space. Staff Recommendation: APPROVAL Staff Reviewer: Morgan Marmolejo Case At-A-Glance: This is part of a 3-lot project. 543 Dorman Street will be separated from the existing parcel for 547 Dorman Street. Staff is recommending approval of the application and is aware of some opposition. An opposition letter is included. BACK",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138391,
+     39.774948
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-013",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "545 DORMAN STREET",
+    "township": "Home",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-013 Property Address: 545 Dorman Street (AKA 547 Dorman St) Historic Area: Cottage Home Township: Center Council District: 13 Applicant: John Cross Owner: RD Construction & Holding LLC Request: Construct single-family house and detached garage. Variance of Development Standards to allow for less street frontage than required. Staff Recommendation: APPROVAL Staff Reviewer: Morgan Marmolejo Case At-A-Glance: This is part of a 3-lot project. 545 Dorman Street will be separated from the existing parcel for 547 Dorman Street. Staff is recommending approval of the application. Staff has rec",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138389,
+     39.774994
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-014",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "547 DORMAN STREET",
+    "township": "Home",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-014 Property Address: 547 Dorman Street (existing house) Historic Area: Cottage Home Township: Center Council District: 13 Applicant: John Cross Owner: RD Construction & Holding LLC Request: Variance of Development Standards to allow for less street frontage than required. Staff Recommendation: APPROVAL Staff Reviewer: Morgan Marmolejo Case At-A-Glance: This is part of a 3-lot project. 543 & 545 Dorman Street will be separated from the existing parcel for 547 Dorman Street. Staff is recommending approval of the application. BACKGROUND OF PROPERTY This case is part of a larger project,",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.146083,
+     39.773755
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-372",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "627 E. MICHIGAN STREET",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-372 Property Address: 627-631 E. Michigan Street Historic Area: Lockerbie Square Township: Center Council District: 17 Applicant: Samuel Devine Owner: Brent Benge Request: Change of use in Lockerbie Square HP-1 district from drapery service to retail; demolish accessory structure, restore storefront, alter openings, signage, and site improvements. Staff Recommendation: APPROVAL Staff Reviewer: Morgan Marmolejo Case At-A-Glance: This is a change of use in Lockerbie Square HP-1 BACKGROUND OF PROPERTY The subject property is the location of the former Reed Drapery Service that closed in ",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.14447,
+     39.760274
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "763 FLETCHER AVE",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 (FP) Amended II Property Address: 763 Fletcher Ave (original COA under 767 Fletcher Ave) Historic Area: Fletcher Place Township: Center Council District: 18 Applicant: Jason Blankenship Owner: Jason Blankenship Request: Amend approved plans for single-family house; construct detached 1-story garage and a rear deck. Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: This project is already under construction. IHPC staff was notified in April that the house being constructed appeared taller than it was supposed to be. In July, an amended application was de",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.06969,
+     39.768996
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-365",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5730 JULIAN AVE",
+    "township": "Irvington",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-365 (IRV) Property Address: 5730 Julian Ave Historic Area: IRVINGTON Township: WARREN Council District: 14 Applicant: Lani Ferguson Owner: Lani Ferguson Request: Retain painted chimney Staff Recommendation: Approval of a Certificate of Authorization with Changes Staff Reviewer: Caroline Emenaker Case At-A-Glance: This request is to retain the painted chimney that was done without approval. Staff is recommending approval of a certificate of authorization. BACKGROUND OF PROPERTY The subject property is the site of a two-story single-family dwelling which was constructed in 1925 accordin",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.139153,
+     39.780467
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-198B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "950 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-198B (CH) 950 DORMAN STREET Withdrawn 5 RUSSELL BROWN Expand parking lot to the south and repave 9th Street",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.155704,
+     39.785637
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-315",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1395 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-315 (ONS) & 1395 NORTH PENNSYLVANIA STREET",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.146245,
+     39.778315
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-342",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "644 EAST ARCH STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-342 (CAMA) 644 EAST ARCH STREET MELISSA IANNUCCI Construct addition AL recused herself from this vote. MOTION TO APPROVE THE COA: SW moved to approve the COA. AS seconded. The motion was approved 5-0.",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.073039,
+     39.767616
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-355",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5529 BONNA AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-355 (IRV), 5529 BONNA AVENUE",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15592,
+     39.789586
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-247",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1707 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-247 (HMP) 1707 NORTH PENNSYLVANIA STREET CARROLL BILBREY 6 Construction of new performing arts building with classroom addition on the east side of the Fesler Building Zach Grajewski and Nick Robertson (NR) of Ratio, 101 S. Pennsylvania St., presented the case for the Performing Arts Center and Classroom additions at Herron High School. No one spoke in support or remonstrance of the project. MB noted he appreciated their study of the height of the building. He continued that it was nicely done. DB clarified that there were no changes from the design presented at the preliminary hearin",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.144661,
+     39.787669
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-343",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1557 NORTH COLLEGE AVENUE",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-343 (ONS) 1557 NORTH COLLEGE AVENUE COURTNEY HOWELL Alter/remove the chimneys Ryan Mills, 1557 N. College Ave., presented the case. No one spoke in support or remonstrance of the case. SL made staff comments and asked for Commission feedback on the solution. DB stated he is not favorable to fake chimneys with veneered brick. He added he would prefer the chimney be placed on the rear and not visible from College Ave. MB asked if the stipulations include moving the b-stacks to the rear. MEG verified that is included in the recommendation. MOTION TO APPROVE THE COA: MB moved to approve t",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5573/nov2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.147603,
+     39.785663
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-173",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1415 N PARK AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-173 1415 N PARK AVE AMENDED (ONS) KEITH SATTLER Amendment to construct dormers on new garage; and work started without approval: move new garage location",
+    "board": "IHPC",
+    "meeting_date": "2026-11-04",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5584/11-4-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.147754,
+     39.785911
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-319B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1438 N PARK AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-319B (ONS) 1438 N PARK AVE RICKY GRIFFIN Install a patio, hot tub, fencing/privacy screens, string lights, sun sails and a firepit in the rear yard.",
+    "board": "IHPC",
+    "meeting_date": "2026-10-27",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5572/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.145918,
+     39.761932
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-328B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "320 S COLLEGE AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-328B (FP) 320 S COLLEGE AVE CHAD PETERMAN Install privacy screen over 6ft tall on north side of rear yard II. APPLICATIONS TO BE HEARD (NEW)",
+    "board": "IHPC",
+    "meeting_date": "2026-10-27",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5572/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.072038,
+     39.76448
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-500B",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "324 BURGESS AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-500B (IRV) 324 BURGESS AVE ROBERT MEDEARIS Move side window openings that were previously approved",
+    "board": "IHPC",
+    "meeting_date": "2026-10-27",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5572/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.153781,
+     39.780532
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-377",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "213 PURYEAR ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-377 (SJ) 213 PURYEAR ST DYLAN GREGORY Install in-ground spa/pool",
+    "board": "IHPC",
+    "meeting_date": "2026-10-27",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5572/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.150879,
+     39.784733
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-388",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1320 N. NEW JERSEY STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-388 (CAMA) 1320 N. NEW JERSEY STREET MICHAEL MACEK Alter openings",
+    "board": "IHPC",
+    "meeting_date": "2026-10-20",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5567/10-20-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.147823,
+     39.775962
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-367",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "646 MASSACHUSETTS AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-367 (CAMA) 646 MASSACHUSETTS AVENUE MARK DEMERLY Paint previously unpainted masonry; alter openings; replace windows & doors; sidewalk caf\u00e9; install awnings and second story canopy, all on non-historic building.",
+    "board": "IHPC",
+    "meeting_date": "2026-10-13",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5563/10-13-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.139153,
+     39.780467
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-198B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "950 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-198B (CH) 950 DORMAN STREET Withdrawn Page 13 RUSSELL BROWN Expand parking lot to the south and repave 9th Street",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.150647,
+     39.774027
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-339",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "502 NORTH NEW JERSEY STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-339 (CAMA) 502 NORTH NEW JERSEY STREET Continue to November 4, 2026 Page 15 &",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15229,
+     39.79664
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-354",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "2153 NORTH ALABAMA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-354 (HMP) 2153 NORTH ALABAMA STREET & 312 EAST 22ND STREET Page 17 BRIAN TUOHY Continue to November 4, 2026 Construct single-family house and detached garage VI. EXPEDITED CASES",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.155704,
+     39.785637
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-315",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1395 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-315 (ONS) & 1395 NORTH PENNSYLVANIA STREET Page 19",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.238937,
+     39.882425
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-332",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "4630 WEST 71ST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-332 (NA) 4630 WEST 71ST STREET Page 25 DIAZ INVESTMENT LLC Submittal Page 151 Construct rear, two story addition, replace siding, soffit, roof windows and doors, remove enclosed front porch, construct rear yard deck",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.146245,
+     39.778315
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-342",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "644 EAST ARCH STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-342 (CAMA) 644 EAST ARCH STREET Page 35 MELISSA IANNUCCI Submittal Page 167 Construct addition",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.073039,
+     39.767616
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-355",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5529 BONNA AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-355 (IRV), 5529 BONNA AVENUE Page 51",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 EAST LOUISIANA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": "I4",
+    "zoning_to": "D-8",
+    "summary": "2026-COA-111 (FP) 501 & 555 EAST LOUISIANA STREET AND 304 & 306 SOUTH Page 69 COLLEGE AVENUE Submittal Page 192 RICK HAHN Construct townhome project, rezone from C7 and I4 to D-8 with Variance of Development Standards for lot size",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15592,
+     39.789586
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-247",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1707 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-247 (HMP) 1707 NORTH PENNSYLVANIA STREET Page 109 CARROLL BILBREY Submittal Page 228 Construction of new performing arts building with classroom addition on the east side of the Fesler Building VIII. APPLICATIONS TO BE HEARD (NEW)",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148908,
+     39.772097
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-327",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "334 NORTH EAST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-327 (LS) 334 NORTH EAST STREET AKA 396 NORTH EAST ST Page 135 COLBY TONEY Submittal Page 267 Install new pole with small cell wireless equipment in right of way",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.144661,
+     39.787669
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-343",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1557 NORTH COLLEGE AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-343 (ONS) 1557 NORTH COLLEGE AVENUE Page 143 COURTNEY HOWELL Submittal Page 282 Alter/remove the chimneys IX. PRELIMINARY REVIEW NONE X. APPLICATIONS TO BE HEARD \u2013 WORK STARTED WITHOUT APPROVAL NONE XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-December 31, ",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 EAST LOUISIANA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": "I4",
+    "zoning_to": "D-8",
+    "summary": "2026-COA-111 (FP) 501 & 555 EAST LOUISIANA STREET AND 304 & 306 SOUTH Page 69 COLLEGE AVENUE Continue to November 4, 2026 Submittal Page 192 RICK HAHN Construct townhome project, rezone from C7 and I4 to D-8 with Variance of Development Standards for lot size",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.139153,
+     39.780467
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-198B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "950 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-198B (CH) 950 DORMAN STREET Withdrawn Page 13 RUSSELL BROWN Expand parking lot to the south and repave 9th Street",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148908,
+     39.772097
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-327",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "334 NORTH EAST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-327 (LS) 334 NORTH EAST STREET AKA 396 NORTH EAST ST Page 135 COLBY TONEY Continue to November 4, 2026 Submittal Page 267 Install new pole with small cell wireless equipment in right of way",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.150647,
+     39.774027
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-339",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "502 NORTH NEW JERSEY STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-339 (CAMA) 502 NORTH NEW JERSEY STREET Continue to November 4, 2026 Page 15 &",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15229,
+     39.79664
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-354",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "2153 NORTH ALABAMA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-354 (HMP) 2153 NORTH ALABAMA STREET & 312 EAST 22ND STREET Page 17 BRIAN TUOHY Continue to November 4, 2026 Construct single-family house and detached garage VI. EXPEDITED CASES",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.155704,
+     39.785637
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-315",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1395 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-315 (ONS) & 1395 NORTH PENNSYLVANIA STREET Page 19",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.146245,
+     39.778315
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-342",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "644 EAST ARCH STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-342 (CAMA) 644 EAST ARCH STREET Page 35 MELISSA IANNUCCI Submittal Page 167 Construct addition",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.073039,
+     39.767616
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-355",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5529 BONNA AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-355 (IRV), 5529 BONNA AVENUE Page 51",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15592,
+     39.789586
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-247",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1707 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-247 (HMP) 1707 NORTH PENNSYLVANIA STREET Page 109 CARROLL BILBREY Submittal Page 228 Construction of new performing arts building with classroom addition on the east side of the Fesler Building VIII. APPLICATIONS TO BE HEARD (NEW)",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.238937,
+     39.882425
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-332",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "4630 WEST 71ST STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-332 (NA) 4630 WEST 71ST STREET Page 25 DIAZ INVESTMENT LLC Submittal Page 151 Construct rear, two story addition, replace siding, soffit, roof windows and doors, remove enclosed front porch, construct rear yard deck",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.144661,
+     39.787669
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-343",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1557 NORTH COLLEGE AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-343 (ONS) 1557 NORTH COLLEGE AVENUE Page 143 COURTNEY HOWELL Submittal Page 282 Alter/remove the chimneys IX. PRELIMINARY REVIEW NONE X. APPLICATIONS TO BE HEARD \u2013 WORK STARTED WITHOUT APPROVAL NONE XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-December 31, ",
+    "board": "IHPC",
+    "meeting_date": "2026-10-07",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5556/10-7-26_updated_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.147754,
+     39.785911
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-319B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1438 N PARK AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-319B (ONS) 1438 N PARK AVE RICKY GRIFFIN Install a patio, hot tub, fencing/privacy screens, string lights, sun sails and a firepit in the rear yard.",
+    "board": "IHPC",
+    "meeting_date": "2026-10-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5560/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.145918,
+     39.761932
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-328B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "320 S COLLEGE AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-328B (FP) 320 S COLLEGE AVE CHAD PETERMAN Install privacy screen over 6ft tall on north side of rear yard I. APPLICATIONS TO BE HEARD (NEW)",
+    "board": "IHPC",
+    "meeting_date": "2026-10-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5560/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.072038,
+     39.76448
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-500B",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "324 BURGESS AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-500B (IRV) 324 BURGESS AVE ROBERT MEDEARIS Move side window openings that were previously approved",
+    "board": "IHPC",
+    "meeting_date": "2026-10-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5560/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.153781,
+     39.780532
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-377",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "213 PURYEAR ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-377 (SJ) 213 PURYEAR ST DYLAN GREGORY Install in-ground spa/pool",
+    "board": "IHPC",
+    "meeting_date": "2026-10-06",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5560/10-6-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.071989,
+     39.768731
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-330",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "125 JOHNSON AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-330 (IRV) 125 JOHNSON AVE. TODD MITCHELL Construct shed.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-29",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5555/9-29-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.152098,
+     39.785567
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-363",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1401 N. ALABAMA ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-363 (ONS) 1401 N. ALABAMA ST. HILARY BARNES Replace playground equipment and surfacing.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-29",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5555/9-29-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.145918,
+     39.761932
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-328",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "320 S. COLLEGE AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-328 (FP) 320 S. COLLEGE AVE. CHAD & EMILY PETERMAN Construct pergola, wet bar, outdoor kitchen, walls, seating, extend rear deck/patio, and install lighting.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-22",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5551/9-22-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.075091,
+     39.771119
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-333",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "60 N. WHITTIER PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-333 (IRV) 60 N. WHITTIER PLACE JOSH HALL Construct pavilion structure on top of rear deck.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-22",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5551/9-22-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.169084,
+     39.778951
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-290",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "852 N CALIFORNIA ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-290 B (RP) 852 N CALIFORNIA ST STEVEN MANNING Alter door and window openings; remove chimney; remove added front porch; install new roof, posts & railing on side porch II. APPLICATIONS TO BE HEARD \u2013 NEW",
+    "board": "IHPC",
+    "meeting_date": "2026-09-15",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5548/9-15-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.147754,
+     39.785911
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-319",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1438 N. PARK AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-319 (ONS) 1438-1440 N. PARK AVE. RICKY GRIFFIN Alter openings; install hot tub & fire pit in rear yard (driveway), install fencing.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-15",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5548/9-15-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130096,
+     39.777368
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-334",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "716 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-334 (WP) 716 WOODRUFF PLACE MIDDLE. DESMA BELSAAS Replace rear deck; construct rear yard pergola; construct side yard basketball court, install fencing.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-15",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5548/9-15-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.156469,
+     39.76393
+    ]
+   },
+   "properties": {
+    "case": "2024-COA-226",
+    "year": 2024,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "230 SOUTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2024-COA-226 (WD) 230 SOUTH PENNSYLVANIA STREET Page 45 Review requested change in brick approved for hotel 324 BURGESS AVENUE Page 51 IHPC Administrator asking to pursue enforcement action Submittal Page 112 IV. NEW BUSINESS \u2013 NO PUBLIC HEARING NONE PUBLIC HEARING V. REQUEST TO WITHDRAW OR CONTINUE APPLICATIONS NONE VI. EXPEDITED CASES NONE VII. APPLICATIONS TO BE HEARD (CONTINUED)",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5528/agenda_sept2026.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138047,
+     39.779849
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-206",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "929 STILLWELL STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-206 (CH) 929 STILLWELL STREET Page 83 MATTHEW PEYTON Submittal Page 341 Construct single-family house and 3-car garage VIII. APPLICATIONS TO BE HEARD (NEW) NONE IX. PRELIMINARY REVIEW NONE X. APPLICATIONS TO BE HEARD \u2013 WORK STARTED WITHOUT APPROVAL NONE XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianap",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5528/agenda_sept2026.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.156469,
+     39.76393
+    ]
+   },
+   "properties": {
+    "case": "2024-COA-226",
+    "year": 2024,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "230 SOUTH PENNSYLVANIA STREET",
+    "township": "District",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2024-COA-226 (WD) Property Address: 230 South Pennsylvania Street Historic Area: Wholesale District Township: Center Council District: 18 Applicant: Ice Miller Owner: Boxcar Development LLC Request: Review brick change for hotel structure Staff Recommendation: Defer to the Commission Staff Reviewer: Shelbi Long Case At-A-Glance: The Commission approved a brick for the hotel in May 2026. The approved brick cannot be produced in the shapes and timeframe needed for the project, and so a new brick is being proposed. BACKGROUND OF PROPERTY At the May 2026 IHPC hearing, the Commission approved a bri",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138047,
+     39.779745
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-206",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "921 STILLWELL ST",
+    "township": "Home",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-206 (CH) Property Address: 921-929 Stillwell St. Historic Area: Cottage Home Township: Center Council District: 13 Applicant: Matthew Peyton Owner: Justin Stevens & Jason Owens Request: Construct a new two-story single-family residence with a full basement and detached 3-car garage connected by a breezeway. Staff Recommendation: DENIAL Staff Reviewer: Morgan Marmolejo Case At-A-Glance: The request is for a new single-family residence with detached garage. Staff does not believe the request meets the Cottage Home plan or the Commissioners\u2019 concerns with the project. There is no known o",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.14447,
+     39.760274
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "763 FLETCHER AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 (FP) 763 FLETCHER AVENUE (AKA 767 FLETCHER AVENUE) AMENDED MARK CROUCH Adoption of negative findings MOTION TO ADOPT THE NEGATIVE FINDINGS: AL moved to adopt the negative findings. KW seconded. The motion was approved 9-0.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158153,
+     39.763357
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-057",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "239 SOUTH MERIDIAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-057 (WD) 231, 235 & 239 SOUTH MERIDIAN STREET JENNIFER MILLIKEN Review of front fa\u00e7ade restoration plans WB recused himself. DB chaired. Mike Balog (MIKE) 11312 Hazel Dell Pkwy, Carmel, IN, presented the overview of the updates to the restoration plans. Ashley King (KI) of Woolpert, 224 N. Alexander St., New Orleans, LA, presented the detail work to the restoration plans. AK stated that overall he thinks this a good restoration and reuse of the building. He added that what they\u2019ve proposed is appropriate and what the Commission would want to see. He questioned the decision to not add ",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.139153,
+     39.780467
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-198B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "950 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-198B (CH) 950 DORMAN STREET (continue to October 7, 2026) RUSSELL BROWN Expand parking lot including 13 spaces to the south & repave 9th St.",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.153682,
+     39.794399
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-194",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "2027 NORTH DELAWARE STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-194 (HMP) 2027 NORTH DELAWARE STREET &",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.145905,
+     39.762312
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "306 SOUTH COLLEGE AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": "I-4",
+    "zoning_to": "D",
+    "summary": "2026-COA-111 (FP) 501 & 555 (AKA 551) EAST LOUISIANA STREET and 304 & 306 SOUTH COLLEGE AVENUE BUCKINGHAM COMPANIES Construct townhomes, rezone from C-7 and I-4 to D 8 with Variances of Development Standards to exceed maximum lot size & for a reduced front building line Matt Impink of Fletcher Place Neighborhood Association, 714 Noble St, stated the neighborhood is requesting a continuance of the 7 case. WB stated that it would be helpful for the applicant to hear the comments from the Commission and the public, so it would be beneficial to hear the case tonight and continue it to a later hear",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130096,
+     39.777423
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-202",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "720 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-202 (WP) & 720 WOODRUFF PLACE WEST DRIVE",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.153834,
+     39.795876
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-010",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "2102 N. DELAWARE ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-010 LEAH BELOW Variance of Use to allow small apartment use in D-5 & for a secondary dwelling unit without a single-family dwelling on the property, & for a Variance of Development Standards to exceed the maximum lot size for a small apartment The case was pulled from the expedited docket for a full hearing. Austin Turner (AT) and Leah Below (LB), 2102 N. Delaware St., presented the case for the variances. No one spoke in support of the project. Randy Veach, 811 Woodruff Pl East Dr, spoke in remonstrance of the case. 9 EJ made staff comments. SW stated she understands that they are ju",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15592,
+     39.789586
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-247",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1707 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-247 (HMP) 1707 NORTH PENNSYLVANIA STREET CARROLL BILBREY Construct new performing arts building and classroom addition WB recused himself for the remainder of the hearing. DB chaired for the remainder of the hearing. Zach Grajewski (ZG), Nick Robertson (NR) of Ratio, 101 S. Pennsylvania St., presented the preliminary review for the Performing Arts Center and Classroom additions at Herron High School. AK stated overall he believes the design is strong while creating a respectful aesthetic; taking a small building and making it massive without it feeling massive. He noted he has a few c",
+    "board": "IHPC",
+    "meeting_date": "2026-09-02",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5528/september_2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158076,
+     39.765483
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-307A",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "105 S. MERIDIAN ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-307A (WD) 105 S. MERIDIAN ST. (AKA 15 E MARYLAND) JOSEPH LESE Replace storefront windows with folding window system; paint",
+    "board": "IHPC",
+    "meeting_date": "2026-09-01",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5535/9-1-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.147484,
+     39.778338
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-298",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "606 E. ARCH ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-298 (CAMA) 606 E. ARCH ST JEFFREY COWSERT Construct detached garage",
+    "board": "IHPC",
+    "meeting_date": "2026-08-25",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5529/8-25-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.137144,
+     39.775108
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-305B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "557 N. HIGHLAND AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-305B (CH) 557 N. HIGHLAND AVE RICHARD GATES Remove rear chimney",
+    "board": "IHPC",
+    "meeting_date": "2026-08-25",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5529/8-25-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.073646,
+     39.768337
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-283",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "130 S RITTER AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-283 (IRV) 130 S RITTER AVE KASEY NEWBOLD Demolish 3-car, non-historic garage and storage shed, construct 2- story detached garage, and remove tree",
+    "board": "IHPC",
+    "meeting_date": "2026-08-18",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5522/8-18-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15392,
+     39.779395
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-289",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "907 N DELAWARE ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-289 (SJ) 907 N DELAWARE ST TODD FOUSHEE Install 2 pergolas",
+    "board": "IHPC",
+    "meeting_date": "2026-08-18",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5522/8-18-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.169084,
+     39.778951
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-290B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "852 N CALIFORNIA ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-290B (RP) 852 N CALIFORNIA ST STEVEN MANNING Alter door and window openings; remove chimney; remove added front porch; install new roof, posts & railing on side porch",
+    "board": "IHPC",
+    "meeting_date": "2026-08-18",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5522/8-18-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.069076,
+     39.774943
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-269",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "5748 E MICHIGAN ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-269 (IRV) 5748 E MICHIGAN ST LYNETTE KOFFSKEY Alter openings",
+    "board": "IHPC",
+    "meeting_date": "2026-08-11",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5520/8-11-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.152799,
+     39.784419
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-271",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "225 E 13TH ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-271 (ONS) 225 E 13TH ST DAVE BECKER Construct detached garage",
+    "board": "IHPC",
+    "meeting_date": "2026-08-11",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_administrative_hearings/meeting/5520/8-11-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.14447,
+     39.760274
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "763 FLETCHER AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 (FP) 763 FLETCHER AVENUE (AKA 767 FLETCHER AVENUE) Page 23 AMENDED MARK CROUCH Adoption of negative findings",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158153,
+     39.763357
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-057",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "239 SOUTH MERIDIAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-057 (WD) 231, 235 & 239 SOUTH MERIDIAN STREET Page 25 JENNIFER MILLIKEN Submittal Page 117 Review of front fa\u00e7ade restoration plans IV. NEW BUSINESS \u2013 NO PUBLIC HEARING NONE PUBLIC HEARING V. REQUEST TO WITHDRAW OR CONTINUE APPLICATIONS",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.139153,
+     39.780467
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-198B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "950 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-198B (CH) 950 DORMAN STREET (continue to October 7, 2026) Page 45 RUSSELL BROWN Expand parking lot including 13 spaces to the south & repave 9th St.",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138047,
+     39.779849
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-206",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "929 STILLWELL STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-206 (CH) 929 STILLWELL STREET (continue to September 2, 2026) Page 47 MATTHEW PEYTON Construct single-family house and 3-car garage VI. EXPEDITED CASES",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130096,
+     39.777423
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-202",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "720 WOODRUFF PLACE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-202 (WP) & 720 WOODRUFF PLACE WEST DRIVE Page 61",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.153682,
+     39.794399
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-194",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "2027 NORTH DELAWARE STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-194 (HMP) 2027 NORTH DELAWARE STREET Page 67 &",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.082986,
+     39.769432
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-252A",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "73 EMERSON AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-252A (IRV) RIGHT OF WAY AT THE INTERSECTIONS OF JULIAN AVENUE & Page 73 EMERSON AVENUE AND EAST MARKET AVENUE & NORTH Submittal Page 180 BUTLER AVENUE MEREDITH WEINGART Reconstruct & add curb ramps, add bumpouts, & add or relocate sewer inlets & manholes VII. APPLICATIONS TO BE HEARD (CONTINUED)",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.145629,
+     39.765606
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "85 SOUTH COLLEGE AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": "I-4",
+    "zoning_to": "D",
+    "summary": "2026-COA-111 (FP) 501 & 555 (AKA 551) EAST LOUISIANA STREET and 304 & 306 Page 85 SOUTH COLLEGE AVENUE Submittal Page 195 BUCKINGHAM COMPANIES Construct townhomes, rezone from C-7 and I-4 to D 8 with Variances of Development Standards to exceed maximum lot size & for a reduced front building line VIII. APPLICATIONS TO BE HEARD (NEW) NONE IX. PRELIMINARY REVIEW",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15592,
+     39.789586
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-247",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1707 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-247 (HMP) 1707 NORTH PENNSYLVANIA STREET Page 107 CARROLL BILBREY Submittal Page 235 Construct new performing arts building and classroom addition X. APPLICATIONS TO BE HEARD \u2013 WORK STARTED WITHOUT APPROVAL NONE XI. OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/5493/8-5-26_agenda.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.14944,
+     39.799402
+    ]
+   },
+   "properties": {
+    "case": "2025-COA-322",
+    "year": 2025,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "2301 CENTRAL AVE",
+    "township": "Square",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2025-COA-322 763 (AKA 767) FLETCHER AVENUE AMENDED (FP) MARK CROUCH Work started without approval amend approved plans for house under construction; & build detached single-story garage Paul Musielak (PM), 2301 Central Ave, presented the case. No one spoke in support or remonstrance of the project. EJ made staff comments. AK asked the applicant if they used shoring during the excavation of the basement. PM stated that he is the framer and was not involved in the foundation work. AK clarified his question and if the builder used shoring when they excavated for the basement. PM stated that they ",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158153,
+     39.763357
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-057",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "235 AND 239 SOUTH MERIDIAN STREET",
+    "township": "District",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-057 (WD) Property Address: 231, 235 and 239 South Meridian Street Historic Area: Wholesale District Township: Center Council District: 18 Applicant: Jennifer Milliken with Ice Miller Owner: 231 & 235 S Meridian Development LLC & Boxcar Development LLC & Boxcar Development LLC Request: Review of front / western fa\u00e7ade restoration drawings Staff Recommendation: Defer to the Commission Staff Reviewer: Meg Busch and Shelbi Long Case At-A-Glance: At the July 2026 hearing, the Commission stipulated in the COA granted for this project that the applicant must come back under Old Business for ",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.139153,
+     39.780466
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-198B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "950 DORMAN ST",
+    "township": "Home",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-198B (CH) Property Address: 950 DORMAN ST. (previously 920 and 950 Dorman St) Historic Area: COTTAGE HOME Township: CENTER Council District: 17 Applicant: RUSSELL BROWN Owner: CARCONLIN LLC Request: Expand parking lot including 13 spaces to the south and repave 9th St. Staff Recommendation: Continue to the October 7, 2026 IHPC Hearing Staff Reviewer: Caroline Emenaker Case At-A-Glance: The request is to expand the existing parking lot to the south with 13 spaces and repave a portion of 9th Street to accommodate the expansion. BACKGROUND OF PROPERTY REQUEST The applicant is working on ",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.138047,
+     39.779849
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-206",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "929 STILLWELL STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-206 (CH) 929 STILLWELL STREET 9 MATTHEW PEYTON Construct single-family house and 3-car garage Matthew Peyton (MP) of PAD Architecture, 6219 Guilford Ave., presented the case. There was no time for anyone to speak in support of the project. No one spoke in remonstrance of the project. MM provided staff comment. DB stated he was not as bothered by the project as a whole after seeing the site, but wanted to hear what the others had to say. He did note that he has some concern over the garage. He added the street facing side of the garage needed some articulation. AK asked staff why Cotta",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.13614,
+     39.778864
+    ]
+   },
+   "properties": {
+    "case": "2026-ZON-056",
+    "year": 2026,
+    "prefix": "ZON",
+    "type": "Rezoning",
+    "address": "1307 E. 9TH ST",
+    "township": "Home",
+    "council_district": null,
+    "zoning_from": "I-3",
+    "zoning_to": "D-8",
+    "summary": "2026-ZON-056 Property Address: 1307 E. 9th St. Historic Area: Cottage Home Township: Center Council District: 13 Applicant: Enrique Martinez Owner: JCM Property Solutions LLC Request: Rezone from I-3 to D-8 & approve plans to construct a 2-car garage instead of previously approved carriage house. Staff Recommendation: APPROVAL Staff Reviewer: Morgan Marmolejo Case At-A-Glance: This request is to rezone the parcel from I-3 to D-8 as recommended in the plan. Staff believes the request is appropriate and is not aware of any opposition. BACKGROUND OF PROPERTY The subject property is a 1-and-a-half",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.130096,
+     39.777423
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-010",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "720 WOODRUFF PLACE",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-010 Property Address: 720 Woodruff Place West Drive Historic Area: Woodruff Place Township: Center Council District: 13 Applicant: Leah Below Owner: Same as Above Request: Variances of Use & Development Standards Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: Variances of Use to allow: 1. Small apartment in D-5 2. Secondary dwelling unit on a lot without a single-family residence Variance of Development Standards to: Exceed the maximum lot size for a small apartment This house has been a multi-family for decades. The new owner is requesting to legalize m",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.153682,
+     39.794399
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-009",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "2027 N. DELAWARE STREET",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-009 Property Address: 2027 N. Delaware Street Historic Area: Herron-Morton Place Township: Center Council District: 11 Applicant: Joshua David Owner: Kathryn Peck Request: Work started: Retain basketball court as installed; variance of development standards Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: This application is for retaining an installed \u00bd size basketball court in the rear yard. Typically the commission would not review this request, but a variance of development standards is required due to the zoning code\u2019s game court standards. BACKGROUND ",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.082986,
+     39.769432
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-252A",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "73 EMERSON AVENUE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-252A (IRV) RIGHT OF WAY AT THE INTERSECTIONS OF JULIAN AVENUE & Page 73 EMERSON AVENUE AND EAST MARKET AVENUE & NORTH Submittal Page 180 BUTLER AVENUE MEREDITH WEINGART Reconstruct & add curb ramps, add bumpouts, & add or relocate sewer inlets & manholes VII. APPLICATIONS TO BE HEARD (CONTINUED)",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.148241,
+     39.762564
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-111",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "555 E. LOUISIANA STREET",
+    "township": "Place",
+    "council_district": null,
+    "zoning_from": "I-4",
+    "zoning_to": "D-8",
+    "summary": "2026-COA-111 (FP) Property Address: 501/555 E. Louisiana Street & 304/306 S. College Avenue Historic Area: Fletcher Place Township: Center Council District: 18 Applicant: Ryan Gallmeyer, Buckingham Properties Owner: Indiana Farm Bureau Request: Construction of townhomes and for rezoning from C-7 & I-4 to D-8, with variances of development standards. Staff Recommendation: Approval Staff Reviewer: Emily Jarzen Case At-A-Glance: This site is a split site, with part of it being outside of the historic district. The rezonings and variances will be carried out through Current Planning\u2019s process. The",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15592,
+     39.789586
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-247",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "1707 NORTH PENNSYLVANIA STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-247 (HMP) 1707 NORTH PENNSYLVANIA STREET Page 107 CARROLL BILBREY Submittal Page 235 Construct new performing arts building and classroom addition X. APPLICATIONS TO BE HEARD \u2013 WORK STARTED WITHOUT APPROVAL NONE XI.OLD BUSINESS \u2013 TO BE HEARD NONE XII. CLOSING BUSINESS NONE INDIANAPOLIS HISTORIC PRESERVATION COMMISSIONERS William A. Browne, Jr., President Mayor, City of Indianapolis January 1, 2024-December 31, 2027 David Baker, Vice President Indianapolis City-County Council January 1, 2026-December 31, 2029 Susan Williams, Secretary Indianapolis City-County Council February 6, 2023-D",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.135417,
+     39.778503
+    ]
+   },
+   "properties": {
+    "case": "2023-COA-017",
+    "year": 2023,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "828 NORTH ORIENTAL STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2023-COA-017 (CH) 828 NORTH ORIENTAL STREET / 1323 EAST 9TH STREET KEITH PAYNE COA extension EJ made staff comments regarding the need for the extension. MOTION TO APPROVE THE EXTENSION: AL moved to approve the extension. MB seconded. The motion was approved 7-0. IV. NEW BUSINESS \u2013 NO PUBLIC HEARING NONE PUBLIC HEARING WB made introductory comments. MM swore in those from the public that intended to speak. V. REQUEST TO WITHDRAW OR CONTINUE APPLICATIONS",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.15104,
+     39.794322
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-178B",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "2020 NORTH NEW JERSEY STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-178B (HMP) 2020 NORTH NEW JERSEY STREET HANNAH ABLE Work completed without approval: demolish and reconstruct historic rear addition MOTION TO APPROVE THE COA: DB moved to approve the COA. MB seconded. The motion was approved 7-0. VII. APPLICATIONS TO BE HEARD (CONTINUED)",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.158041,
+     39.766394
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-008",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "11 S MERIDIAN ST",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-008 JOSEPH CALDERON Construct new commercial building & parking lot; site improvements; Variances of Development Standards to allow less front setback than required Joe Calderon (JC), 11 S Meridian St., presented the case. He noted the changes that were made based on the comments from the June 3, 2026 IHPC Hearing. He additionally discussed the commitments that were made regarding the operation of the property. He outlined the design changes that were made to the structure from the previous hearing. Carlena Moses of Near West Community Builder, 37 N. Mount St., Doris McNeill, 1653 N. ",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.137104,
+     39.780736
+    ]
+   },
+   "properties": {
+    "case": "2026-VHP-007",
+    "year": 2026,
+    "prefix": "VHP",
+    "type": "Other",
+    "address": "961 N. HIGHLAND AVE",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-VHP-007 MICAH HILL Demolish rear of house; construct new addition; make repairs to existing building; construct garage apron; alter openings; Variances of Development Standards to allow a fence in the right-of-way, and for fence location in the clear-sight triangle WB returned to the hearing. Micah Hill (MH), 961 N. Highland Ave., presented the case. No one spoke in support or remonstrance of the project. EJ made staff comments. MOTION TO APPROVE",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.139153,
+     39.780467
+    ]
+   },
+   "properties": {
+    "case": "2026-COA-198",
+    "year": 2026,
+    "prefix": "COA",
+    "type": "Historic (IHPC)",
+    "address": "950 DORMAN STREET",
+    "township": null,
+    "council_district": null,
+    "zoning_from": null,
+    "zoning_to": null,
+    "summary": "2026-COA-198 (CH) 950 DORMAN STREET RUSSELL BROWN Expand existing surface parking lot and site improvements Paul Nashert (PN) of Redemption Engineering, 8035 Craig St, presented the case. No one spoke in support of the project. Shawn Miller (SM), 1000 E. 9th St., spoke in remonstrance of the project. CE made staff comments. She noted to split the case into a part A and part B. WB asked if staff could address the remonstrator\u2019s comments regarding accessibility to their building. CE clarified the points of confusion. DB asked if the applicant was abandoning the area of concern with their applica",
+    "board": "IHPC",
+    "meeting_date": "2026-08-05",
+    "agenda_url": "https://indianapolis-in.municodemeetings.com/sites/indianapolis-in.municodemeetings.com/files/fileattachments/ihpc_commission_hearings/meeting/packets/5493/august2026_agenda_reports_8.5x11_-_blackwhite.pdf",
+    "ingested": "2027-01-01"
+   }
   }
  ],
- "updated": "2026-12-30T18:16:52+00:00"
+ "updated": "2027-01-01T18:44:53+00:00"
 }

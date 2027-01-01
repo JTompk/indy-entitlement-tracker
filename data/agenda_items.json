@@ -502,5 +502,17 @@
   "meeting_date": "2026-12-16",
   "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-35408629815147f7a57605557a765725.pdf",
   "ingested": "2026-12-12"
+ },
+ {
+  "kind": "resolution",
+  "case": "2027-A-001",
+  "title": "2027-A-001 Approves Preliminary Economic Revitalization Area for Virginia Avenue Mixed Use LLC, located at 21 Virginia Avenue, Council District #18, Center Town",
+  "summary": "2027-A-001 Approves Preliminary Economic Revitalization Area for Virginia Avenue Mixed Use LLC, located at 21 Virginia Avenue, Council District #18, Center Township. (Recommend approval of six (6) years real property tax abatement.) 5. 2026-E-001 Authorizes the Department of Metropolitan Development to utilize TIF Revenues from the Consolidated Redevelopment Allocation Area to provide funding to the Arts Council of Indianapolis, Inc. (dba Indy Arts Council) for capital improvements for the Artsgarden in an amount not-to-exceed $1,000,000. PLANNING: 6. 2026-P-008 (For Public Hearing) Amends a s",
+  "address": "21 Virginia Avenue",
+  "dollars": 1000000,
+  "board": "Metropolitan Development Commission",
+  "meeting_date": "2027-01-06",
+  "agenda_url": "https://mccmeetings.blob.core.usgovcloudapi.net/indymarion-pubu/MEET-Agenda-875fd600e72d4870952ac83c3b97c4ef.pdf",
+  "ingested": "2027-01-01"
  }
 ]
